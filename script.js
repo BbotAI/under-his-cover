@@ -17,11 +17,18 @@
   if (store.get('uhc-mode') === 'light') root.dataset.mode = 'light';
   if (SCENES.includes(store.get('uhc-scene'))) root.dataset.scene = store.get('uhc-scene');
 
+  // Follow the device's "reduce motion" setting unless the visitor picked for themselves.
+  const applyMotion = () => {
+    root.dataset.motion = store.get('uhc-motion') || (reduceMotion.matches ? 'off' : 'on');
+  };
+  applyMotion();
+
   document.addEventListener('DOMContentLoaded', () => {
     const $ = (selector) => document.querySelector(selector);
     const $$ = (selector) => [...document.querySelectorAll(selector)];
 
     setUpLayout($);
+    setUpCrisis($);
     setUpPanels($$);
     setUpSharing($, $$);
     setUpBreathing($, $$);
@@ -34,7 +41,11 @@
       else { scenery.start(); mixer.resume(); }
     };
     document.addEventListener('visibilitychange', onVisibility);
-    reduceMotion.addEventListener('change', () => scenery.start());
+    reduceMotion.addEventListener('change', () => {
+      applyMotion();
+      $(`input[name="motion"][value="${root.dataset.motion}"]`).checked = true;
+      scenery.start();
+    });
     if (!document.hidden) scenery.start();
   });
 
@@ -57,6 +68,19 @@
       root.classList.toggle('tucked', scrollY > lastY && scrollY > 200 && $('#drawer').hidden);
       lastY = scrollY;
     }, { passive: true });
+  }
+
+  /* ---------- Crisis help: open on purpose, close by tapping away ---------- */
+  function setUpCrisis($) {
+    const menu = $('.crisis-menu');
+    document.addEventListener('pointerdown', (event) => {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    });
   }
 
   /* ---------- Expandable panels ---------- */
@@ -192,7 +216,10 @@
       begin();
     }));
     $('#breath-close').addEventListener('click', () => dialog.close());
-    dialog.addEventListener('close', stop);
+    dialog.addEventListener('close', () => {
+      stop();
+      $('.breath-help').open = false;
+    });
     document.addEventListener('visibilitychange', () => {
       if (!dialog.open) return;
       if (document.hidden) stop(); else begin();
@@ -221,6 +248,7 @@
     const check = (name, value) => { $(`input[name="${name}"][value="${value}"]`).checked = true; };
     check('scene', root.dataset.scene);
     check('mode', root.dataset.mode);
+    check('motion', root.dataset.motion);
     check('sound', 'off'); // sound never starts by itself
     themeColor.content = getComputedStyle(root).getPropertyValue('--help-bg').trim();
 
@@ -234,10 +262,15 @@
       store.set('uhc-mode', input.value);
       scenery.start();
     }));
+    $$('input[name="motion"]').forEach((input) => input.addEventListener('change', () => {
+      root.dataset.motion = input.value;
+      store.set('uhc-motion', input.value);
+      scenery.start();
+    }));
     $$('input[name="sound"]').forEach((input) => input.addEventListener('change', () => {
       mixer.play(input.value);
       const on = input.value !== 'off';
-      pillSound.textContent = on ? ': ' + input.nextElementSibling.textContent : '';
+      pillSound.textContent = on ? ': sound on' : '';
     }));
 
     const volume = $('#volume');
@@ -346,67 +379,264 @@
       };
     }
 
+    // Paint a scene's sky and land once. Only the falling things are redrawn.
+    function backdrop(stops, paint) {
+      const layer = document.createElement('canvas');
+      layer.width = canvas.width;
+      layer.height = canvas.height;
+      const b = layer.getContext('2d');
+      b.scale(canvas.width / width, canvas.height / height);
+      const sky = b.createLinearGradient(0, 0, 0, height);
+      stops.forEach(([at, color]) => sky.addColorStop(at, color));
+      b.fillStyle = sky;
+      b.fillRect(0, 0, width, height);
+      paint(b);
+      return layer;
+    }
+
+    function glow(b, x, y, r, rgb, alpha) {
+      const g = b.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, `rgba(${rgb},${alpha})`);
+      g.addColorStop(1, `rgba(${rgb},0)`);
+      b.fillStyle = g;
+      b.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+
+    // Returns the ground height at x, so trees and grass can stand on it.
+    function hill(b, base, swell, length, phase, color) {
+      const at = (x) => height * base + Math.sin(x / length + phase) * swell + Math.sin(x / (length * .41) + phase) * swell * .3;
+      b.fillStyle = color;
+      b.beginPath();
+      b.moveTo(0, height);
+      for (let x = 0; x <= width + 6; x += 6) b.lineTo(x, at(x));
+      b.lineTo(width + 6, height);
+      b.fill();
+      return at;
+    }
+
+    function pine(b, x, y, h, color, snow) {
+      for (const [fill, lift] of [[color, 0], [snow, 1]]) {
+        b.fillStyle = fill;
+        for (let i = 0; i < 4; i++) {
+          const top = y - h + i * h * .2;
+          const half = h * (.1 + i * .055);
+          const drop = h * .3;
+          b.beginPath();
+          b.moveTo(x, top);
+          if (lift) { b.lineTo(x + half * .55, top + drop * .55); b.lineTo(x + half * .1, top + drop * .42); b.lineTo(x - half * .5, top + drop * .5); }
+          else { b.lineTo(x + half, top + drop); b.lineTo(x - half, top + drop); }
+          b.fill();
+        }
+      }
+      b.fillStyle = color;
+      b.fillRect(x - h * .02, y - h * .12, h * .04, h * .14);
+    }
+
+    function branch(b, x, y, length, angle, thick, depth, onTip) {
+      const x2 = x + Math.cos(angle) * length;
+      const y2 = y + Math.sin(angle) * length;
+      b.lineWidth = thick;
+      b.beginPath();
+      b.moveTo(x, y);
+      b.lineTo(x2, y2);
+      b.stroke();
+      if (depth < 3) onTip(x2, y2);
+      if (depth === 0) return;
+      for (const turn of [rand(-.6, -.25), rand(.2, .55)]) {
+        branch(b, x2, y2, length * rand(.68, .82), angle + turn, thick * .66, depth - 1, onTip);
+      }
+    }
+
+    function leaf(b, size, color, vein) {
+      b.fillStyle = color;
+      b.beginPath();
+      b.moveTo(-size, 0);
+      b.quadraticCurveTo(-size * .1, -size * .85, size, 0);
+      b.quadraticCurveTo(-size * .1, size * .85, -size, 0);
+      b.fill();
+      b.strokeStyle = vein;
+      b.lineWidth = .8;
+      b.beginPath();
+      b.moveTo(-size * 1.35, 0);
+      b.lineTo(size * .7, 0);
+      b.stroke();
+    }
+
     function winter() {
-      const color = isLight() ? '104,130,156' : '228,237,246';
-      const flakes = many(6500, 170, () => {
-        const depth = rand(.3, 1);
-        return { x: rand(0, width), y: rand(0, height), depth, offset: rand(0, 7) };
-      });
+      const light = isLight();
+      const land = backdrop(
+        light ? [[0, '#d3e0ea'], [.7, '#eef3f6'], [1, '#f6f9fb']] : [[0, '#121d2b'], [.6, '#22344a'], [1, '#30465d']],
+        (b) => {
+          glow(b, width * .8, height * .24, Math.min(width, height) * .42, light ? '255,255,255' : '196,216,238', light ? .8 : .26);
+          hill(b, .8, 14, 210, 1, light ? '#dfe8ef' : '#2a3e53');
+          const back = hill(b, .855, 12, 160, 3, light ? '#e8eff4' : '#31475d');
+          for (let x = rand(0, 20); x < width; x += rand(24, 62)) {
+            pine(b, x, back(x) + 4, rand(44, 96), light ? '#8fa5b5' : '#142230', light ? '#ffffff' : '#7f98ae');
+          }
+          hill(b, .93, 9, 260, 5, light ? '#fafcfd' : '#3a5067');
+        });
+      const color = light ? '122,150,176' : '240,246,252';
+      const flakes = many(2300, 420, () => ({
+        x: rand(0, width), y: rand(0, height), depth: rand(.25, 1) ** 1.5, offset: rand(0, 7)
+      }));
       return (time, dt) => {
+        ctx.drawImage(land, 0, 0, width, height);
         for (const p of flakes) {
-          p.y += p.depth * 24 * dt;
-          p.x += Math.sin(time * .4 + p.offset) * 8 * p.depth * dt;
-          wrap(p, 6);
-          ctx.fillStyle = `rgba(${color},${.15 + p.depth * .45})`;
-          dot(p.x, p.y, p.depth * 2.3);
+          p.y += (10 + p.depth * 34) * dt;
+          p.x += (Math.sin(time * .5 + p.offset) * 12 + 5) * p.depth * dt;
+          wrap(p, 8);
+          ctx.fillStyle = `rgba(${color},${.25 + p.depth * .55})`;
+          dot(p.x, p.y, .8 + p.depth * 3);
         }
       };
     }
 
     function autumn() {
-      const colors = ['178,96,46', '196,136,60', '146,68,44', '160,118,66'];
-      const alpha = isLight() ? .42 : .5;
-      const leaves = many(26000, 38, () => ({
-        x: rand(0, width), y: rand(0, height), size: rand(5, 11), fall: rand(9, 20),
-        angle: rand(0, 7), spin: rand(-.35, .35), offset: rand(0, 7),
-        color: colors[Math.floor(rand(0, colors.length))]
+      const light = isLight();
+      const colors = ['#b8602c', '#cf9238', '#97402a', '#a87a3a', '#c4742f'];
+      const vein = light ? 'rgba(80,40,15,.35)' : 'rgba(35,18,10,.55)';
+      const land = backdrop(
+        light ? [[0, '#f0e2d0'], [.65, '#f7dfbd'], [1, '#efc795']] : [[0, '#1d1517'], [.55, '#38211b'], [.85, '#5b331d'], [1, '#6b3f20']],
+        (b) => {
+          glow(b, width * .25, height * .86, Math.min(width, height) * .7, light ? '255,214,140' : '226,136,62', light ? .6 : .3);
+          hill(b, .86, 12, 230, 2, light ? '#dfb482' : '#3a2419');
+          const ground = hill(b, .915, 9, 190, 4, light ? '#cf9f68' : '#28190f');
+          b.strokeStyle = light ? '#7a5433' : '#170e09';
+          b.lineCap = 'round';
+          const tall = Math.min(height * .15, width * .2, 130); // stay clear of the words on a phone
+          const tip = (x, y) => {
+            for (let i = 0; i < 5; i++) {
+              b.fillStyle = colors[Math.floor(rand(0, colors.length))];
+              b.globalAlpha = light ? .7 : .62;
+              b.beginPath();
+              b.arc(x + rand(-11, 11), y + rand(-9, 9), rand(2, 5), 0, 7);
+              b.fill();
+              b.globalAlpha = 1;
+            }
+          };
+          for (const at of width > 700 ? [.07, .2, .82, .94] : [.1, .9]) {
+            branch(b, width * at, ground(width * at) + 6, tall * rand(.42, .6), -Math.PI / 2 + rand(-.08, .08), 7, 5, tip);
+          }
+          for (let i = 0; i < width / 5; i++) {
+            const x = rand(0, width);
+            b.save();
+            b.translate(x, rand(ground(x) + 4, height));
+            b.rotate(rand(-.5, .5));
+            b.scale(1, .5);
+            b.globalAlpha = .7;
+            leaf(b, rand(4, 8), colors[i % colors.length], vein);
+            b.restore();
+          }
+        });
+      const leaves = many(12500, 85, (_, i) => ({
+        x: rand(0, width), y: rand(0, height), size: rand(6, 13), fall: rand(14, 32),
+        angle: rand(0, 7), spin: rand(-.6, .6), offset: rand(0, 7), color: colors[i % colors.length]
       }));
       return (time, dt) => {
+        ctx.drawImage(land, 0, 0, width, height);
         for (const p of leaves) {
           p.y += p.fall * dt;
-          p.x += (5 + Math.sin(time * .5 + p.offset) * 15) * dt;
+          p.x += (9 + Math.sin(time * .7 + p.offset) * 26) * dt;
           p.angle += p.spin * dt;
-          wrap(p, 16);
+          wrap(p, 20);
           ctx.save();
           ctx.translate(p.x, p.y);
           ctx.rotate(p.angle);
-          ctx.scale(1, .45 + .4 * Math.abs(Math.sin(time * .45 + p.offset)));
-          ctx.fillStyle = `rgba(${p.color},${alpha})`;
-          ctx.beginPath();
-          ctx.moveTo(-p.size, 0);
-          ctx.quadraticCurveTo(0, -p.size * .85, p.size, 0);
-          ctx.quadraticCurveTo(0, p.size * .85, -p.size, 0);
-          ctx.fill();
+          ctx.scale(1, .4 + .6 * Math.abs(Math.sin(time * .6 + p.offset)));
+          ctx.globalAlpha = .82;
+          leaf(ctx, p.size, p.color, vein);
           ctx.restore();
         }
       };
     }
 
     function spring() {
-      const color = isLight() ? '112,138,92' : '206,220,172';
-      const motes = many(15000, 70, () => ({
-        x: rand(0, width), y: rand(0, height), r: rand(1, 2.8), rise: rand(3, 9), offset: rand(0, 7)
+      const light = isLight();
+      const petals = light ? ['#dc93a8', '#e8afbf', '#d67f98'] : ['#d79aad', '#e7bcc8', '#c48399'];
+      const land = backdrop(
+        light ? [[0, '#dcebea'], [.65, '#eaf2dc'], [1, '#d3e4b8']] : [[0, '#12201f'], [.6, '#1f352e'], [1, '#33503a']],
+        (b) => {
+          glow(b, width * .75, height * .8, Math.min(width, height) * .65, light ? '255,246,196' : '196,214,140', light ? .7 : .17);
+          hill(b, .84, 13, 220, 1, light ? '#bfd6a0' : '#28432f');
+          const meadow = hill(b, .905, 10, 170, 3, light ? '#a5c484' : '#1d3425');
+          b.lineCap = 'round';
+          for (let i = 0; i < width / 2.2; i++) {
+            const x = rand(0, width);
+            const y = rand(meadow(x), height);
+            const tall = rand(8, 24);
+            b.strokeStyle = light ? '#7fa65f' : (i % 2 ? '#2f5138' : '#3d6444');
+            b.lineWidth = rand(.8, 1.8);
+            b.beginPath();
+            b.moveTo(x, y + 6);
+            b.quadraticCurveTo(x, y - tall * .5, x + rand(-6, 6), y - tall);
+            b.stroke();
+          }
+          const blooms = ['#e9a9bb', '#f3ecd9', '#e6c566', '#b9a3d6'];
+          for (let i = 0; i < width / 13; i++) {
+            const x = rand(0, width);
+            const y = rand(meadow(x) - 8, height - 6);
+            const r = rand(1.8, 3.6);
+            b.globalAlpha = light ? .95 : .72;
+            b.fillStyle = blooms[i % blooms.length];
+            for (let k = 0; k < 5; k++) {
+              b.beginPath();
+              b.arc(x + Math.cos(k * 1.257) * r, y + Math.sin(k * 1.257) * r, r * .72, 0, 7);
+              b.fill();
+            }
+            b.fillStyle = light ? '#b98a2a' : '#8a6a2c';
+            b.beginPath();
+            b.arc(x, y, r * .5, 0, 7);
+            b.fill();
+            b.globalAlpha = 1;
+          }
+          // A blossoming limb reaching in from the top corner.
+          b.strokeStyle = light ? '#8a6a58' : '#2c211f';
+          const reach = Math.min(width * .075, 105);
+          branch(b, width + 8, height * .1, reach, Math.PI * .93, 6, 4, (x, y) => {
+            for (let i = 0; i < 4; i++) {
+              b.fillStyle = petals[i % petals.length];
+              b.globalAlpha = .7;
+              b.beginPath();
+              b.arc(x + rand(-8, 8), y + rand(-8, 8), rand(2, 4.6), 0, 7);
+              b.fill();
+              b.globalAlpha = 1;
+            }
+          });
+        });
+      const mote = light ? '150,160,70' : '232,238,176';
+      const motes = many(13000, 80, () => ({
+        x: rand(0, width), y: rand(0, height), r: rand(1, 2.4), rise: rand(4, 11), offset: rand(0, 7)
+      }));
+      const falling = many(15000, 60, (_, i) => ({
+        x: rand(0, width), y: rand(0, height), size: rand(3.5, 6.5), fall: rand(10, 22),
+        angle: rand(0, 7), spin: rand(-.7, .7), offset: rand(0, 7), color: petals[i % petals.length]
       }));
       return (time, dt) => {
+        ctx.drawImage(land, 0, 0, width, height);
         for (const p of motes) {
           p.y -= p.rise * dt;
-          p.x += Math.sin(time * .3 + p.offset) * 7 * dt;
+          p.x += Math.sin(time * .3 + p.offset) * 9 * dt;
           wrap(p, 12);
-          const glow = .5 + .5 * Math.sin(time * .5 + p.offset);
-          ctx.fillStyle = `rgba(${color},${.05 + glow * .07})`;
-          dot(p.x, p.y, p.r * 3.4);
-          ctx.fillStyle = `rgba(${color},${.2 + glow * .35})`;
+          const shine = .5 + .5 * Math.sin(time * .8 + p.offset);
+          ctx.fillStyle = `rgba(${mote},${.04 + shine * .1})`;
+          dot(p.x, p.y, p.r * 3.6);
+          ctx.fillStyle = `rgba(${mote},${.2 + shine * .5})`;
           dot(p.x, p.y, p.r);
+        }
+        for (const p of falling) {
+          p.y += p.fall * dt;
+          p.x -= (7 + Math.sin(time * .6 + p.offset) * 18) * dt;
+          p.angle += p.spin * dt;
+          wrap(p, 12);
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.globalAlpha = .8;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * (.3 + .3 * Math.abs(Math.sin(time * .7 + p.offset))), 0, 0, 7);
+          ctx.fill();
+          ctx.restore();
         }
       };
     }
@@ -434,7 +664,7 @@
       const make = MAKERS[root.dataset.scene];
       if (!make || !width || !height) return; // "Still" has nothing to draw
       scene = make();
-      if (reduceMotion.matches) { scene(0, 0); return; } // one quiet, unmoving frame
+      if (root.dataset.motion === 'off') { ctx.clearRect(0, 0, width, height); scene(0, 0); return; } // one quiet, unmoving frame
       last = performance.now();
       frame = requestAnimationFrame(draw);
     };
@@ -579,13 +809,123 @@
       source.addEventListener('ended', () => { filter.disconnect(); envelope.disconnect(); });
     }
 
+    function rainfall(kit, { loud, tone, body, drops, drop }) {
+      const wash = kit.gain(loud);
+      kit.run(kit.noise('pink', kit.filter('highpass', 350, .3, kit.filter('lowpass', tone, .3, wash))));
+      kit.run(kit.noise('brown', kit.filter('lowpass', 320, .3, kit.gain(body))));
+      kit.sway(wash.gain, .06, loud * .16);
+      kit.repeat(() => pop(kit, 'bandpass', 1400 + Math.random() * 2600, 6, (.5 + Math.random()) * drop, .05), ...drops);
+    }
+
     const SOUNDS = {
       rain(kit) {
-        const wash = kit.gain(.5);
-        kit.run(kit.noise('pink', kit.filter('highpass', 350, .3, kit.filter('lowpass', 3800, .3, wash))));
-        kit.run(kit.noise('brown', kit.filter('lowpass', 320, .3, kit.gain(.35))));
-        kit.sway(wash.gain, .06, .08);
-        kit.repeat(() => pop(kit, 'bandpass', 1400 + Math.random() * 2600, 6, .05 + Math.random() * .1, .05), 40, 190);
+        rainfall(kit, { loud: .5, tone: 3800, body: .35, drops: [40, 190], drop: .1 });
+      },
+      steady(kit) {
+        rainfall(kit, { loud: .8, tone: 5200, body: .6, drops: [18, 70], drop: .12 });
+      },
+      roof(kit) {
+        rainfall(kit, { loud: .26, tone: 2200, body: .5, drops: [400, 900], drop: .04 });
+        // Two layers of taps: the near ones ring a little, like thin metal.
+        kit.repeat(() => pop(kit, 'bandpass', 700 + Math.random() * 900, 9, .16 + Math.random() * .3, .07), 14, 60);
+        kit.repeat(() => pop(kit, 'bandpass', 1900 + Math.random() * 1500, 12, .08 + Math.random() * .16, .05), 25, 110);
+      },
+      thunder(kit) {
+        rainfall(kit, { loud: .55, tone: 3600, body: .45, drops: [35, 150], drop: .1 });
+        const roll = () => {
+          // Slow to arrive and slow to leave, so it never cracks or startles.
+          const start = audio.currentTime + .05;
+          const envelope = kit.gain(0);
+          const low = kit.filter('lowpass', 95 + Math.random() * 70, .5, envelope);
+          let at = start;
+          envelope.gain.setValueAtTime(0, at);
+          for (const loud of [.7, .4, .85, .3, .5, .15]) {
+            at += .8 + Math.random() * .8;
+            envelope.gain.linearRampToValueAtTime(loud * 1.1, at);
+          }
+          envelope.gain.linearRampToValueAtTime(0, at + 3);
+          kit.run(kit.noise('brown', low), start, at + 3.1);
+        };
+        kit.repeat(roll, 9000, 26000);
+      },
+      waves(kit) {
+        kit.run(kit.noise('brown', kit.filter('lowpass', 240, .3, kit.gain(.4))));
+        const wave = () => {
+          const start = audio.currentTime + .05;
+          const rise = 3 + Math.random() * 1.6;
+          const fall = 5 + Math.random() * 2.5;
+          const loud = .5 + Math.random() * .4;
+          const swell = kit.gain(0);
+          const wash = kit.filter('lowpass', 350, .3, swell);
+          swell.gain.setValueAtTime(0, start);
+          swell.gain.linearRampToValueAtTime(loud, start + rise);
+          swell.gain.setTargetAtTime(0, start + rise + .2, fall / 4.5);
+          wash.frequency.setValueAtTime(350, start);
+          wash.frequency.exponentialRampToValueAtTime(2600, start + rise);
+          wash.frequency.exponentialRampToValueAtTime(500, start + rise + fall);
+          kit.run(kit.noise('pink', wash), start, start + rise + fall + 1);
+        };
+        wave();
+        kit.repeat(wave, 5500, 8500);
+      },
+      birds(kit) {
+        // Still morning air, with a soft echo so the birds sit out in the trees.
+        const air = kit.gain(.07);
+        kit.run(kit.noise('pink', kit.filter('bandpass', 700, .4, air)));
+        kit.sway(air.gain, .07, .03);
+        const echo = audio.createDelay(1);
+        echo.delayTime.value = .19;
+        const feedback = kit.gain(.32, echo);
+        echo.connect(kit.filter('lowpass', 2600, .3, feedback));
+        echo.connect(kit.gain(.3));
+
+        const note = (to, at, from, end, length, loud) => {
+          const envelope = kit.gain(0, to);
+          envelope.gain.setValueAtTime(0, at);
+          envelope.gain.linearRampToValueAtTime(loud, at + length * .25);
+          envelope.gain.linearRampToValueAtTime(0, at + length);
+          const voice = kit.tone(from, envelope);
+          voice.frequency.setValueAtTime(from, at);
+          voice.frequency.exponentialRampToValueAtTime(end, at + length);
+          kit.run(voice, at, at + length + .02);
+        };
+        const any = (min, max) => min + Math.random() * (max - min);
+        const songs = [
+          // Robin: a loose run of rising and falling whistles.
+          (to, at, loud) => {
+            for (let i = 0, n = 4 + Math.floor(any(0, 4)); i < n; i++) {
+              const pitch = any(1900, 2900);
+              note(to, at, pitch, pitch * any(.82, 1.25), any(.12, .22), loud);
+              at += any(.2, .34);
+            }
+          },
+          // Chickadee: two long, clear notes, the second one lower.
+          (to, at, loud) => {
+            note(to, at, 3150, 3080, .42, loud * .8);
+            note(to, at + .5, 2650, 2600, .5, loud * .8);
+          },
+          // Sparrow: one opening whistle, then a quick trill.
+          (to, at, loud) => {
+            note(to, at, 2500, 2550, .24, loud * .8);
+            for (let i = 0; i < 9; i++) note(to, at + .32 + i * .075, 3300, 2800, .06, loud * .55);
+          }
+        ];
+        const sing = () => {
+          const spot = kit.gain(1);
+          if (audio.createStereoPanner) {
+            const pan = audio.createStereoPanner();
+            pan.pan.value = any(-.8, .8);
+            spot.disconnect();
+            spot.connect(pan);
+            pan.connect(kit.out);
+          }
+          spot.connect(echo);
+          songs[Math.floor(Math.random() * songs.length)](spot, audio.currentTime + .05, any(.05, .17));
+          setTimeout(() => spot.disconnect(), 5000);
+        };
+        sing();
+        kit.repeat(sing, 900, 3800);
+        kit.repeat(sing, 4000, 9000);
       },
       wind(kit) {
         const body = kit.gain(.8);

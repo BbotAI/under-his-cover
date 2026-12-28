@@ -4,7 +4,7 @@ A quiet page for a hard night: Scripture (KJV), a slow breath, and real help at 
 
 **Live:** https://under-his-cover.pages.dev
 
-Plain HTML, CSS, and JavaScript. No build step, trackers, cookies, ads, or sign-ups. The only things saved are the visitor's background and light/dark choice, on their own device.
+Plain HTML, CSS, and JavaScript. No build step, trackers, cookies, ads, or sign-ups. The only things saved are the visitor's background, movement, and light/dark choices, on their own device.
 
 ## Edit "My Story"
 

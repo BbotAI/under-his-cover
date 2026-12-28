@@ -21,7 +21,7 @@
 
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --banner: 9rem; /* kept in sync by script.js */
+  --banner: 3.8rem; /* kept in sync by script.js */
   color-scheme: dark;
 }
 [data-scene="winter"] { --bg: #17212e; --surface: #223042; }
@@ -70,7 +70,7 @@ body {
   pointer-events: none;
   transition: opacity 1.2s;
 }
-.reading #sky { opacity: .4; }
+.reading #sky { opacity: .5; }
 
 h1, h2, h3, h4, h5, p, figure, blockquote, ul { margin: 0; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.2; text-wrap: balance; }
@@ -82,7 +82,7 @@ abbr { text-decoration: none; }
 .lord { font-variant-caps: small-caps; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
-/* ---------- Crisis banner ---------- */
+/* ---------- Crisis help ---------- */
 .crisis {
   position: sticky;
   top: 0;
@@ -90,31 +90,68 @@ abbr { text-decoration: none; }
   background: var(--help-bg);
   color: var(--help-text);
   border-bottom: 1px solid rgb(255 255 255 / .16);
-  padding: calc(.6rem + env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) .65rem max(1rem, env(safe-area-inset-left));
+  padding-top: env(safe-area-inset-top);
 }
-.crisis-inner { max-width: 62rem; margin: auto; display: grid; gap: .5rem; }
-.crisis p { font-size: .875rem; line-height: 1.4; }
 .crisis a { color: inherit; }
 .crisis :focus-visible { outline-color: #fff; }
-.crisis p a { font-weight: 650; }
-.crisis-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.crisis-menu > summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .875rem;
+  min-height: 3.75rem;
+  padding: .5rem 1rem;
+}
+.crisis-cta, .breath-help > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: .625rem;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 2rem;
+  background: #a5322a;
+  color: #fff;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.crisis-cta::after, .breath-help > summary::after {
+  content: "";
+  width: .45rem;
+  height: .45rem;
+  margin-top: -.2rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+[open] > summary > .crisis-cta::after, .breath-help[open] > summary::after { margin-top: .2rem; transform: rotate(225deg); }
+.crisis-menu > summary:hover .crisis-cta, .breath-help > summary:hover { background: #8f2820; }
+.crisis-sub { font-size: .9375rem; }
+/* Drops over the page instead of pushing it, so nothing jumps under a thumb. */
+.crisis-panel {
+  position: absolute;
+  inset: 100% 0 auto;
+  display: grid;
+  gap: 1rem;
+  padding: 1.125rem max(1.125rem, 50vw - 18rem) 1.375rem;
+  background: var(--help-bg);
+  box-shadow: 0 1.5rem 2.5rem rgb(0 0 0 / .4);
+}
+.crisis-panel p { font-size: 1.0625rem; line-height: 1.5; }
+.crisis-panel p a { font-weight: 650; }
+.crisis-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: .625rem; }
 .crisis-actions a {
   display: grid;
   place-items: center;
-  min-height: 2.75rem;
-  padding: 0 .75rem;
-  border-radius: .5rem;
+  min-height: 3.25rem;
+  padding: 0 .5rem;
+  border-radius: .625rem;
   background: #fff;
   color: #14203a;
-  font-size: .9375rem;
   font-weight: 650;
   text-decoration: none;
   white-space: nowrap;
 }
 .crisis-actions a:hover { background: #dfe7f5; }
-@media (min-width: 44rem) {
-  .crisis-inner { grid-template-columns: 1fr auto; align-items: center; gap: 1.5rem; }
-}
 
 /* ---------- Layout ---------- */
 main, footer {
@@ -136,7 +173,9 @@ section:not(.hero) > * + h3 { margin-top: 2.5rem; }
   align-items: center;
   text-align: center;
   padding: 1.75rem 0 1.25rem;
+  text-shadow: 0 0 .6rem var(--bg), 0 0 .2rem var(--bg); /* keeps words clear over the scenery */
 }
+.hero button { text-shadow: none; }
 .brand {
   display: grid;
   justify-items: center;
@@ -162,14 +201,15 @@ section:not(.hero) > * + h3 { margin-top: 2.5rem; }
   background: none;
   font-weight: 550;
 }
-.breathe-btn { margin-top: 1.75rem; }
-.breathe-btn:hover, .line-btn:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.breathe-btn { margin-top: 1.75rem; background: var(--bg); }
+.breathe-btn:hover { background: var(--surface); }
+.line-btn:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); }
 .solid-btn { background: var(--accent); color: var(--on-accent); }
 .solid-btn:hover { filter: brightness(1.08); }
 .scroll-hint {
   margin-top: auto;
   padding: 1.5rem 1rem 3.5rem;
-  color: var(--muted);
+  color: var(--text);
   font-size: .9375rem;
   text-decoration: none;
 }
@@ -370,7 +410,10 @@ legend { padding: 0; margin-bottom: .5rem; color: var(--muted); font-size: .9375
 .orb-text { position: relative; }
 #phase { font: 400 1.625rem/1.2 var(--serif); }
 #count { min-height: 1.6em; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
-.breath-note, .breath-help { color: var(--muted); font-size: .9375rem; }
+.breath-note { color: var(--muted); font-size: .9375rem; }
+.breath-help { width: min(22rem, 100%); }
+.breath-help .crisis-actions { margin-top: .875rem; }
+.breath-help .crisis-actions a { border: 1px solid var(--line); }
 
 /* ---------- Toast ---------- */
 .toast {
@@ -391,25 +434,20 @@ legend { padding: 0; margin-bottom: .5rem; color: var(--muted); font-size: .9375
 }
 .toast.show { opacity: 1; visibility: visible; }
 
-/* ---------- Motion ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-  details::details-content {
-    height: 0;
-    overflow: clip;
-    transition: height .3s ease, content-visibility .3s allow-discrete;
-  }
-  details[open]::details-content { height: auto; }
+/* ---------- Motion ----------
+   script.js sets data-motion from the visitor's system setting, or from their own choice. */
+[data-motion="on"] { scroll-behavior: smooth; }
+[data-motion="on"] main details::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height .3s ease, content-visibility .3s allow-discrete;
 }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: .01ms !important; }
-  .orb, .orb.in, .orb.hold, .orb.out { transform: scale(.8); }
-}
+[data-motion="on"] main details[open]::details-content { height: auto; }
+[data-motion="off"] :is(*, *::before, *::after) { transition-duration: .01ms !important; }
+[data-motion="off"] .orb { transform: scale(.8) !important; }
 
 /* Short phones: keep the first screen to one screen */
 @media (max-height: 43rem) and (max-width: 43.99rem) {
-  .crisis { padding-top: .45rem; padding-bottom: .5rem; }
-  .crisis p { font-size: .8125rem; line-height: 1.35; }
   .hero { padding-top: 1rem; }
   .mark { width: 2.25rem; height: 2.25rem; }
   .hero h1 { font-size: 1.75rem; padding-top: .75rem; }

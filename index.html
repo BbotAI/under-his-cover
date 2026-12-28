@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-mode="dark" data-scene="night">
+<html lang="en" data-mode="dark" data-scene="night" data-motion="off">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -33,14 +33,17 @@
 <canvas id="sky" aria-hidden="true"></canvas>
 
 <aside class="crisis" aria-label="Crisis help">
-  <div class="crisis-inner">
-    <p>If you are in danger or thinking about hurting yourself, <a href="https://988lifeline.org" target="_blank" rel="noopener">call or text 988</a> (free, confidential, 24/7) or <a href="tel:911">call 911</a> in an emergency.</p>
-    <div class="crisis-actions">
-      <a href="tel:988">Call 988</a>
-      <a href="sms:988">Text 988</a>
-      <a href="tel:911">Call 911</a>
+  <details class="crisis-menu">
+    <summary><span class="crisis-cta">In Danger Now?</span> <span class="crisis-sub">Free help, day or night</span></summary>
+    <div class="crisis-panel">
+      <p>If you are in danger or thinking about hurting yourself, <a href="https://988lifeline.org" target="_blank" rel="noopener">call or text 988</a> (free, confidential, 24/7) or call 911 in an emergency.</p>
+      <div class="crisis-actions">
+        <a href="tel:988">Call 988</a>
+        <a href="sms:988">Text 988</a>
+        <a href="tel:911">Call 911</a>
+      </div>
     </div>
-  </div>
+  </details>
 </aside>
 
 <main>
@@ -566,10 +569,22 @@
       </div>
     </fieldset>
     <fieldset>
+      <legend>Movement</legend>
+      <div class="choices">
+        <label><input type="radio" name="motion" value="on"><span>On</span></label>
+        <label><input type="radio" name="motion" value="off" checked><span>Off</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
       <legend>Sound</legend>
       <div class="choices">
         <label><input type="radio" name="sound" value="off" checked autocomplete="off"><span>Off</span></label>
         <label><input type="radio" name="sound" value="rain" autocomplete="off"><span>Soft Rain</span></label>
+        <label><input type="radio" name="sound" value="steady" autocomplete="off"><span>Steady Rain</span></label>
+        <label><input type="radio" name="sound" value="roof" autocomplete="off"><span>Rain on a Tin Roof</span></label>
+        <label><input type="radio" name="sound" value="thunder" autocomplete="off"><span>Rain and Far-Off Thunder</span></label>
+        <label><input type="radio" name="sound" value="waves" autocomplete="off"><span>Ocean Waves</span></label>
+        <label><input type="radio" name="sound" value="birds" autocomplete="off"><span>Morning Birds</span></label>
         <label><input type="radio" name="sound" value="wind" autocomplete="off"><span>Prairie Night Wind</span></label>
         <label><input type="radio" name="sound" value="fire" autocomplete="off"><span>Gentle Campfire Crackle</span></label>
         <label><input type="radio" name="sound" value="drone" autocomplete="off"><span>Deep Quiet Drone</span></label>
@@ -599,7 +614,14 @@
   </div>
   <p class="breath-note">In for 4, hold for 4, out for 6. Stay as long as you like.</p>
   <button type="button" class="line-btn" id="breath-close">I’m done for now</button>
-  <p class="breath-help">In danger? <a href="tel:988">Call 988</a>, <a href="sms:988">text 988</a>, or <a href="tel:911">call 911</a>.</p>
+  <details class="breath-help">
+    <summary>In Danger Now?</summary>
+    <div class="crisis-actions">
+      <a href="tel:988">Call 988</a>
+      <a href="sms:988">Text 988</a>
+      <a href="tel:911">Call 911</a>
+    </div>
+  </details>
 </dialog>
 
 <p class="toast" id="toast" role="status"></p>
