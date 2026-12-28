@@ -215,15 +215,17 @@ section:not(.hero) > * + h3 { margin-top: 2.5rem; }
 .brand {
   display: flex;
   align-items: center;
-  gap: .625rem;
-  padding: .3rem 1.125rem .3rem .75rem;
-  border-radius: 2rem;
-  background: var(--bg);
-  font: 500 1.25rem/1.2 var(--serif);
+  justify-content: center;
+  gap: .75rem;
+  font: 500 1.75rem/1.2 var(--serif);
 }
-.mark { width: 2rem; height: 2rem; }
+.mark { width: 2.75rem; height: 2.75rem; }
+.purpose { margin: .375rem auto 0; color: var(--muted); font-size: 1rem; line-height: 1.4; text-wrap: balance; }
 .mark .light { fill: var(--accent); }
 .hero h1 {
+  margin-top: 1.375rem;
+  padding-top: 1.375rem;
+  border-top: 1px solid var(--line);
   color: var(--title);
   font-size: clamp(2.125rem, 1.4rem + 3.4vw, 3.25rem);
   font-weight: 500;
@@ -582,20 +584,23 @@ legend { padding: 0; margin-bottom: .5rem; color: var(--muted); font-size: .9375
 @media (max-width: 23.5rem) {
   .crisis { padding-inline: .75rem; }
   .crisis-cta, .pill { padding-inline: .875rem; font-size: .9375rem; }
+  .welcome-actions button { padding-inline: .95rem; font-size: 1rem; }
+  .me .fb-btn { padding-inline: .75rem .875rem; font-size: .875rem; white-space: nowrap; }
 }
 
-/* Short phones: tighten the first screen */
-@media (max-height: 50rem) and (max-width: 43.99rem) {
+/* Phones: fit the welcome and Kaleb's card on the first screen */
+@media (max-height: 60rem) and (max-width: 43.99rem) {
   .hero { gap: .5rem; padding: .625rem 0; }
   .welcome { padding: .875rem .75rem 1rem; }
-  .brand { font-size: 1.125rem; }
-  .mark { width: 1.625rem; height: 1.625rem; }
+  .brand { font-size: 1.5rem; }
+  .mark { width: 2.25rem; height: 2.25rem; }
+  .purpose { margin-top: .125rem; font-size: .9375rem; }
   .me { padding: .75rem .875rem; gap: .375rem .875rem; font-size: .875rem; }
   .me img { width: 4.5rem; height: 4.5rem; }
   .me-name { font-size: 1.1875rem; }
   .me .fb-btn { margin-top: .4rem; }
   .me-note { font-size: .8125rem; }
-  .hero h1 { font-size: 1.75rem; }
+  .hero h1 { margin-top: .75rem; padding-top: .75rem; font-size: 1.75rem; }
   .verse-hero { margin-top: .375rem; }
   .verse-hero blockquote { font-size: 1.125rem; line-height: 1.4; }
   .verse-hero figcaption { margin-top: .125rem; }
@@ -606,7 +611,9 @@ legend { padding: 0; margin-bottom: .5rem; color: var(--muted); font-size: .9375
 /* Laptops: same idea */
 @media (max-height: 56rem) and (min-width: 44rem) {
   .hero { gap: .625rem; padding: .75rem 0; }
-  .hero h1 { font-size: 2.5rem; }
+  .brand { font-size: 1.5rem; }
+  .mark { width: 2.25rem; height: 2.25rem; }
+  .hero h1 { margin-top: .75rem; padding-top: .75rem; font-size: 2.375rem; }
   .welcome { padding: 1.125rem 1.25rem 1.25rem; }
   .verse-hero { margin-top: .75rem; }
   .welcome-actions { margin-top: 1rem; }
