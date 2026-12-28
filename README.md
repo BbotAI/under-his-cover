@@ -20,6 +20,10 @@ git commit -m "Update My Story"
 git push
 ```
 
+**Right now a push saves to GitHub but does not update the live site**, because Cloudflare is not connected to this repository yet. Until it is, publish by hand: Cloudflare dashboard > Workers & Pages > `under-his-cover` > Create deployment, then upload a folder holding `index.html`, `404.html`, `styles.css`, `script.js`, `_headers`, and `assets/`.
+
+To make pushes publish by themselves, authorize the Cloudflare Pages GitHub app for this repository, then recreate the Pages project from the repository with the settings below. (Cloudflare can't convert an uploaded project to a connected one.)
+
 ## Send someone straight to one topic
 
 Add the topic to the end of the link and it opens by itself:
