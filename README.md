@@ -1,0 +1,51 @@
+# Under His Cover
+
+A quiet page for a hard night: Scripture (KJV), a slow breath, and real help at the top.
+
+**Live:** https://under-his-cover.pages.dev
+
+Plain HTML, CSS, and JavaScript. No build step, trackers, cookies, ads, or sign-ups. The only things saved are the visitor's background and light/dark choice, on their own device.
+
+## Edit "My Story"
+
+1. Open `index.html` and search for `EDIT: Replace with your personal story`.
+2. Change the words between each `<p>` and `</p>`. Leave the tags alone.
+3. Double-click `index.html` to check it in your browser.
+
+## Publish a change
+
+```
+git add index.html
+git commit -m "Update My Story"
+git push
+```
+
+## Send someone straight to one topic
+
+Add the topic to the end of the link and it opens by itself:
+
+`#fear` `#anxiety` `#grief` `#money` `#addiction` `#loneliness` `#failure`
+
+Example: https://under-his-cover.pages.dev/#grief
+
+"Send this to someone" inside each topic does this for you.
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `index.html` | All the words, plus the link preview tags |
+| `styles.css` | Colors, type, and layout. Colors are at the top |
+| `script.js` | Panels, breathing guide, backgrounds, sounds, sharing |
+| `404.html` | Shown for a mistyped link |
+| `_headers` | Security headers for Cloudflare Pages |
+| `assets/` | Share image, icons, and the Newsreader font (SIL Open Font License) |
+
+## Cloudflare Pages settings
+
+- Production branch: `main`
+- Framework preset: None
+- Build command: leave empty
+- Build output directory: `/`
+
+If the site ever moves to another address, replace `under-his-cover.pages.dev` in `index.html` and this file.
