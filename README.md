@@ -12,6 +12,10 @@ Plain HTML, CSS, and JavaScript. No build step, trackers, cookies, ads, or sign-
 2. Change the words between each `<p>` and `</p>`. Leave the tags alone.
 3. Double-click `index.html` to check it in your browser.
 
+## Your photo and Facebook button
+
+The photo is `assets/kaleb.jpg` (square). Replace it with another square photo of the same name to change it everywhere. The Facebook address appears in `index.html`; use find and replace on `facebook.com/kaleb.diehl.5` to change every button at once.
+
 ## Publish a change
 
 ```

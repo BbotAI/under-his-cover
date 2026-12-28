@@ -55,19 +55,6 @@
     const measure = () => root.style.setProperty('--banner', banner.offsetHeight + 'px');
     measure();
     new ResizeObserver(measure).observe(banner);
-
-    // Dim the background once the reader is past the welcome screen.
-    new IntersectionObserver(([entry]) => {
-      root.classList.toggle('reading', !entry.isIntersecting);
-    }, { rootMargin: '-45% 0px 0px' }).observe($('.hero'));
-
-    // Tuck the Atmosphere button away while reading down. Scrolling up brings it back.
-    let lastY = scrollY;
-    addEventListener('scroll', () => {
-      if (Math.abs(scrollY - lastY) < 8) return;
-      root.classList.toggle('tucked', scrollY > lastY && scrollY > 200 && $('#drawer').hidden);
-      lastY = scrollY;
-    }, { passive: true });
   }
 
   /* ---------- Crisis help: open on purpose, close by tapping away ---------- */
@@ -165,65 +152,126 @@
     $$('[data-copy]').forEach((button) => button.addEventListener('click', () => copy(base)));
   }
 
-  /* ---------- Breathing guide: 4 in, 4 hold, 6 out ---------- */
+  /* ---------- Breathing guide: 4 in, 4 hold, 6 out, repeat ---------- */
   function setUpBreathing($, $$) {
     const dialog = $('#breath');
     const orb = $('#orb');
     const phaseText = $('#phase');
     const countText = $('#count');
+    const toggle = $('#breath-toggle');
+    const stopButton = $('#breath-stop');
+    const voice = $('#breath-voice');
+    const SMALL = .5;
     const PHASES = [
-      { name: 'in', label: 'Breathe in', seconds: 4 },
-      { name: 'hold', label: 'Hold', seconds: 4 },
-      { name: 'out', label: 'Breathe out', seconds: 6 }
+      { name: 'in', label: 'OK, breathe in for 4 seconds', seconds: 4, from: SMALL, to: 1 },
+      { name: 'hold', label: 'Now hold for 4 seconds', seconds: 4, from: 1, to: 1 },
+      { name: 'out', label: 'And breathe out for 6 seconds', seconds: 6, from: 1, to: SMALL },
+      { name: 'repeat', label: 'OK, now repeat', seconds: 2, from: SMALL, to: SMALL }
     ];
-    let timer = null;
-    let phase = 0;
-    let left = 0;
+    let timer = null;   // running only while the guide is
+    let phase = -1;     // -1 means not started
+    let elapsed = 0;    // milliseconds into this phase
+    let last = 0;
+    let movement = null;
+    let speaking = false;
+
+    const speech = window.speechSynthesis;
+    voice.hidden = !speech;
+    const say = (words) => {
+      if (!speech) return;
+      speech.cancel();
+      if (!speaking) return;
+      const line = new SpeechSynthesisUtterance(words);
+      line.rate = .85;
+      line.volume = .8;
+      speech.speak(line);
+    };
+
+    const showCount = () => {
+      const { name, seconds } = PHASES[phase];
+      countText.textContent = name === 'repeat' ? '' : Math.max(1, Math.ceil(seconds - elapsed / 1000));
+    };
+
+    const enter = (index) => {
+      phase = index;
+      const { name, label, seconds, from, to } = PHASES[phase];
+      dialog.dataset.phase = name;
+      phaseText.textContent = label;
+      // With Movement off, the circle holds still and the color and count do the guiding.
+      const still = root.dataset.motion === 'off';
+      movement?.cancel();
+      movement = orb.animate(
+        { transform: still ? ['scale(.8)', 'scale(.8)'] : [`scale(${from})`, `scale(${to})`] },
+        { duration: seconds * 1000, easing: 'ease-in-out', fill: 'forwards' }
+      );
+      movement.currentTime = elapsed;
+      say(label);
+    };
 
     const tick = () => {
-      if (left === 0) {
-        const next = PHASES[phase];
-        phaseText.textContent = next.label;
-        orb.className = 'orb ' + next.name;
-        left = next.seconds;
-        phase = (phase + 1) % PHASES.length;
+      const now = performance.now();
+      elapsed += now - last;
+      last = now;
+      const length = PHASES[phase].seconds * 1000;
+      if (elapsed >= length) {
+        elapsed -= length;
+        enter((phase + 1) % PHASES.length);
       }
-      countText.textContent = left;
-      left -= 1;
+      showCount();
+    };
+
+    const run = () => {
+      last = performance.now();
+      if (phase < 0) enter(0); else movement.play();
+      showCount();
+      timer = setInterval(tick, 100);
+      toggle.textContent = 'Pause';
+      stopButton.disabled = false;
+    };
+
+    const pause = () => {
+      if (!timer) return;
+      clearInterval(timer);
+      timer = null;
+      movement.pause();
+      speech?.cancel();
+      toggle.textContent = 'Resume';
     };
 
     const stop = () => {
-      clearTimeout(timer);
       clearInterval(timer);
       timer = null;
-    };
-
-    const begin = () => {
-      stop();
-      phase = 0;
-      left = 0;
-      orb.className = 'orb';
-      phaseText.textContent = 'Get comfortable';
+      phase = -1;
+      elapsed = 0;
+      movement?.cancel();
+      movement = null;
+      speech?.cancel();
+      dialog.dataset.phase = 'ready';
+      phaseText.textContent = 'Press Start when you’re ready.';
       countText.textContent = '';
-      timer = setTimeout(() => {
-        tick();
-        timer = setInterval(tick, 1000);
-      }, 2000);
+      toggle.textContent = 'Start';
+      stopButton.disabled = true;
     };
 
     $$('[data-breathe]').forEach((button) => button.addEventListener('click', () => {
+      stop();
       dialog.showModal();
-      begin();
+      toggle.focus();
     }));
+    toggle.addEventListener('click', () => (timer ? pause() : run()));
+    stopButton.addEventListener('click', () => { stop(); toggle.focus(); });
+    voice.addEventListener('click', () => {
+      speaking = !speaking;
+      voice.setAttribute('aria-pressed', String(speaking));
+      voice.textContent = speaking ? 'Voice: On' : 'Voice: Off';
+      say(timer ? PHASES[phase].label : 'Voice is on');
+    });
     $('#breath-close').addEventListener('click', () => dialog.close());
     dialog.addEventListener('close', () => {
       stop();
       $('.breath-help').open = false;
     });
-    document.addEventListener('visibilitychange', () => {
-      if (!dialog.open) return;
-      if (document.hidden) stop(); else begin();
-    });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
   }
 
   /* ---------- Atmosphere drawer ---------- */
@@ -270,7 +318,8 @@
     $$('input[name="sound"]').forEach((input) => input.addEventListener('change', () => {
       mixer.play(input.value);
       const on = input.value !== 'off';
-      pillSound.textContent = on ? ': sound on' : '';
+      pillSound.textContent = on ? '\u00a0♪' : '';
+      pill.setAttribute('aria-label', on ? 'Atmosphere, sound is on' : 'Atmosphere');
     }));
 
     const volume = $('#volume');
@@ -315,7 +364,7 @@
 
     function night() {
       const light = isLight();
-      const star = light ? '64,84,124' : '226,233,250';
+      const star = light ? '255,255,255' : '236,241,255';
 
       // The Milky Way never changes, so paint it once and reuse it.
       const sky = document.createElement('canvas');
@@ -323,6 +372,11 @@
       sky.height = canvas.height;
       const s = sky.getContext('2d');
       s.scale(canvas.width / width, canvas.height / height);
+      const air = s.createLinearGradient(0, 0, 0, height);
+      (light ? [[0, '#8fb0ea'], [.55, '#d9c3ea'], [1, '#ffd0a6']] : [[0, '#0a1230'], [.6, '#18285c'], [1, '#3a3f86']])
+        .forEach(([at, color]) => air.addColorStop(at, color));
+      s.fillStyle = air;
+      s.fillRect(0, 0, width, height);
       s.translate(width / 2, height * .42);
       s.rotate(-.95);
       const length = Math.hypot(width, height);
@@ -332,8 +386,8 @@
         const y = gauss() * band * .4;
         const r = rand(.8, 1.5) * band;
         const glow = s.createRadialGradient(x, y, 0, x, y, r);
-        const tint = light ? '120,140,185' : (i % 3 ? '116,138,196' : '178,152,150');
-        glow.addColorStop(0, `rgba(${tint},${light ? .06 : .075})`);
+        const tint = light ? '255,255,255' : (i % 3 ? '118,146,226' : '206,150,190');
+        glow.addColorStop(0, `rgba(${tint},${light ? .16 : .13})`);
         glow.addColorStop(1, `rgba(${tint},0)`);
         s.fillStyle = glow;
         s.fillRect(x - r, y - r, r * 2, r * 2);
@@ -465,17 +519,17 @@
     function winter() {
       const light = isLight();
       const land = backdrop(
-        light ? [[0, '#d3e0ea'], [.7, '#eef3f6'], [1, '#f6f9fb']] : [[0, '#121d2b'], [.6, '#22344a'], [1, '#30465d']],
+        light ? [[0, '#7db8e6'], [.7, '#cfe6f6'], [1, '#eaf5fb']] : [[0, '#12305a'], [.6, '#2f659c'], [1, '#6ba3cc']],
         (b) => {
           glow(b, width * .8, height * .24, Math.min(width, height) * .42, light ? '255,255,255' : '196,216,238', light ? .8 : .26);
-          hill(b, .8, 14, 210, 1, light ? '#dfe8ef' : '#2a3e53');
-          const back = hill(b, .855, 12, 160, 3, light ? '#e8eff4' : '#31475d');
+          hill(b, .8, 14, 210, 1, light ? '#d3e6f3' : '#6f9fc2');
+          const back = hill(b, .855, 12, 160, 3, light ? '#e4f0f8' : '#8bb4d0');
           for (let x = rand(0, 20); x < width; x += rand(24, 62)) {
-            pine(b, x, back(x) + 4, rand(44, 96), light ? '#8fa5b5' : '#142230', light ? '#ffffff' : '#7f98ae');
+            pine(b, x, back(x) + 4, rand(44, 96), light ? '#3f7a72' : '#133a45', light ? '#ffffff' : '#dcecf6');
           }
-          hill(b, .93, 9, 260, 5, light ? '#fafcfd' : '#3a5067');
+          hill(b, .93, 9, 260, 5, light ? '#ffffff' : '#b3d0e3');
         });
-      const color = light ? '122,150,176' : '240,246,252';
+      const color = '255,255,255';
       const flakes = many(2300, 420, () => ({
         x: rand(0, width), y: rand(0, height), depth: rand(.25, 1) ** 1.5, offset: rand(0, 7)
       }));
@@ -493,21 +547,21 @@
 
     function autumn() {
       const light = isLight();
-      const colors = ['#b8602c', '#cf9238', '#97402a', '#a87a3a', '#c4742f'];
+      const colors = ['#e0662a', '#f2ab35', '#c93f2b', '#d98f2e', '#ee8232'];
       const vein = light ? 'rgba(80,40,15,.35)' : 'rgba(35,18,10,.55)';
       const land = backdrop(
-        light ? [[0, '#f0e2d0'], [.65, '#f7dfbd'], [1, '#efc795']] : [[0, '#1d1517'], [.55, '#38211b'], [.85, '#5b331d'], [1, '#6b3f20']],
+        light ? [[0, '#8fc4e3'], [.5, '#fbe3b4'], [1, '#f9b866']] : [[0, '#3c1d3f'], [.5, '#92382f'], [.85, '#e07a2c'], [1, '#f0a03c']],
         (b) => {
           glow(b, width * .25, height * .86, Math.min(width, height) * .7, light ? '255,214,140' : '226,136,62', light ? .6 : .3);
-          hill(b, .86, 12, 230, 2, light ? '#dfb482' : '#3a2419');
-          const ground = hill(b, .915, 9, 190, 4, light ? '#cf9f68' : '#28190f');
+          hill(b, .86, 12, 230, 2, light ? '#dd9a4a' : '#7c3a1c');
+          const ground = hill(b, .915, 9, 190, 4, light ? '#c27a34' : '#552712');
           b.strokeStyle = light ? '#7a5433' : '#170e09';
           b.lineCap = 'round';
           const tall = Math.min(height * .15, width * .2, 130); // stay clear of the words on a phone
           const tip = (x, y) => {
             for (let i = 0; i < 5; i++) {
               b.fillStyle = colors[Math.floor(rand(0, colors.length))];
-              b.globalAlpha = light ? .7 : .62;
+              b.globalAlpha = .9;
               b.beginPath();
               b.arc(x + rand(-11, 11), y + rand(-9, 9), rand(2, 5), 0, 7);
               b.fill();
@@ -543,7 +597,7 @@
           ctx.translate(p.x, p.y);
           ctx.rotate(p.angle);
           ctx.scale(1, .4 + .6 * Math.abs(Math.sin(time * .6 + p.offset)));
-          ctx.globalAlpha = .82;
+          ctx.globalAlpha = .95;
           leaf(ctx, p.size, p.color, vein);
           ctx.restore();
         }
@@ -552,31 +606,31 @@
 
     function spring() {
       const light = isLight();
-      const petals = light ? ['#dc93a8', '#e8afbf', '#d67f98'] : ['#d79aad', '#e7bcc8', '#c48399'];
+      const petals = ['#ff9dbd', '#ffc4d6', '#f57fa6'];
       const land = backdrop(
-        light ? [[0, '#dcebea'], [.65, '#eaf2dc'], [1, '#d3e4b8']] : [[0, '#12201f'], [.6, '#1f352e'], [1, '#33503a']],
+        light ? [[0, '#7cc6ec'], [.65, '#d4eee6'], [1, '#d6efa6']] : [[0, '#123f5c'], [.6, '#2b8079'], [1, '#8cc27a']],
         (b) => {
           glow(b, width * .75, height * .8, Math.min(width, height) * .65, light ? '255,246,196' : '196,214,140', light ? .7 : .17);
-          hill(b, .84, 13, 220, 1, light ? '#bfd6a0' : '#28432f');
-          const meadow = hill(b, .905, 10, 170, 3, light ? '#a5c484' : '#1d3425');
+          hill(b, .84, 13, 220, 1, light ? '#9ace6b' : '#4c9a55');
+          const meadow = hill(b, .905, 10, 170, 3, light ? '#74b84a' : '#2f7a3f');
           b.lineCap = 'round';
           for (let i = 0; i < width / 2.2; i++) {
             const x = rand(0, width);
             const y = rand(meadow(x), height);
             const tall = rand(8, 24);
-            b.strokeStyle = light ? '#7fa65f' : (i % 2 ? '#2f5138' : '#3d6444');
+            b.strokeStyle = light ? (i % 2 ? '#4f9a35' : '#8fd05f') : (i % 2 ? '#58b257' : '#256835');
             b.lineWidth = rand(.8, 1.8);
             b.beginPath();
             b.moveTo(x, y + 6);
             b.quadraticCurveTo(x, y - tall * .5, x + rand(-6, 6), y - tall);
             b.stroke();
           }
-          const blooms = ['#e9a9bb', '#f3ecd9', '#e6c566', '#b9a3d6'];
+          const blooms = ['#ff8fb3', '#fffaf0', '#ffd23f', '#b794f6'];
           for (let i = 0; i < width / 13; i++) {
             const x = rand(0, width);
             const y = rand(meadow(x) - 8, height - 6);
             const r = rand(1.8, 3.6);
-            b.globalAlpha = light ? .95 : .72;
+            b.globalAlpha = .96;
             b.fillStyle = blooms[i % blooms.length];
             for (let k = 0; k < 5; k++) {
               b.beginPath();
@@ -590,12 +644,12 @@
             b.globalAlpha = 1;
           }
           // A blossoming limb reaching in from the top corner.
-          b.strokeStyle = light ? '#8a6a58' : '#2c211f';
+          b.strokeStyle = light ? '#8a5a48' : '#4a2f2c';
           const reach = Math.min(width * .075, 105);
           branch(b, width + 8, height * .1, reach, Math.PI * .93, 6, 4, (x, y) => {
             for (let i = 0; i < 4; i++) {
               b.fillStyle = petals[i % petals.length];
-              b.globalAlpha = .7;
+              b.globalAlpha = .95;
               b.beginPath();
               b.arc(x + rand(-8, 8), y + rand(-8, 8), rand(2, 4.6), 0, 7);
               b.fill();
@@ -603,7 +657,7 @@
             }
           });
         });
-      const mote = light ? '150,160,70' : '232,238,176';
+      const mote = light ? '255,255,235' : '255,250,190';
       const motes = many(13000, 80, () => ({
         x: rand(0, width), y: rand(0, height), r: rand(1, 2.4), rise: rand(4, 11), offset: rand(0, 7)
       }));

@@ -32,9 +32,9 @@
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
 
-<aside class="crisis" aria-label="Crisis help">
+<header class="crisis">
   <details class="crisis-menu">
-    <summary><span class="crisis-cta">In Danger Now?</span> <span class="crisis-sub">Free help, day or night</span></summary>
+    <summary><span class="crisis-cta">In Danger Now?</span></summary>
     <div class="crisis-panel">
       <p>If you are in danger or thinking about hurting yourself, <a href="https://988lifeline.org" target="_blank" rel="noopener">call or text 988</a> (free, confidential, 24/7) or call 911 in an emergency.</p>
       <div class="crisis-actions">
@@ -44,7 +44,54 @@
       </div>
     </div>
   </details>
-</aside>
+
+  <!-- Atmosphere: background, sound, light or dark -->
+  <div class="atmosphere js-only">
+    <button type="button" class="pill" id="pill" aria-expanded="false" aria-controls="drawer">Atmosphere<span id="pill-sound"></span></button>
+    <div class="drawer" id="drawer" role="group" aria-label="Atmosphere settings" hidden>
+      <fieldset>
+        <legend>Background</legend>
+        <div class="choices">
+          <label><input type="radio" name="scene" value="night" checked><span>Night Sky</span></label>
+          <label><input type="radio" name="scene" value="winter"><span>Winter</span></label>
+          <label><input type="radio" name="scene" value="autumn"><span>Autumn</span></label>
+          <label><input type="radio" name="scene" value="spring"><span>Spring</span></label>
+          <label><input type="radio" name="scene" value="still"><span>Still</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Movement</legend>
+        <div class="choices">
+          <label><input type="radio" name="motion" value="on"><span>On</span></label>
+          <label><input type="radio" name="motion" value="off" checked><span>Off</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Sound</legend>
+        <div class="choices">
+          <label><input type="radio" name="sound" value="off" checked autocomplete="off"><span>Off</span></label>
+          <label><input type="radio" name="sound" value="rain" autocomplete="off"><span>Soft Rain</span></label>
+          <label><input type="radio" name="sound" value="steady" autocomplete="off"><span>Steady Rain</span></label>
+          <label><input type="radio" name="sound" value="roof" autocomplete="off"><span>Rain on a Tin Roof</span></label>
+          <label><input type="radio" name="sound" value="thunder" autocomplete="off"><span>Rain and Far-Off Thunder</span></label>
+          <label><input type="radio" name="sound" value="waves" autocomplete="off"><span>Ocean Waves</span></label>
+          <label><input type="radio" name="sound" value="birds" autocomplete="off"><span>Morning Birds</span></label>
+          <label><input type="radio" name="sound" value="wind" autocomplete="off"><span>Prairie Night Wind</span></label>
+          <label><input type="radio" name="sound" value="fire" autocomplete="off"><span>Gentle Campfire Crackle</span></label>
+          <label><input type="radio" name="sound" value="drone" autocomplete="off"><span>Deep Quiet Drone</span></label>
+        </div>
+        <label class="volume">Volume <input type="range" id="volume" min="0" max="100" value="45" autocomplete="off"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Screen</legend>
+        <div class="choices">
+          <label><input type="radio" name="mode" value="dark" checked><span>Dark</span></label>
+          <label><input type="radio" name="mode" value="light"><span>Light</span></label>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+</header>
 
 <main>
   <!-- 1. Welcome -->
@@ -53,12 +100,25 @@
       <svg class="mark" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M5 45C5 20 26 5 60 7 36 13 19 25 5 45z"/><path d="M14 51c3-19 19-31 43-32-17 7-30 17-43 32z"/><path d="M25 56c4-14 15-23 29-25-9 7-17 15-29 25z"/><circle class="light" cx="48" cy="50" r="4.5"/></svg>
       <span>Under His Cover</span>
     </div>
-    <h1>You’re not here by accident. <span>Take a breath.</span></h1>
-    <figure class="verse verse-hero">
-      <blockquote><p>Come unto me, all ye that labour and are heavy laden, and I will give you rest.</p></blockquote>
-      <figcaption>Matthew 11:28 <abbr title="King James Version">KJV</abbr></figcaption>
-    </figure>
-    <button type="button" class="breathe-btn js-only" data-breathe>Take a Breath</button>
+
+    <!-- Kaleb's card -->
+    <div class="me">
+      <img src="assets/kaleb.jpg" width="96" height="96" alt="Kaleb Diehl, smiling">
+      <div>
+        <p class="me-name">Hi, I’m Kaleb.</p>
+        <p>Need someone to talk to? Message me, or follow along for more mindset posts.</p>
+        <a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Kaleb Diehl on Facebook</a>
+      </div>
+      <p class="me-note">I can’t always answer right away. If it’s urgent, tap In Danger Now.</p>
+    </div>
+    <div class="welcome">
+      <h1>You’re not here by accident. <span>Take a breath.</span></h1>
+      <figure class="verse verse-hero">
+        <blockquote><p>Come unto me, all ye that labour and are heavy laden, and I will give you rest.</p></blockquote>
+        <figcaption>Matthew 11:28 <abbr title="King James Version">KJV</abbr></figcaption>
+      </figure>
+      <button type="button" class="breathe-btn js-only" data-breathe>Take a Breath</button>
+    </div>
     <a class="scroll-hint" href="#carrying">When you’re ready, keep going
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
     </a>
@@ -84,10 +144,15 @@
             <blockquote><p>For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.</p></blockquote>
             <figcaption>2 Timothy 1:7 <abbr title="King James Version">KJV</abbr></figcaption>
           </figure>
-          <h4>Hold on to this</h4>
-          <p>Being afraid doesn’t mean my faith is broken. David was afraid, and he said so. I can be scared and still be held.</p>
-          <h4>A short prayer</h4>
-          <p class="prayer">Lord, I’m afraid, and You already know why. Stay close to me tonight. Hold me up where I can’t hold myself. Amen.</p>
+          <div class="say hold">
+            <h4>Hold on to this</h4>
+            <p>Being afraid doesn’t mean my faith is broken. David was afraid, and he said so. I can be scared and still be held.</p>
+          </div>
+          <div class="say pray">
+            <h4>A short prayer</h4>
+            <p class="prayer">Lord, I’m afraid, and You already know why. Stay close to me tonight. Hold me up where I can’t hold myself. Amen.</p>
+          </div>
+          <div class="talk"><img src="assets/kaleb.jpg" width="48" height="48" alt="" loading="lazy"><a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Talk with Kaleb Diehl</a></div>
           <div class="panel-actions">
             <button type="button" class="text-btn js-only" data-share="fear" data-title="Fear">Send this to someone</button>
             <button type="button" class="text-btn js-only" data-close>Close</button>
@@ -109,10 +174,15 @@
             <blockquote><p>In the multitude of my thoughts within me thy comforts delight my soul.</p></blockquote>
             <figcaption>Psalm 94:19 <abbr title="King James Version">KJV</abbr></figcaption>
           </figure>
-          <h4>Hold on to this</h4>
-          <p>“Be careful for nothing” is old English for “don’t be anxious about anything.” I don’t have to solve tomorrow from this bed. I can hand over one worry at a time, and I can hand over the same one twice.</p>
-          <h4>A short prayer</h4>
-          <p class="prayer">God, my mind won’t slow down. Here is the thing I keep turning over. I’m giving it to You, and I’ll give it to You again in ten minutes if I have to. Give me Your peace. Amen.</p>
+          <div class="say hold">
+            <h4>Hold on to this</h4>
+            <p>“Be careful for nothing” is old English for “don’t be anxious about anything.” I don’t have to solve tomorrow from this bed. I can hand over one worry at a time, and I can hand over the same one twice.</p>
+          </div>
+          <div class="say pray">
+            <h4>A short prayer</h4>
+            <p class="prayer">God, my mind won’t slow down. Here is the thing I keep turning over. I’m giving it to You, and I’ll give it to You again in ten minutes if I have to. Give me Your peace. Amen.</p>
+          </div>
+          <div class="talk"><img src="assets/kaleb.jpg" width="48" height="48" alt="" loading="lazy"><a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Talk with Kaleb Diehl</a></div>
           <div class="panel-actions">
             <button type="button" class="text-btn js-only" data-share="anxiety" data-title="Anxiety">Send this to someone</button>
             <button type="button" class="text-btn js-only" data-close>Close</button>
@@ -134,10 +204,15 @@
             <blockquote><p>And God shall wipe away all tears from their eyes; and there shall be no more death, neither sorrow, nor crying, neither shall there be any more pain: for the former things are passed away.</p></blockquote>
             <figcaption>Revelation 21:4 <abbr title="King James Version">KJV</abbr></figcaption>
           </figure>
-          <h4>Hold on to this</h4>
-          <p>I hurt this much because I loved that much. I don’t have to be over it by any certain day. God is near to broken hearts, and mine counts.</p>
-          <h4>A short prayer</h4>
-          <p class="prayer">Father, I miss them. I don’t have better words than that. Sit with me in it, and carry what I can’t. Amen.</p>
+          <div class="say hold">
+            <h4>Hold on to this</h4>
+            <p>I hurt this much because I loved that much. I don’t have to be over it by any certain day. God is near to broken hearts, and mine counts.</p>
+          </div>
+          <div class="say pray">
+            <h4>A short prayer</h4>
+            <p class="prayer">Father, I miss them. I don’t have better words than that. Sit with me in it, and carry what I can’t. Amen.</p>
+          </div>
+          <div class="talk"><img src="assets/kaleb.jpg" width="48" height="48" alt="" loading="lazy"><a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Talk with Kaleb Diehl</a></div>
           <div class="panel-actions">
             <button type="button" class="text-btn js-only" data-share="grief" data-title="Grief">Send this to someone</button>
             <button type="button" class="text-btn js-only" data-close>Close</button>
@@ -159,11 +234,16 @@
             <blockquote><p>Let your conversation be without covetousness; and be content with such things as ye have: for he hath said, I will never leave thee, nor forsake thee.</p></blockquote>
             <figcaption>Hebrews 13:5 <abbr title="King James Version">KJV</abbr></figcaption>
           </figure>
-          <h4>Hold on to this</h4>
-          <p>What I owe is a number. It is not my worth. I can open one envelope, make one call, and ask for help without shame.</p>
-          <h4>A short prayer</h4>
-          <p class="prayer">Lord, You know what’s due and You know what I have. Provide what we need. Show me the next right step, and help me sleep before I take it. Amen.</p>
+          <div class="say hold">
+            <h4>Hold on to this</h4>
+            <p>What I owe is a number. It is not my worth. I can open one envelope, make one call, and ask for help without shame.</p>
+          </div>
+          <div class="say pray">
+            <h4>A short prayer</h4>
+            <p class="prayer">Lord, You know what’s due and You know what I have. Provide what we need. Show me the next right step, and help me sleep before I take it. Amen.</p>
+          </div>
           <p class="help-line">For help with rent, food, or a power bill, <a href="tel:211">call 211</a> or visit <a href="https://www.211.org" target="_blank" rel="noopener">211.org</a>. It’s free, and it’s there for exactly this.</p>
+          <div class="talk"><img src="assets/kaleb.jpg" width="48" height="48" alt="" loading="lazy"><a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Talk with Kaleb Diehl</a></div>
           <div class="panel-actions">
             <button type="button" class="text-btn js-only" data-share="money" data-title="Money Trouble">Send this to someone</button>
             <button type="button" class="text-btn js-only" data-close>Close</button>
@@ -185,11 +265,16 @@
             <blockquote><p>It is of the <span class="lord">Lord</span>’s mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.</p></blockquote>
             <figcaption>Lamentations 3:22–23 <abbr title="King James Version">KJV</abbr></figcaption>
           </figure>
-          <h4>Hold on to this</h4>
-          <p>I am not the worst thing I’ve done to feel better. I don’t have to quit for the rest of my life tonight. I only have to make it through the next hour, and I don’t have to do that alone.</p>
-          <h4>A short prayer</h4>
-          <p class="prayer">Jesus, I’m tired of this having hold of me. Get me through this hour. Give me the nerve to tell one person the truth. Thank You that Your mercy is new in the morning. Amen.</p>
+          <div class="say hold">
+            <h4>Hold on to this</h4>
+            <p>I am not the worst thing I’ve done to feel better. I don’t have to quit for the rest of my life tonight. I only have to make it through the next hour, and I don’t have to do that alone.</p>
+          </div>
+          <div class="say pray">
+            <h4>A short prayer</h4>
+            <p class="prayer">Jesus, I’m tired of this having hold of me. Get me through this hour. Give me the nerve to tell one person the truth. Thank You that Your mercy is new in the morning. Amen.</p>
+          </div>
           <p class="help-line">When you’re ready to talk to somebody: SAMHSA’s National Helpline, <a href="tel:18006624357">1-800-662-4357</a>. Free, confidential, 24/7. They can point you to treatment near you.</p>
+          <div class="talk"><img src="assets/kaleb.jpg" width="48" height="48" alt="" loading="lazy"><a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Talk with Kaleb Diehl</a></div>
           <div class="panel-actions">
             <button type="button" class="text-btn js-only" data-share="addiction" data-title="Addiction">Send this to someone</button>
             <button type="button" class="text-btn js-only" data-close>Close</button>
@@ -211,11 +296,16 @@
             <blockquote><p>If I take the wings of the morning, and dwell in the uttermost parts of the sea; Even there shall thy hand lead me, and thy right hand shall hold me.</p></blockquote>
             <figcaption>Psalm 139:9–10 <abbr title="King James Version">KJV</abbr></figcaption>
           </figure>
-          <h4>Hold on to this</h4>
-          <p>Feeling alone and being abandoned are not the same thing. There’s nowhere I can go tonight that God isn’t already there. And one honest text to one person still counts as reaching out.</p>
-          <h4>A short prayer</h4>
-          <p class="prayer">God, it’s quiet here and I feel forgotten. Remind me that You’re in this room. Bring somebody across my path, and help me let them in. Amen.</p>
+          <div class="say hold">
+            <h4>Hold on to this</h4>
+            <p>Feeling alone and being abandoned are not the same thing. There’s nowhere I can go tonight that God isn’t already there. And one honest text to one person still counts as reaching out.</p>
+          </div>
+          <div class="say pray">
+            <h4>A short prayer</h4>
+            <p class="prayer">God, it’s quiet here and I feel forgotten. Remind me that You’re in this room. Bring somebody across my path, and help me let them in. Amen.</p>
+          </div>
           <p class="help-line">If it’s heavier than that tonight, a real person will answer: <a href="tel:988">call 988</a> or <a href="sms:988">text 988</a>. Free, private, any hour.</p>
+          <div class="talk"><img src="assets/kaleb.jpg" width="48" height="48" alt="" loading="lazy"><a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Talk with Kaleb Diehl</a></div>
           <div class="panel-actions">
             <button type="button" class="text-btn js-only" data-share="loneliness" data-title="Loneliness">Send this to someone</button>
             <button type="button" class="text-btn js-only" data-close>Close</button>
@@ -237,11 +327,16 @@
             <blockquote><p>There is therefore now no condemnation to them which are in Christ Jesus, who walk not after the flesh, but after the Spirit.</p></blockquote>
             <figcaption>Romans 8:1 <abbr title="King James Version">KJV</abbr></figcaption>
           </figure>
-          <h4>Hold on to this</h4>
-          <p>Falling is something that happened. It isn’t my name. God has never once needed me to be impressive before He would help me up.</p>
-          <h4>A short prayer</h4>
-          <p class="prayer">Lord, I feel like I’ve let everybody down, You included. Thank You that You don’t throw people away. Take my hand and help me stand back up. Amen.</p>
+          <div class="say hold">
+            <h4>Hold on to this</h4>
+            <p>Falling is something that happened. It isn’t my name. God has never once needed me to be impressive before He would help me up.</p>
+          </div>
+          <div class="say pray">
+            <h4>A short prayer</h4>
+            <p class="prayer">Lord, I feel like I’ve let everybody down, You included. Thank You that You don’t throw people away. Take my hand and help me stand back up. Amen.</p>
+          </div>
           <p class="help-line">If it’s heavier than that tonight, a real person will answer: <a href="tel:988">call 988</a> or <a href="sms:988">text 988</a>. Free, private, any hour.</p>
+          <div class="talk"><img src="assets/kaleb.jpg" width="48" height="48" alt="" loading="lazy"><a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Talk with Kaleb Diehl</a></div>
           <div class="panel-actions">
             <button type="button" class="text-btn js-only" data-share="failure" data-title="Feeling Like a Failure">Send this to someone</button>
             <button type="button" class="text-btn js-only" data-close>Close</button>
@@ -264,13 +359,16 @@
           <details class="panel" name="affirm" id="fear-of-poverty">
             <summary><h4>Poverty</h4></summary>
             <div class="panel-body">
-              <p class="affirmation">I have been without before, and I am still here. I’ll do the honest work in front of me and trust God for what I can’t reach.</p>
+              <div class="say hold"><p class="affirmation">I have been without before, and I am still here. I’ll do the honest work in front of me and trust God for what I can’t reach.</p></div>
               <figure class="verse">
                 <blockquote><p>I have been young, and now am old; yet have I not seen the righteous forsaken, nor his seed begging bread.</p></blockquote>
                 <figcaption>Psalm 37:25 <abbr title="King James Version">KJV</abbr></figcaption>
               </figure>
-              <h5>Breathe</h5>
-              <p>Breathe in slowly: “You know what I need.” Breathe out: “I am not on my own.”</p>
+              <div class="say pray">
+                <h5>Breathe</h5>
+                <p>Breathe in slowly: “You know what I need.” Breathe out: “I am not on my own.”</p>
+              </div>
+              <div class="talk"><img src="assets/kaleb.jpg" width="48" height="48" alt="" loading="lazy"><a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Talk with Kaleb Diehl</a></div>
               <div class="panel-actions">
                 <button type="button" class="text-btn js-only" data-breathe>Breathe with a guide</button>
                 <button type="button" class="text-btn js-only" data-share="fear-of-poverty" data-title="Poverty">Send this to someone</button>
@@ -281,13 +379,16 @@
           <details class="panel" name="affirm" id="fear-of-criticism">
             <summary><h4>Criticism</h4></summary>
             <div class="panel-body">
-              <p class="affirmation">People can have an opinion of me without having the last word on me. I’ll take what’s true, leave what’s cruel, and keep going.</p>
+              <div class="say hold"><p class="affirmation">People can have an opinion of me without having the last word on me. I’ll take what’s true, leave what’s cruel, and keep going.</p></div>
               <figure class="verse">
                 <blockquote><p>The <span class="lord">Lord</span> is on my side; I will not fear: what can man do unto me?</p></blockquote>
                 <figcaption>Psalm 118:6 <abbr title="King James Version">KJV</abbr></figcaption>
               </figure>
-              <h5>Breathe</h5>
-              <p>Breathe in and lift your shoulders. Breathe out and let them drop. Do it twice more.</p>
+              <div class="say pray">
+                <h5>Breathe</h5>
+                <p>Breathe in and lift your shoulders. Breathe out and let them drop. Do it twice more.</p>
+              </div>
+              <div class="talk"><img src="assets/kaleb.jpg" width="48" height="48" alt="" loading="lazy"><a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Talk with Kaleb Diehl</a></div>
               <div class="panel-actions">
                 <button type="button" class="text-btn js-only" data-breathe>Breathe with a guide</button>
                 <button type="button" class="text-btn js-only" data-share="fear-of-criticism" data-title="Criticism">Send this to someone</button>
@@ -298,13 +399,16 @@
           <details class="panel" name="affirm" id="fear-of-ill-health">
             <summary><h4>Ill Health</h4></summary>
             <div class="panel-body">
-              <p class="affirmation">My body may be struggling, but it isn’t all of who I am. I’ll keep the appointment, take the help, and let God be strong where I’m not.</p>
+              <div class="say hold"><p class="affirmation">My body may be struggling, but it isn’t all of who I am. I’ll keep the appointment, take the help, and let God be strong where I’m not.</p></div>
               <figure class="verse">
                 <blockquote><p>My flesh and my heart faileth: but God is the strength of my heart, and my portion for ever.</p></blockquote>
                 <figcaption>Psalm 73:26 <abbr title="King James Version">KJV</abbr></figcaption>
               </figure>
-              <h5>Breathe</h5>
-              <p>Rest a hand on your chest. Breathe in for four. Breathe out for six. Let that be enough for now.</p>
+              <div class="say pray">
+                <h5>Breathe</h5>
+                <p>Rest a hand on your chest. Breathe in for four. Breathe out for six. Let that be enough for now.</p>
+              </div>
+              <div class="talk"><img src="assets/kaleb.jpg" width="48" height="48" alt="" loading="lazy"><a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Talk with Kaleb Diehl</a></div>
               <div class="panel-actions">
                 <button type="button" class="text-btn js-only" data-breathe>Breathe with a guide</button>
                 <button type="button" class="text-btn js-only" data-share="fear-of-ill-health" data-title="Ill Health">Send this to someone</button>
@@ -315,13 +419,16 @@
           <details class="panel" name="affirm" id="fear-of-loss-of-love">
             <summary><h4>Loss of Love</h4></summary>
             <div class="panel-body">
-              <p class="affirmation">People may leave, and it may hurt for a long time. There is one love that isn’t going anywhere, and it already has me.</p>
+              <div class="say hold"><p class="affirmation">People may leave, and it may hurt for a long time. There is one love that isn’t going anywhere, and it already has me.</p></div>
               <figure class="verse">
                 <blockquote><p>For I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, Nor height, nor depth, nor any other creature, shall be able to separate us from the love of God, which is in Christ Jesus our Lord.</p></blockquote>
                 <figcaption>Romans 8:38–39 <abbr title="King James Version">KJV</abbr></figcaption>
               </figure>
-              <h5>Breathe</h5>
-              <p>Breathe in: “I am loved.” Breathe out: “That can’t be taken.”</p>
+              <div class="say pray">
+                <h5>Breathe</h5>
+                <p>Breathe in: “I am loved.” Breathe out: “That can’t be taken.”</p>
+              </div>
+              <div class="talk"><img src="assets/kaleb.jpg" width="48" height="48" alt="" loading="lazy"><a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Talk with Kaleb Diehl</a></div>
               <div class="panel-actions">
                 <button type="button" class="text-btn js-only" data-breathe>Breathe with a guide</button>
                 <button type="button" class="text-btn js-only" data-share="fear-of-loss-of-love" data-title="Loss of Love">Send this to someone</button>
@@ -332,13 +439,16 @@
           <details class="panel" name="affirm" id="fear-of-old-age">
             <summary><h4>Old Age</h4></summary>
             <div class="panel-body">
-              <p class="affirmation">I am not running out of worth. The God who carried me when I was young has promised to carry me when I’m gray.</p>
+              <div class="say hold"><p class="affirmation">I am not running out of worth. The God who carried me when I was young has promised to carry me when I’m gray.</p></div>
               <figure class="verse">
                 <blockquote><p>And even to your old age I am he; and even to hoar hairs will I carry you: I have made, and I will bear; even I will carry, and will deliver you.</p></blockquote>
                 <figcaption>Isaiah 46:4 <abbr title="King James Version">KJV</abbr></figcaption>
               </figure>
-              <h5>Breathe</h5>
-              <p>Take one breath for the years behind you, and one for today.</p>
+              <div class="say pray">
+                <h5>Breathe</h5>
+                <p>Take one breath for the years behind you, and one for today.</p>
+              </div>
+              <div class="talk"><img src="assets/kaleb.jpg" width="48" height="48" alt="" loading="lazy"><a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Talk with Kaleb Diehl</a></div>
               <div class="panel-actions">
                 <button type="button" class="text-btn js-only" data-breathe>Breathe with a guide</button>
                 <button type="button" class="text-btn js-only" data-share="fear-of-old-age" data-title="Old Age">Send this to someone</button>
@@ -349,14 +459,17 @@
           <details class="panel" name="affirm" id="fear-of-death">
             <summary><h4>Death</h4></summary>
             <div class="panel-body">
-              <p class="affirmation">I don’t have to have death figured out tonight. The One who beat it is with me now, and today I am still here, on purpose.</p>
+              <div class="say hold"><p class="affirmation">I don’t have to have death figured out tonight. The One who beat it is with me now, and today I am still here, on purpose.</p></div>
               <figure class="verse">
                 <blockquote><p>Jesus said unto her, I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live:</p></blockquote>
                 <figcaption>John 11:25 <abbr title="King James Version">KJV</abbr></figcaption>
               </figure>
-              <h5>Breathe</h5>
-              <p>Feel the bed or the floor holding you up. Breathe in for four. Breathe out for six. You’re here.</p>
+              <div class="say pray">
+                <h5>Breathe</h5>
+                <p>Feel the bed or the floor holding you up. Breathe in for four. Breathe out for six. You’re here.</p>
+              </div>
               <p class="help-line">If the fear tonight is that part of you wants to die, please don’t sit with that alone. <a href="tel:988">Call 988</a> or <a href="sms:988">text 988</a> right now. Someone will answer.</p>
+              <div class="talk"><img src="assets/kaleb.jpg" width="48" height="48" alt="" loading="lazy"><a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Talk with Kaleb Diehl</a></div>
               <div class="panel-actions">
                 <button type="button" class="text-btn js-only" data-breathe>Breathe with a guide</button>
                 <button type="button" class="text-btn js-only" data-share="fear-of-death" data-title="Death">Send this to someone</button>
@@ -371,13 +484,16 @@
           <details class="panel" name="affirm" id="quiet-your-mind">
             <summary><h4>Quiet Your Mind</h4></summary>
             <div class="panel-body">
-              <p class="affirmation">I don’t have to win an argument with every thought. I can let them go by and set my mind on one thing that holds still.</p>
+              <div class="say hold"><p class="affirmation">I don’t have to win an argument with every thought. I can let them go by and set my mind on one thing that holds still.</p></div>
               <figure class="verse">
                 <blockquote><p>Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee.</p></blockquote>
                 <figcaption>Isaiah 26:3 <abbr title="King James Version">KJV</abbr></figcaption>
               </figure>
-              <h5>Breathe</h5>
-              <p>Breathe in: “perfect peace.” Breathe out: “stayed on Thee.”</p>
+              <div class="say pray">
+                <h5>Breathe</h5>
+                <p>Breathe in: “perfect peace.” Breathe out: “stayed on Thee.”</p>
+              </div>
+              <div class="talk"><img src="assets/kaleb.jpg" width="48" height="48" alt="" loading="lazy"><a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Talk with Kaleb Diehl</a></div>
               <div class="panel-actions">
                 <button type="button" class="text-btn js-only" data-breathe>Breathe with a guide</button>
                 <button type="button" class="text-btn js-only" data-share="quiet-your-mind" data-title="Quiet Your Mind">Send this to someone</button>
@@ -388,13 +504,16 @@
           <details class="panel" name="affirm" id="starting-over">
             <summary><h4>Starting Over</h4></summary>
             <div class="panel-body">
-              <p class="affirmation">It isn’t too late, and I’m not too far gone. Starting over isn’t failing. It’s the bravest thing I’ll do today.</p>
+              <div class="say hold"><p class="affirmation">It isn’t too late, and I’m not too far gone. Starting over isn’t failing. It’s the bravest thing I’ll do today.</p></div>
               <figure class="verse">
                 <blockquote><p>Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new.</p></blockquote>
                 <figcaption>2 Corinthians 5:17 <abbr title="King James Version">KJV</abbr></figcaption>
               </figure>
-              <h5>Breathe</h5>
-              <p>Breathe out first, all the way. Now let the new breath come in by itself.</p>
+              <div class="say pray">
+                <h5>Breathe</h5>
+                <p>Breathe out first, all the way. Now let the new breath come in by itself.</p>
+              </div>
+              <div class="talk"><img src="assets/kaleb.jpg" width="48" height="48" alt="" loading="lazy"><a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Talk with Kaleb Diehl</a></div>
               <div class="panel-actions">
                 <button type="button" class="text-btn js-only" data-breathe>Breathe with a guide</button>
                 <button type="button" class="text-btn js-only" data-share="starting-over" data-title="Starting Over">Send this to someone</button>
@@ -405,13 +524,16 @@
           <details class="panel" name="affirm" id="waiting">
             <summary><h4>Waiting &amp; Patience</h4></summary>
             <div class="panel-body">
-              <p class="affirmation">Slow isn’t the same as no. I can wait without quitting, and rest without giving up.</p>
+              <div class="say hold"><p class="affirmation">Slow isn’t the same as no. I can wait without quitting, and rest without giving up.</p></div>
               <figure class="verse">
                 <blockquote><p>But they that wait upon the <span class="lord">Lord</span> shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.</p></blockquote>
                 <figcaption>Isaiah 40:31 <abbr title="King James Version">KJV</abbr></figcaption>
               </figure>
-              <h5>Breathe</h5>
-              <p>Breathe in for four. Hold for four, with nothing to fix. Breathe out for six.</p>
+              <div class="say pray">
+                <h5>Breathe</h5>
+                <p>Breathe in for four. Hold for four, with nothing to fix. Breathe out for six.</p>
+              </div>
+              <div class="talk"><img src="assets/kaleb.jpg" width="48" height="48" alt="" loading="lazy"><a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Talk with Kaleb Diehl</a></div>
               <div class="panel-actions">
                 <button type="button" class="text-btn js-only" data-breathe>Breathe with a guide</button>
                 <button type="button" class="text-btn js-only" data-share="waiting" data-title="Waiting &amp; Patience">Send this to someone</button>
@@ -422,13 +544,16 @@
           <details class="panel" name="affirm" id="enough-for-today">
             <summary><h4>Enough for Today</h4></summary>
             <div class="panel-body">
-              <p class="affirmation">I only have to carry today, and today is nearly done. Whatever tomorrow needs, I’ll meet it tomorrow, with help.</p>
+              <div class="say hold"><p class="affirmation">I only have to carry today, and today is nearly done. Whatever tomorrow needs, I’ll meet it tomorrow, with help.</p></div>
               <figure class="verse">
                 <blockquote><p>Take therefore no thought for the morrow: for the morrow shall take thought for the things of itself. Sufficient unto the day is the evil thereof.</p></blockquote>
                 <figcaption>Matthew 6:34 <abbr title="King James Version">KJV</abbr></figcaption>
               </figure>
-              <h5>Breathe</h5>
-              <p>One breath in. One breath out. That was all this moment asked of you.</p>
+              <div class="say pray">
+                <h5>Breathe</h5>
+                <p>One breath in. One breath out. That was all this moment asked of you.</p>
+              </div>
+              <div class="talk"><img src="assets/kaleb.jpg" width="48" height="48" alt="" loading="lazy"><a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Talk with Kaleb Diehl</a></div>
               <div class="panel-actions">
                 <button type="button" class="text-btn js-only" data-breathe>Breathe with a guide</button>
                 <button type="button" class="text-btn js-only" data-share="enough-for-today" data-title="Enough for Today">Send this to someone</button>
@@ -555,73 +680,31 @@
   <p>All Scripture is from the King James Version.</p>
 </footer>
 
-<!-- Atmosphere: background, sound, light or dark -->
-<div class="atmosphere js-only">
-  <div class="drawer" id="drawer" role="group" aria-label="Atmosphere settings" hidden>
-    <fieldset>
-      <legend>Background</legend>
-      <div class="choices">
-        <label><input type="radio" name="scene" value="night" checked><span>Night Sky</span></label>
-        <label><input type="radio" name="scene" value="winter"><span>Winter</span></label>
-        <label><input type="radio" name="scene" value="autumn"><span>Autumn</span></label>
-        <label><input type="radio" name="scene" value="spring"><span>Spring</span></label>
-        <label><input type="radio" name="scene" value="still"><span>Still</span></label>
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>Movement</legend>
-      <div class="choices">
-        <label><input type="radio" name="motion" value="on"><span>On</span></label>
-        <label><input type="radio" name="motion" value="off" checked><span>Off</span></label>
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>Sound</legend>
-      <div class="choices">
-        <label><input type="radio" name="sound" value="off" checked autocomplete="off"><span>Off</span></label>
-        <label><input type="radio" name="sound" value="rain" autocomplete="off"><span>Soft Rain</span></label>
-        <label><input type="radio" name="sound" value="steady" autocomplete="off"><span>Steady Rain</span></label>
-        <label><input type="radio" name="sound" value="roof" autocomplete="off"><span>Rain on a Tin Roof</span></label>
-        <label><input type="radio" name="sound" value="thunder" autocomplete="off"><span>Rain and Far-Off Thunder</span></label>
-        <label><input type="radio" name="sound" value="waves" autocomplete="off"><span>Ocean Waves</span></label>
-        <label><input type="radio" name="sound" value="birds" autocomplete="off"><span>Morning Birds</span></label>
-        <label><input type="radio" name="sound" value="wind" autocomplete="off"><span>Prairie Night Wind</span></label>
-        <label><input type="radio" name="sound" value="fire" autocomplete="off"><span>Gentle Campfire Crackle</span></label>
-        <label><input type="radio" name="sound" value="drone" autocomplete="off"><span>Deep Quiet Drone</span></label>
-      </div>
-      <label class="volume">Volume <input type="range" id="volume" min="0" max="100" value="45" autocomplete="off"></label>
-    </fieldset>
-    <fieldset>
-      <legend>Screen</legend>
-      <div class="choices">
-        <label><input type="radio" name="mode" value="dark" checked><span>Dark</span></label>
-        <label><input type="radio" name="mode" value="light"><span>Light</span></label>
-      </div>
-    </fieldset>
-  </div>
-  <button type="button" class="pill" id="pill" aria-expanded="false" aria-controls="drawer">Atmosphere<span id="pill-sound"></span></button>
-</div>
-
 <!-- Guided breathing -->
-<dialog id="breath" aria-labelledby="breath-title">
+<dialog id="breath" aria-labelledby="breath-title" data-phase="ready">
+  <button type="button" class="breath-x" id="breath-close">Close</button>
   <h2 id="breath-title">Take a Breath</h2>
-  <div class="orb-wrap">
-    <div class="orb" id="orb" aria-hidden="true"></div>
-    <div class="orb-text">
-      <p id="phase" aria-live="polite">Get comfortable</p>
-      <p id="count" aria-hidden="true"></p>
-    </div>
+  <p id="phase" aria-live="polite">Press Start when you’re ready.</p>
+  <div class="orb-wrap" aria-hidden="true">
+    <div class="orb" id="orb"></div>
+    <p id="count"></p>
   </div>
-  <p class="breath-note">In for 4, hold for 4, out for 6. Stay as long as you like.</p>
-  <button type="button" class="line-btn" id="breath-close">I’m done for now</button>
-  <details class="breath-help">
-    <summary>In Danger Now?</summary>
-    <div class="crisis-actions">
-      <a href="tel:988">Call 988</a>
-      <a href="sms:988">Text 988</a>
-      <a href="tel:911">Call 911</a>
-    </div>
-  </details>
+  <div class="breath-controls">
+    <button type="button" class="breath-main" id="breath-toggle">Start</button>
+    <button type="button" id="breath-stop" disabled>Stop</button>
+    <button type="button" id="breath-voice" aria-pressed="false" hidden>Voice: Off</button>
+  </div>
+  <div class="breath-foot">
+    <a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Talk with Kaleb Diehl</a>
+    <details class="breath-help">
+      <summary>In Danger Now?</summary>
+      <div class="crisis-actions">
+        <a href="tel:988">Call 988</a>
+        <a href="sms:988">Text 988</a>
+        <a href="tel:911">Call 911</a>
+      </div>
+    </details>
+  </div>
 </dialog>
 
 <p class="toast" id="toast" role="status"></p>
