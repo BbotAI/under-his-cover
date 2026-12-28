@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "Under His Cover",
+  "short_name": "Under His Cover",
+  "description": "A quiet page for a hard night. Scripture, a slow breath, and real help if you need it.",
+  "lang": "en-US",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1730",
+  "theme_color": "#1a2740",
+  "categories": ["lifestyle", "books"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "assets/screen-phone.jpg", "sizes": "780x1560", "type": "image/jpeg", "form_factor": "narrow", "label": "The welcome screen" },
+    { "src": "assets/screen-wide.jpg", "sizes": "1280x800", "type": "image/jpeg", "form_factor": "wide", "label": "The welcome screen on a computer" }
+  ]
+}

@@ -62,6 +62,13 @@
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<!-- Lets people keep this page on their home screen like an app -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Under His Cover">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preload" href="assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script src="script.js"></script>
@@ -84,7 +91,7 @@
 
   <!-- Atmosphere: background, sound, light or dark -->
   <div class="atmosphere js-only">
-    <button type="button" class="pill" id="pill" aria-expanded="false" aria-controls="drawer">Atmosphere<span id="pill-sound"></span></button>
+    <button type="button" class="pill" id="pill" aria-expanded="false" aria-controls="drawer">Atmosphere</button>
     <div class="drawer" id="drawer" role="group" aria-label="Atmosphere settings" hidden>
       <fieldset>
         <legend>Background</legend>
@@ -102,25 +109,6 @@
           <label><input type="radio" name="motion" value="on"><span>On</span></label>
           <label><input type="radio" name="motion" value="off" checked><span>Off</span></label>
         </div>
-      </fieldset>
-      <fieldset>
-        <legend>Sound</legend>
-        <div class="choices">
-          <label><input type="radio" name="sound" value="off" checked autocomplete="off"><span>Off</span></label>
-          <label><input type="radio" name="sound" value="rain" autocomplete="off"><span>Soft Rain</span></label>
-          <label><input type="radio" name="sound" value="steady" autocomplete="off"><span>Steady Rain</span></label>
-          <label><input type="radio" name="sound" value="roof" autocomplete="off"><span>Rain on a Tin Roof</span></label>
-          <label><input type="radio" name="sound" value="thunder" autocomplete="off"><span>Rain and Far-Off Thunder</span></label>
-          <label><input type="radio" name="sound" value="waves" autocomplete="off"><span>Ocean Waves</span></label>
-          <label><input type="radio" name="sound" value="birds" autocomplete="off"><span>Morning Birds</span></label>
-          <label><input type="radio" name="sound" value="meadowlark" autocomplete="off"><span>Prairie Meadowlarks</span></label>
-        <label><input type="radio" name="sound" value="dove" autocomplete="off"><span>Mourning Doves</span></label>
-        <label><input type="radio" name="sound" value="quail" autocomplete="off"><span>Bobwhite Quail</span></label>
-        <label><input type="radio" name="sound" value="owl" autocomplete="off"><span>Night Owl and Crickets</span></label>
-        <label><input type="radio" name="sound" value="wind" autocomplete="off"><span>Prairie Night Wind</span></label>
-          <label><input type="radio" name="sound" value="fire" autocomplete="off"><span>Gentle Campfire Crackle</span></label>
-          </div>
-        <label class="volume">Volume <input type="range" id="volume" min="0" max="100" value="45" autocomplete="off"></label>
       </fieldset>
       <fieldset>
         <legend>Screen</legend>
@@ -157,7 +145,10 @@
         <blockquote><p>Come unto me, all ye that labour and are heavy laden, and I will give you rest.</p></blockquote>
         <figcaption>Matthew 11:28 <abbr title="King James Version">KJV</abbr></figcaption>
       </figure>
-      <button type="button" class="breathe-btn js-only" data-breathe>Take a Breath</button>
+      <div class="welcome-actions js-only">
+        <button type="button" class="breathe-btn" data-breathe>Take a Breath</button>
+        <button type="button" class="line-btn" data-install>Add to Phone</button>
+      </div>
     </div>
     <a class="scroll-hint" href="#carrying">When you’re ready, keep going
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
@@ -707,6 +698,13 @@
         <h3><a href="https://www.google.com/maps/search/churches+near+me" target="_blank" rel="noopener">Find a church near you</a></h3>
         <p>Opens a map. Look for one that teaches from the Bible, and call first if walking in cold feels like too much.</p>
       </li>
+      <li class="js-only" data-install-row>
+        <h3>Keep this on your phone</h3>
+        <p>Put it on your home screen and it opens like an app, even with no signal. Free, and nothing to sign up for.</p>
+        <div class="share-row">
+          <button type="button" class="line-btn" data-install>Add to Phone</button>
+        </div>
+      </li>
       <li>
         <h3>Send this page to a friend</h3>
         <p>You might know somebody else who’s awake.</p>
@@ -737,7 +735,6 @@
   <div class="breath-controls">
     <button type="button" class="breath-main" id="breath-toggle">Start</button>
     <button type="button" id="breath-stop" disabled>Stop</button>
-    <button type="button" id="breath-voice" aria-pressed="false" hidden>Voice: Off</button>
   </div>
   <div class="breath-foot">
     <a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Find Kaleb on Facebook</a>
@@ -749,6 +746,53 @@
         <a href="tel:911">Call 911</a>
       </div>
     </details>
+  </div>
+</dialog>
+
+<!-- Add to home screen -->
+<dialog id="install" aria-labelledby="install-title">
+  <div class="install-head">
+    <img src="assets/icon-192.png" width="72" height="72" alt="" loading="lazy">
+    <div>
+      <h2 id="install-title">Add to your home screen</h2>
+      <p>It takes about ten seconds.</p>
+    </div>
+  </div>
+  <p class="install-inapp" id="install-inapp" hidden>You’re inside another app’s browser, which usually can’t do this. Tap the menu (three dots), choose <b>Open in browser</b>, then come back to this button. You can also copy the link and paste it into Safari or Chrome.</p>
+  <details name="install" id="install-ios">
+    <summary>iPhone or iPad</summary>
+    <ol>
+      <li>Tap the <b>Share</b> button, the square with an arrow pointing up. If you don’t see it, tap the <b>three dots</b> first, then <b>Share</b>.</li>
+      <li>Scroll down and tap <b>Add to Home Screen</b>. You may need to tap <b>View More</b> to find it.</li>
+      <li>Tap <b>Add</b>.</li>
+    </ol>
+  </details>
+  <details name="install" id="install-android">
+    <summary>Android</summary>
+    <ol>
+      <li>Tap the <b>three dots</b> at the top right of Chrome.</li>
+      <li>Tap <b>Add to Home screen</b>.</li>
+      <li>Tap <b>Install</b> or <b>Add</b>.</li>
+    </ol>
+  </details>
+  <details name="install" id="install-samsung">
+    <summary>Samsung Internet</summary>
+    <ol>
+      <li>Tap the <b>three lines</b> at the bottom right.</li>
+      <li>Tap <b>Add page to</b>, then <b>Home screen</b>.</li>
+      <li>Tap <b>Add</b>.</li>
+    </ol>
+  </details>
+  <details name="install" id="install-desktop">
+    <summary>Computer</summary>
+    <ol>
+      <li>In Chrome or Edge, look for the <b>install</b> icon at the right end of the address bar.</li>
+      <li>Click it, then click <b>Install</b>.</li>
+    </ol>
+  </details>
+  <div class="install-actions">
+    <button type="button" class="line-btn" data-copy>Copy link</button>
+    <button type="button" class="solid-btn" id="install-close">Done</button>
   </div>
 </dialog>
 

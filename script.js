@@ -33,12 +33,11 @@
     setUpSharing($, $$);
     setUpBreathing($, $$);
     const scenery = createScenery($('#sky'));
-    const mixer = createMixer();
-    setUpAtmosphere($, $$, scenery, mixer);
+    setUpAtmosphere($, $$, scenery);
+    setUpInstall($, $$);
 
     const onVisibility = () => {
-      if (document.hidden) { scenery.stop(); mixer.pause(); }
-      else { scenery.start(); mixer.resume(); }
+      if (document.hidden) scenery.stop(); else scenery.start();
     };
     document.addEventListener('visibilitychange', onVisibility);
     reduceMotion.addEventListener('change', () => {
@@ -118,6 +117,7 @@
 
     const say = (message) => {
       toast.textContent = message;
+      ($('dialog[open]') || document.body).append(toast); // stay above an open dialog
       toast.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
@@ -160,7 +160,6 @@
     const countText = $('#count');
     const toggle = $('#breath-toggle');
     const stopButton = $('#breath-stop');
-    const voice = $('#breath-voice');
     const SMALL = .5;
     const PHASES = [
       { name: 'in', label: 'OK, breathe in for 4 seconds', seconds: 4, from: SMALL, to: 1 },
@@ -173,19 +172,6 @@
     let elapsed = 0;    // milliseconds into this phase
     let last = 0;
     let movement = null;
-    let speaking = false;
-
-    const speech = window.speechSynthesis;
-    voice.hidden = !speech;
-    const say = (words) => {
-      if (!speech) return;
-      speech.cancel();
-      if (!speaking) return;
-      const line = new SpeechSynthesisUtterance(words);
-      line.rate = .85;
-      line.volume = .8;
-      speech.speak(line);
-    };
 
     const showCount = () => {
       const { name, seconds } = PHASES[phase];
@@ -205,7 +191,6 @@
         { duration: seconds * 1000, easing: 'ease-in-out', fill: 'forwards' }
       );
       movement.currentTime = elapsed;
-      say(label);
     };
 
     const tick = () => {
@@ -234,7 +219,6 @@
       clearInterval(timer);
       timer = null;
       movement.pause();
-      speech?.cancel();
       toggle.textContent = 'Resume';
     };
 
@@ -245,7 +229,6 @@
       elapsed = 0;
       movement?.cancel();
       movement = null;
-      speech?.cancel();
       dialog.dataset.phase = 'ready';
       phaseText.textContent = 'Press Start when you’re ready.';
       countText.textContent = '';
@@ -260,12 +243,6 @@
     }));
     toggle.addEventListener('click', () => (timer ? pause() : run()));
     stopButton.addEventListener('click', () => { stop(); toggle.focus(); });
-    voice.addEventListener('click', () => {
-      speaking = !speaking;
-      voice.setAttribute('aria-pressed', String(speaking));
-      voice.textContent = speaking ? 'Voice: On' : 'Voice: Off';
-      say(timer ? PHASES[phase].label : 'Voice is on');
-    });
     $('#breath-close').addEventListener('click', () => dialog.close());
     dialog.addEventListener('close', () => {
       stop();
@@ -275,10 +252,9 @@
   }
 
   /* ---------- Atmosphere drawer ---------- */
-  function setUpAtmosphere($, $$, scenery, mixer) {
+  function setUpAtmosphere($, $$, scenery) {
     const pill = $('#pill');
     const drawer = $('#drawer');
-    const pillSound = $('#pill-sound');
     const themeColor = $('meta[name="theme-color"]');
 
     const toggle = (open) => {
@@ -297,7 +273,6 @@
     check('scene', root.dataset.scene);
     check('mode', root.dataset.mode);
     check('motion', root.dataset.motion);
-    check('sound', 'off'); // sound never starts by itself
     themeColor.content = getComputedStyle(root).getPropertyValue('--help-bg').trim();
 
     $$('input[name="scene"]').forEach((input) => input.addEventListener('change', () => {
@@ -315,16 +290,46 @@
       store.set('uhc-motion', input.value);
       scenery.start();
     }));
-    $$('input[name="sound"]').forEach((input) => input.addEventListener('change', () => {
-      mixer.play(input.value);
-      const on = input.value !== 'off';
-      pillSound.textContent = on ? '\u00a0♪' : '';
-      pill.setAttribute('aria-label', on ? 'Atmosphere, sound is on' : 'Atmosphere');
-    }));
+  }
 
-    const volume = $('#volume');
-    mixer.setVolume(volume.value / 100);
-    volume.addEventListener('input', () => mixer.setVolume(volume.value / 100));
+  /* ---------- Add to home screen ---------- */
+  function setUpInstall($, $$) {
+    const dialog = $('#install');
+    const agent = navigator.userAgent;
+    // iPads report themselves as Macs, so check for touch as well.
+    const apple = /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1);
+    const system = apple ? 'ios'
+      : /SamsungBrowser/.test(agent) ? 'samsung'
+      : /Android/.test(agent) ? 'android' : 'desktop';
+    let ready = null; // the browser's own install prompt, where it has one
+
+    if (navigator.standalone) root.classList.add('installed');
+    $('#install-inapp').hidden = !/FBAN|FBAV|FB_IAB|Instagram|Messenger|Snapchat|TikTok|musical_ly/.test(agent);
+    if (system === 'desktop') $$('.welcome-actions [data-install]').forEach((button) => { button.textContent = 'Add to Computer'; });
+
+    addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      ready = event;
+    });
+    addEventListener('appinstalled', () => root.classList.add('installed'));
+
+    $$('[data-install]').forEach((button) => button.addEventListener('click', async () => {
+      if (ready) {
+        const prompt = ready;
+        ready = null; // each prompt can only be used once
+        await prompt.prompt();
+        return;
+      }
+      $('#install-' + system).open = true;
+      dialog.showModal();
+    }));
+    $('#install-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+
+    // Keeps a copy on the device so the page still opens with no signal.
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
   }
 
   /* ---------- Background canvas ---------- */
@@ -734,400 +739,5 @@
     });
 
     return { start, stop };
-  }
-
-  /* ---------- Sound: made in the browser with Web Audio, no files ---------- */
-  function createMixer() {
-    let audio = null;   // AudioContext, created only after someone picks a sound
-    let master = null;
-    let current = null; // { out, stop } for the sound playing now
-    let chosen = 'off';
-    let volume = .45;
-    let suspendTimer;
-    const noise = {};
-
-    const level = () => volume * volume * 1.6; // closer to how ears judge loudness
-
-    function noiseBuffer(type) {
-      if (noise[type]) return noise[type];
-      const seconds = 6;
-      const rate = audio.sampleRate;
-      const overlap = Math.floor(rate / 2);
-      const total = seconds * rate;
-      const raw = new Float32Array(total + overlap);
-      let brown = 0, b0 = 0, b1 = 0, b2 = 0;
-      for (let i = 0; i < raw.length; i++) {
-        const white = Math.random() * 2 - 1;
-        if (type === 'brown') {
-          brown = (brown + .02 * white) / 1.02;
-          raw[i] = brown * 3.5;
-        } else if (type === 'pink') {
-          b0 = .99765 * b0 + white * .099046;
-          b1 = .963 * b1 + white * .2965164;
-          b2 = .57 * b2 + white * 1.0526913;
-          raw[i] = (b0 + b1 + b2 + white * .1848) * .16;
-        } else {
-          raw[i] = white;
-        }
-      }
-      // Blend the end into the start so the loop has no click.
-      const buffer = audio.createBuffer(1, total, rate);
-      const data = buffer.getChannelData(0);
-      data.set(raw.subarray(0, total));
-      for (let i = 0; i < overlap; i++) {
-        const t = i / overlap;
-        data[i] = raw[i] * Math.sqrt(t) + raw[total + i] * Math.sqrt(1 - t);
-      }
-      return (noise[type] = buffer);
-    }
-
-    // Each sound gets its own small kit, so stopping it stops everything it made.
-    function createKit() {
-      const out = audio.createGain();
-      out.gain.value = 0;
-      out.connect(master);
-      const sources = new Set();
-      const timers = new Set();
-
-      const kit = {
-        out,
-        gain(value, to = out) {
-          const node = audio.createGain();
-          node.gain.value = value;
-          node.connect(to);
-          return node;
-        },
-        filter(type, frequency, q, to) {
-          const node = audio.createBiquadFilter();
-          node.type = type;
-          node.frequency.value = frequency;
-          node.Q.value = q;
-          node.connect(to);
-          return node;
-        },
-        run(source, at = audio.currentTime, until) {
-          sources.add(source);
-          source.onended = () => { sources.delete(source); source.disconnect(); };
-          if (source.buffer) source.start(at, Math.random() * (source.buffer.duration - .5));
-          else source.start(at);
-          if (until) source.stop(until);
-          return source;
-        },
-        noise(type, to) {
-          const source = audio.createBufferSource();
-          source.buffer = noiseBuffer(type);
-          source.loop = true;
-          source.connect(to);
-          return source;
-        },
-        tone(frequency, to) {
-          const source = audio.createOscillator();
-          source.frequency.value = frequency;
-          source.connect(to);
-          return source;
-        },
-        // Slowly moves a setting up and down, like a gust or a swell.
-        sway(param, hertz, depth) {
-          kit.run(kit.tone(hertz, kit.gain(depth, param)));
-        },
-        repeat(task, minMs, maxMs) {
-          const again = () => {
-            const id = setTimeout(() => { timers.delete(id); task(); again(); }, minMs + Math.random() * (maxMs - minMs));
-            timers.add(id);
-          };
-          again();
-        },
-        stop(fade) {
-          timers.forEach(clearTimeout);
-          timers.clear();
-          const now = audio.currentTime;
-          out.gain.cancelScheduledValues(now);
-          out.gain.setTargetAtTime(0, now, fade / 4);
-          sources.forEach((source) => source.stop(now + fade));
-          setTimeout(() => out.disconnect(), fade * 1000 + 200);
-        }
-      };
-      return kit;
-    }
-
-    // One tiny burst of filtered noise: a raindrop or an ember.
-    function pop(kit, type, frequency, q, loudness, length) {
-      const now = audio.currentTime + .02;
-      const envelope = kit.gain(0);
-      envelope.gain.setValueAtTime(0, now);
-      envelope.gain.linearRampToValueAtTime(loudness, now + .002);
-      envelope.gain.exponentialRampToValueAtTime(.0001, now + length);
-      const filter = kit.filter(type, frequency, q, envelope);
-      const source = kit.noise('white', filter);
-      kit.run(source, now, now + length + .02);
-      source.addEventListener('ended', () => { filter.disconnect(); envelope.disconnect(); });
-    }
-
-    function rainfall(kit, { loud, tone, body, drops, drop }) {
-      const wash = kit.gain(loud);
-      kit.run(kit.noise('pink', kit.filter('highpass', 350, .3, kit.filter('lowpass', tone, .3, wash))));
-      kit.run(kit.noise('brown', kit.filter('lowpass', 320, .3, kit.gain(body))));
-      kit.sway(wash.gain, .06, loud * .16);
-      kit.repeat(() => pop(kit, 'bandpass', 1400 + Math.random() * 2600, 6, (.5 + Math.random()) * drop, .05), ...drops);
-    }
-
-    const any = (min, max) => min + Math.random() * (max - min);
-
-    // Open air with a soft echo, so each bird sits out in the distance.
-    function outdoors(kit, breeze = .07) {
-      const air = kit.gain(breeze);
-      kit.run(kit.noise('pink', kit.filter('bandpass', 700, .4, air)));
-      kit.sway(air.gain, .07, breeze * .4);
-      const echo = audio.createDelay(1);
-      echo.delayTime.value = .19;
-      const feedback = kit.gain(.32, echo);
-      echo.connect(kit.filter('lowpass', 2600, .3, feedback));
-      echo.connect(kit.gain(.3));
-
-      const note = (to, at, from, end, length, loud) => {
-        const envelope = kit.gain(0, to);
-        envelope.gain.setValueAtTime(0, at);
-        envelope.gain.linearRampToValueAtTime(loud, at + length * .25);
-        envelope.gain.linearRampToValueAtTime(0, at + length);
-        const voice = kit.tone(from, envelope);
-        voice.frequency.setValueAtTime(from, at);
-        voice.frequency.exponentialRampToValueAtTime(end, at + length);
-        kit.run(voice, at, at + length + .02);
-        voice.addEventListener('ended', () => envelope.disconnect());
-      };
-
-      // Each entry in gaps is one bird: the shortest and longest wait between songs.
-      const perform = (songs, gaps) => {
-        const sing = () => {
-          const spot = kit.gain(1);
-          if (audio.createStereoPanner) {
-            const pan = audio.createStereoPanner();
-            pan.pan.value = any(-.8, .8);
-            spot.disconnect();
-            spot.connect(pan);
-            pan.connect(kit.out);
-          }
-          spot.connect(echo);
-          songs[Math.floor(Math.random() * songs.length)](spot, audio.currentTime + .05, any(.05, .17));
-          setTimeout(() => spot.disconnect(), 6000);
-        };
-        sing();
-        gaps.forEach(([min, max]) => kit.repeat(sing, min, max));
-      };
-      return { note, perform };
-    }
-
-    const SOUNDS = {
-      rain(kit) {
-        rainfall(kit, { loud: .5, tone: 3800, body: .35, drops: [40, 190], drop: .1 });
-      },
-      steady(kit) {
-        rainfall(kit, { loud: .8, tone: 5200, body: .6, drops: [18, 70], drop: .12 });
-      },
-      roof(kit) {
-        rainfall(kit, { loud: .26, tone: 2200, body: .5, drops: [400, 900], drop: .04 });
-        // Two layers of taps: the near ones ring a little, like thin metal.
-        kit.repeat(() => pop(kit, 'bandpass', 700 + Math.random() * 900, 9, .16 + Math.random() * .3, .07), 14, 60);
-        kit.repeat(() => pop(kit, 'bandpass', 1900 + Math.random() * 1500, 12, .08 + Math.random() * .16, .05), 25, 110);
-      },
-      thunder(kit) {
-        rainfall(kit, { loud: .55, tone: 3600, body: .45, drops: [35, 150], drop: .1 });
-        const roll = () => {
-          // Slow to arrive and slow to leave, so it never cracks or startles.
-          const start = audio.currentTime + .05;
-          const envelope = kit.gain(0);
-          const low = kit.filter('lowpass', 95 + Math.random() * 70, .5, envelope);
-          let at = start;
-          envelope.gain.setValueAtTime(0, at);
-          for (const loud of [.7, .4, .85, .3, .5, .15]) {
-            at += .8 + Math.random() * .8;
-            envelope.gain.linearRampToValueAtTime(loud * 1.1, at);
-          }
-          envelope.gain.linearRampToValueAtTime(0, at + 3);
-          kit.run(kit.noise('brown', low), start, at + 3.1);
-        };
-        kit.repeat(roll, 9000, 26000);
-      },
-      waves(kit) {
-        kit.run(kit.noise('brown', kit.filter('lowpass', 240, .3, kit.gain(.4))));
-        const wave = () => {
-          const start = audio.currentTime + .05;
-          const rise = 3 + Math.random() * 1.6;
-          const fall = 5 + Math.random() * 2.5;
-          const loud = .5 + Math.random() * .4;
-          const swell = kit.gain(0);
-          const wash = kit.filter('lowpass', 350, .3, swell);
-          swell.gain.setValueAtTime(0, start);
-          swell.gain.linearRampToValueAtTime(loud, start + rise);
-          swell.gain.setTargetAtTime(0, start + rise + .2, fall / 4.5);
-          wash.frequency.setValueAtTime(350, start);
-          wash.frequency.exponentialRampToValueAtTime(2600, start + rise);
-          wash.frequency.exponentialRampToValueAtTime(500, start + rise + fall);
-          kit.run(kit.noise('pink', wash), start, start + rise + fall + 1);
-        };
-        wave();
-        kit.repeat(wave, 5500, 8500);
-      },
-      birds(kit) {
-        const { note, perform } = outdoors(kit);
-        perform([
-          // Robin: a loose run of rising and falling whistles.
-          (to, at, loud) => {
-            for (let i = 0, n = 4 + Math.floor(any(0, 4)); i < n; i++) {
-              const pitch = any(1900, 2900);
-              note(to, at, pitch, pitch * any(.82, 1.25), any(.12, .22), loud);
-              at += any(.2, .34);
-            }
-          },
-          // Chickadee: two long, clear notes, the second one lower.
-          (to, at, loud) => {
-            note(to, at, 3150, 3080, .42, loud * .8);
-            note(to, at + .5, 2650, 2600, .5, loud * .8);
-          },
-          // Sparrow: one opening whistle, then a quick trill.
-          (to, at, loud) => {
-            note(to, at, 2500, 2550, .24, loud * .8);
-            for (let i = 0; i < 9; i++) note(to, at + .32 + i * .075, 3300, 2800, .06, loud * .55);
-          }
-        ], [[900, 3800], [4000, 9000]]);
-      },
-      meadowlark(kit) {
-        // Slow flute-like whistles that tumble downhill, over open grass.
-        const { note, perform } = outdoors(kit, .13);
-        perform([
-          (to, at, loud) => {
-            note(to, at, 2250, 2200, .3, loud);
-            note(to, at + .36, 2750, 2650, .26, loud);
-            [2500, 2150, 2350, 1850, 1600].forEach((pitch, i) => note(to, at + .7 + i * .13, pitch, pitch * .9, .13, loud * .85));
-          },
-          (to, at, loud) => {
-            note(to, at, 2900, 2500, .34, loud);
-            note(to, at + .42, 2350, 2300, .3, loud);
-            [2600, 2050, 1750].forEach((pitch, i) => note(to, at + .8 + i * .17, pitch, pitch * .88, .17, loud * .85));
-          }
-        ], [[3200, 7500], [6000, 14000]]);
-      },
-      dove(kit) {
-        // "Coo-OO-oo, oo, oo": low, soft, and in no hurry.
-        const { note, perform } = outdoors(kit);
-        perform([
-          (to, at, loud) => {
-            note(to, at, 430, 480, .36, loud * 1.3);
-            note(to, at + .34, 480, 640, .24, loud * 1.7);
-            note(to, at + .56, 640, 455, .5, loud * 1.7);
-            [1.45, 2.3, 3.15].forEach((wait) => note(to, at + wait, 470, 450, .58, loud * 1.5));
-          }
-        ], [[5500, 11000], [9000, 19000]]);
-      },
-      quail(kit) {
-        // The bird that says its own name: "bob-WHITE!"
-        const { note, perform } = outdoors(kit, .13);
-        perform([
-          (to, at, loud) => {
-            note(to, at, 1650, 1720, .2, loud * .55);
-            note(to, at + .42, 1750, 2750, .36, loud);
-          },
-          (to, at, loud) => {
-            note(to, at, 1600, 1640, .16, loud * .35);
-            note(to, at + .36, 1650, 1720, .2, loud * .55);
-            note(to, at + .78, 1750, 2750, .36, loud);
-          }
-        ], [[3000, 7000], [7000, 15000]]);
-      },
-      owl(kit) {
-        const { note, perform } = outdoors(kit, .05);
-        // Crickets: soft pulses that come and go.
-        const chorus = kit.gain(.5);
-        kit.sway(chorus.gain, .05, .25);
-        const chirp = (pitch, loud) => () => {
-          const at = audio.currentTime + .05;
-          for (let i = 0; i < 3; i++) note(chorus, at + i * .055, pitch, pitch, .045, loud);
-        };
-        kit.repeat(chirp(4300, .022), 520, 640);
-        kit.repeat(chirp(4650, .015), 700, 880);
-        // Great horned owl: "hoo, h-hoo, hoo, hoo".
-        perform([
-          (to, at, loud) => {
-            [[0, .34], [.62, .13], [.8, .36], [1.5, .4], [2.2, .44]].forEach(([wait, length]) => {
-              note(to, at + wait, 345, 325, length, loud * 2);
-            });
-          }
-        ], [[9000, 18000]]);
-      },
-      wind(kit) {
-        const body = kit.gain(.8);
-        const low = kit.filter('lowpass', 420, .6, body);
-        kit.run(kit.noise('brown', low));
-        kit.sway(low.frequency, .07, 170);
-        kit.sway(body.gain, .045, .28);
-        const airGain = kit.gain(.13);
-        const air = kit.filter('bandpass', 620, 2.2, airGain);
-        kit.run(kit.noise('pink', air));
-        kit.sway(air.frequency, .053, 210);
-        kit.sway(airGain.gain, .083, .09);
-      },
-      fire(kit) {
-        const glow = kit.gain(.55);
-        kit.run(kit.noise('brown', kit.filter('lowpass', 260, .4, glow)));
-        kit.sway(glow.gain, .19, .1);
-        kit.run(kit.noise('pink', kit.filter('bandpass', 900, .5, kit.gain(.05))));
-        kit.repeat(() => pop(kit, 'bandpass', 900 + Math.random() * 2600, 2.5, .06 + Math.random() * .2, .02 + Math.random() * .05), 60, 480);
-        kit.repeat(() => pop(kit, 'lowpass', 700, 1, .3, .11), 2200, 6500);
-      }
-    };
-
-    function startChosen(fade) {
-      if (chosen === 'off' || current) return;
-      current = createKit();
-      SOUNDS[chosen](current);
-      const now = audio.currentTime;
-      current.out.gain.setValueAtTime(0, now);
-      current.out.gain.linearRampToValueAtTime(1, now + fade);
-    }
-
-    function stopCurrent(fade) {
-      if (current) current.stop(fade);
-      current = null;
-    }
-
-    const wake = () => {
-      clearTimeout(suspendTimer);
-      return audio.resume().catch(() => {});
-    };
-    const sleepAfter = (ms) => {
-      clearTimeout(suspendTimer);
-      suspendTimer = setTimeout(() => audio.suspend().catch(() => {}), ms);
-    };
-
-    return {
-      play(name) {
-        chosen = name;
-        if (name === 'off' && !audio) return;
-        if (!audio) {
-          audio = new (window.AudioContext || window.webkitAudioContext)();
-          master = audio.createGain();
-          master.gain.value = level();
-          master.connect(audio.destination);
-        }
-        stopCurrent(1.5);
-        if (name === 'off') { sleepAfter(1800); return; }
-        wake();
-        startChosen(2.5);
-      },
-      setVolume(value) {
-        volume = value;
-        if (master) master.gain.setTargetAtTime(level(), audio.currentTime, .08);
-      },
-      pause() {
-        if (!audio) return;
-        stopCurrent(.6);
-        sleepAfter(900);
-      },
-      resume() {
-        if (!audio || chosen === 'off') return;
-        wake();
-        startChosen(4);
-      }
-    };
   }
 })();

@@ -280,7 +280,9 @@ section:not(.hero) > * + h3 { margin-top: 2.5rem; }
   background: none;
   font-weight: 550;
 }
-.breathe-btn { margin-top: 1.25rem; background: var(--accent); color: var(--on-accent); font-weight: 650; }
+.welcome-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .625rem; margin-top: 1.25rem; }
+.welcome-actions button { padding-inline: 1.25rem; }
+.breathe-btn { background: var(--accent); color: var(--on-accent); font-weight: 650; }
 .breathe-btn:hover { filter: brightness(1.1); }
 .line-btn:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); }
 .solid-btn { background: var(--accent); color: var(--on-accent); }
@@ -454,8 +456,6 @@ legend { padding: 0; margin-bottom: .5rem; color: var(--muted); font-size: .9375
 .choices input:hover + span { border-color: var(--accent); }
 .choices input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
 .choices input:focus-visible + span { outline: 2px solid var(--text); outline-offset: 2px; }
-.volume { display: flex; align-items: center; gap: .875rem; min-height: 2.75rem; margin-top: .5rem; font-size: .9375rem; }
-.volume input { flex: 1; min-width: 0; height: 2.75rem; accent-color: var(--accent); }
 
 /* ---------- Breathing guide ----------
    Its own bright dusk colors, the same in dark and light. */
@@ -521,6 +521,33 @@ legend { padding: 0; margin-bottom: .5rem; color: var(--muted); font-size: .9375
 .breath-help[open] { width: 100%; }
 .breath-help .crisis-actions { margin-top: .75rem; }
 
+/* ---------- Add to home screen ---------- */
+#install {
+  width: min(28rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 1.375rem;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: var(--bg);
+  color: var(--text);
+  overflow-y: auto;
+}
+#install::backdrop { background: rgb(5 10 24 / .7); }
+.install-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.125rem; }
+.install-head img { flex: none; border-radius: 1rem; }
+.install-head h2 { font-size: 1.5rem; }
+.install-head p { color: var(--muted); font-size: .9375rem; }
+.install-inapp { margin-bottom: 1rem; padding: .875rem 1rem; border-radius: .75rem; background: var(--surface); font-size: 1rem; }
+#install details { border-top: 1px solid var(--line); }
+#install summary { display: flex; align-items: center; min-height: 3.25rem; font-weight: 600; }
+#install [open] > summary { color: var(--accent); }
+#install ol { margin: 0 0 1.125rem; padding-left: 1.5rem; }
+#install li + li { margin-top: .5rem; }
+.install-actions { display: flex; justify-content: flex-end; gap: .625rem; padding-top: 1.125rem; border-top: 1px solid var(--line); }
+/* Already opened from the home screen: no need to offer it again. */
+@media (display-mode: standalone) { [data-install], [data-install-row] { display: none !important; } }
+.installed :is([data-install], [data-install-row]) { display: none !important; }
+
 /* ---------- Toast ---------- */
 .toast {
   position: fixed;
@@ -572,7 +599,7 @@ legend { padding: 0; margin-bottom: .5rem; color: var(--muted); font-size: .9375
   .verse-hero { margin-top: .375rem; }
   .verse-hero blockquote { font-size: 1.125rem; line-height: 1.4; }
   .verse-hero figcaption { margin-top: .125rem; }
-  .breathe-btn { margin-top: .625rem; }
+  .welcome-actions { margin-top: .625rem; }
   .scroll-hint { font-size: .875rem; }
 }
 
@@ -582,7 +609,7 @@ legend { padding: 0; margin-bottom: .5rem; color: var(--muted); font-size: .9375
   .hero h1 { font-size: 2.5rem; }
   .welcome { padding: 1.125rem 1.25rem 1.25rem; }
   .verse-hero { margin-top: .75rem; }
-  .breathe-btn { margin-top: 1rem; }
+  .welcome-actions { margin-top: 1rem; }
 }
 
 @media print {

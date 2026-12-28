@@ -24,7 +24,7 @@ git commit -m "Update My Story"
 git push
 ```
 
-**Right now a push saves to GitHub but does not update the live site**, because Cloudflare is not connected to this repository yet. Until it is, publish by hand: Cloudflare dashboard > Workers & Pages > `under-his-cover` > Create deployment, then upload a folder holding `index.html`, `404.html`, `styles.css`, `script.js`, `robots.txt`, `sitemap.xml`, `_headers`, and `assets/`.
+**Right now a push saves to GitHub but does not update the live site**, because Cloudflare is not connected to this repository yet. Until it is, publish by hand: Cloudflare dashboard > Workers & Pages > `under-his-cover` > Create deployment, then upload a folder holding `index.html`, `404.html`, `styles.css`, `script.js`, `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, `sw.js`, `_headers`, and `assets/`.
 
 To make pushes publish by themselves, authorize the Cloudflare Pages GitHub app for this repository, then recreate the Pages project from the repository with the settings below. (Cloudflare can't convert an uploaded project to a connected one.)
 
@@ -44,7 +44,8 @@ Example: https://under-his-cover.pages.dev/#grief
 | --- | --- |
 | `index.html` | All the words, plus the link preview tags |
 | `styles.css` | Colors, type, and layout. Colors are at the top |
-| `script.js` | Panels, breathing guide, backgrounds, sounds, sharing |
+| `script.js` | Panels, breathing guide, backgrounds, sharing, add to phone |
+| `manifest.webmanifest`, `sw.js` | Make the page work as a home screen app, even with no signal |
 | `404.html` | Shown for a mistyped link |
 | `robots.txt`, `sitemap.xml` | Tell search engines what to read |
 | `_headers` | Security headers for Cloudflare Pages |

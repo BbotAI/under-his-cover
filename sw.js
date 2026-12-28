@@ -1,0 +1,30 @@
+/* Keeps a copy of the page so it opens with no signal.
+   Always tries the network first, so changes to the site show up right away. */
+const CACHE = 'under-his-cover';
+const FILES = ['./', 'styles.css', 'script.js', 'manifest.webmanifest', 'assets/newsreader.woff2', 'assets/kaleb.jpg', 'assets/favicon.svg', 'assets/icon-192.png'];
+
+self.addEventListener('install', (event) => {
+  self.skipWaiting();
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));
+});
+self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return;
+  event.respondWith(answer(request));
+});
+
+async function answer(request) {
+  const cache = await caches.open(CACHE);
+  const saved = await cache.match(request, { ignoreSearch: true })
+    || (request.mode === 'navigate' && await cache.match('./'));
+  const fresh = fetch(request).then(async (response) => {
+    if (response.ok) await cache.put(request, response.clone());
+    return response;
+  });
+  if (!saved) return fresh;
+  // On a weak signal, stop waiting after 4 seconds and use the saved copy.
+  const tooSlow = new Promise((resolve) => setTimeout(resolve, 4000, saved));
+  return Promise.race([fresh.catch(() => saved), tooSlow]);
+}
