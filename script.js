@@ -871,6 +871,52 @@
       kit.repeat(() => pop(kit, 'bandpass', 1400 + Math.random() * 2600, 6, (.5 + Math.random()) * drop, .05), ...drops);
     }
 
+    const any = (min, max) => min + Math.random() * (max - min);
+
+    // Open air with a soft echo, so each bird sits out in the distance.
+    function outdoors(kit, breeze = .07) {
+      const air = kit.gain(breeze);
+      kit.run(kit.noise('pink', kit.filter('bandpass', 700, .4, air)));
+      kit.sway(air.gain, .07, breeze * .4);
+      const echo = audio.createDelay(1);
+      echo.delayTime.value = .19;
+      const feedback = kit.gain(.32, echo);
+      echo.connect(kit.filter('lowpass', 2600, .3, feedback));
+      echo.connect(kit.gain(.3));
+
+      const note = (to, at, from, end, length, loud) => {
+        const envelope = kit.gain(0, to);
+        envelope.gain.setValueAtTime(0, at);
+        envelope.gain.linearRampToValueAtTime(loud, at + length * .25);
+        envelope.gain.linearRampToValueAtTime(0, at + length);
+        const voice = kit.tone(from, envelope);
+        voice.frequency.setValueAtTime(from, at);
+        voice.frequency.exponentialRampToValueAtTime(end, at + length);
+        kit.run(voice, at, at + length + .02);
+        voice.addEventListener('ended', () => envelope.disconnect());
+      };
+
+      // Each entry in gaps is one bird: the shortest and longest wait between songs.
+      const perform = (songs, gaps) => {
+        const sing = () => {
+          const spot = kit.gain(1);
+          if (audio.createStereoPanner) {
+            const pan = audio.createStereoPanner();
+            pan.pan.value = any(-.8, .8);
+            spot.disconnect();
+            spot.connect(pan);
+            pan.connect(kit.out);
+          }
+          spot.connect(echo);
+          songs[Math.floor(Math.random() * songs.length)](spot, audio.currentTime + .05, any(.05, .17));
+          setTimeout(() => spot.disconnect(), 6000);
+        };
+        sing();
+        gaps.forEach(([min, max]) => kit.repeat(sing, min, max));
+      };
+      return { note, perform };
+    }
+
     const SOUNDS = {
       rain(kit) {
         rainfall(kit, { loud: .5, tone: 3800, body: .35, drops: [40, 190], drop: .1 });
@@ -923,28 +969,8 @@
         kit.repeat(wave, 5500, 8500);
       },
       birds(kit) {
-        // Still morning air, with a soft echo so the birds sit out in the trees.
-        const air = kit.gain(.07);
-        kit.run(kit.noise('pink', kit.filter('bandpass', 700, .4, air)));
-        kit.sway(air.gain, .07, .03);
-        const echo = audio.createDelay(1);
-        echo.delayTime.value = .19;
-        const feedback = kit.gain(.32, echo);
-        echo.connect(kit.filter('lowpass', 2600, .3, feedback));
-        echo.connect(kit.gain(.3));
-
-        const note = (to, at, from, end, length, loud) => {
-          const envelope = kit.gain(0, to);
-          envelope.gain.setValueAtTime(0, at);
-          envelope.gain.linearRampToValueAtTime(loud, at + length * .25);
-          envelope.gain.linearRampToValueAtTime(0, at + length);
-          const voice = kit.tone(from, envelope);
-          voice.frequency.setValueAtTime(from, at);
-          voice.frequency.exponentialRampToValueAtTime(end, at + length);
-          kit.run(voice, at, at + length + .02);
-        };
-        const any = (min, max) => min + Math.random() * (max - min);
-        const songs = [
+        const { note, perform } = outdoors(kit);
+        perform([
           // Robin: a loose run of rising and falling whistles.
           (to, at, loud) => {
             for (let i = 0, n = 4 + Math.floor(any(0, 4)); i < n; i++) {
@@ -963,23 +989,70 @@
             note(to, at, 2500, 2550, .24, loud * .8);
             for (let i = 0; i < 9; i++) note(to, at + .32 + i * .075, 3300, 2800, .06, loud * .55);
           }
-        ];
-        const sing = () => {
-          const spot = kit.gain(1);
-          if (audio.createStereoPanner) {
-            const pan = audio.createStereoPanner();
-            pan.pan.value = any(-.8, .8);
-            spot.disconnect();
-            spot.connect(pan);
-            pan.connect(kit.out);
+        ], [[900, 3800], [4000, 9000]]);
+      },
+      meadowlark(kit) {
+        // Slow flute-like whistles that tumble downhill, over open grass.
+        const { note, perform } = outdoors(kit, .13);
+        perform([
+          (to, at, loud) => {
+            note(to, at, 2250, 2200, .3, loud);
+            note(to, at + .36, 2750, 2650, .26, loud);
+            [2500, 2150, 2350, 1850, 1600].forEach((pitch, i) => note(to, at + .7 + i * .13, pitch, pitch * .9, .13, loud * .85));
+          },
+          (to, at, loud) => {
+            note(to, at, 2900, 2500, .34, loud);
+            note(to, at + .42, 2350, 2300, .3, loud);
+            [2600, 2050, 1750].forEach((pitch, i) => note(to, at + .8 + i * .17, pitch, pitch * .88, .17, loud * .85));
           }
-          spot.connect(echo);
-          songs[Math.floor(Math.random() * songs.length)](spot, audio.currentTime + .05, any(.05, .17));
-          setTimeout(() => spot.disconnect(), 5000);
+        ], [[3200, 7500], [6000, 14000]]);
+      },
+      dove(kit) {
+        // "Coo-OO-oo, oo, oo": low, soft, and in no hurry.
+        const { note, perform } = outdoors(kit);
+        perform([
+          (to, at, loud) => {
+            note(to, at, 430, 480, .36, loud * 1.3);
+            note(to, at + .34, 480, 640, .24, loud * 1.7);
+            note(to, at + .56, 640, 455, .5, loud * 1.7);
+            [1.45, 2.3, 3.15].forEach((wait) => note(to, at + wait, 470, 450, .58, loud * 1.5));
+          }
+        ], [[5500, 11000], [9000, 19000]]);
+      },
+      quail(kit) {
+        // The bird that says its own name: "bob-WHITE!"
+        const { note, perform } = outdoors(kit, .13);
+        perform([
+          (to, at, loud) => {
+            note(to, at, 1650, 1720, .2, loud * .55);
+            note(to, at + .42, 1750, 2750, .36, loud);
+          },
+          (to, at, loud) => {
+            note(to, at, 1600, 1640, .16, loud * .35);
+            note(to, at + .36, 1650, 1720, .2, loud * .55);
+            note(to, at + .78, 1750, 2750, .36, loud);
+          }
+        ], [[3000, 7000], [7000, 15000]]);
+      },
+      owl(kit) {
+        const { note, perform } = outdoors(kit, .05);
+        // Crickets: soft pulses that come and go.
+        const chorus = kit.gain(.5);
+        kit.sway(chorus.gain, .05, .25);
+        const chirp = (pitch, loud) => () => {
+          const at = audio.currentTime + .05;
+          for (let i = 0; i < 3; i++) note(chorus, at + i * .055, pitch, pitch, .045, loud);
         };
-        sing();
-        kit.repeat(sing, 900, 3800);
-        kit.repeat(sing, 4000, 9000);
+        kit.repeat(chirp(4300, .022), 520, 640);
+        kit.repeat(chirp(4650, .015), 700, 880);
+        // Great horned owl: "hoo, h-hoo, hoo, hoo".
+        perform([
+          (to, at, loud) => {
+            [[0, .34], [.62, .13], [.8, .36], [1.5, .4], [2.2, .44]].forEach(([wait, length]) => {
+              note(to, at + wait, 345, 325, length, loud * 2);
+            });
+          }
+        ], [[9000, 18000]]);
       },
       wind(kit) {
         const body = kit.gain(.8);
@@ -1000,14 +1073,6 @@
         kit.run(kit.noise('pink', kit.filter('bandpass', 900, .5, kit.gain(.05))));
         kit.repeat(() => pop(kit, 'bandpass', 900 + Math.random() * 2600, 2.5, .06 + Math.random() * .2, .02 + Math.random() * .05), 60, 480);
         kit.repeat(() => pop(kit, 'lowpass', 700, 1, .3, .11), 2200, 6500);
-      },
-      drone(kit) {
-        const warm = kit.filter('lowpass', 420, .4, kit.gain(.55));
-        [[65.4, .34], [65.75, .3], [98.1, .22], [130.8, .16], [131.3, .13], [196.2, .05]].forEach(([hertz, loud], i) => {
-          const voice = kit.gain(loud, warm);
-          kit.run(kit.tone(hertz, voice));
-          kit.sway(voice.gain, .03 + i * .011, loud * .4);
-        });
       }
     };
 
