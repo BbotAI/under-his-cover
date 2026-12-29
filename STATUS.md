@@ -38,15 +38,22 @@ git clone https://github.com/BbotAI/under-his-cover.git
 
 ## Done and live
 
-- Welcome, crisis buttons, Take a Breath, menu, floating share and back-to-top buttons
-- What Are You Carrying, Affirmations, Armor of God, Salvation, Psalm 91, My Story, Next Step
-- Facebook series card: Psalm 91, intro and Part 1 linked
-- Backgrounds, dark and light, add to phone, works with no signal
+- Home page with every card, crisis buttons, Take a Breath, menu, floating share and back-to-top buttons
+- 14 full pages: seven topics, Affirmations (See It, Believe It, Build It), Armor of God, Salvation, Psalm 91, The Series, My Story, Next Step
+- Each page has its own title, description, search markup, share picture, and the setting that lets Google Discover show a large picture
+- Works with no signal, opens dark, can be added to a phone's home screen
+- Google Search Console: verified, sitemap submitted
 
 ## Waiting on
 
 - [ ] Facebook links for Psalm 91 Parts 2 to 8, as each one is posted (goes in `series.js`)
-- [ ] Google Search Console for the new address, then submit `sitemap.xml`
+- [ ] Kaleb: request indexing for the new pages in Search Console, a few a day
+- [ ] Kaleb: read the new pages and change anything that doesn't sound right
+
+## Ideas for later
+
+- Check Search Console's Performance page in a few weeks and build the next page from what people search for
+- A second series page when the next Facebook series starts
 
 ## For Claude: check and publish
 
@@ -56,14 +63,16 @@ Nothing in `tools/` is part of the website. Needs Node, Microsoft Edge, and ffmp
 cd tools
 npm install
 node icons.mjs    # after a visual change: redraws icons and app screenshots
+node build.mjs    # rebuilds the 14 pages from index.html, topics.mjs and sections.mjs
 node test.mjs     # must end with ALL PASS
+node test-pages.mjs   # must end with ALL PASS
 ```
 
 Then commit and push, and publish with the Cloudflare connector:
 
 1. `GET /accounts/{account}/pages/projects/under-his-cover/upload-token` for a short-lived upload token.
-2. In `tools/`, run `PJ=<token> node up.mjs`. It uploads the files from the last commit and prints a manifest. A new site file must be added to its list.
+2. In `tools/`, run `PJ=<token> node up.mjs`. It uploads the files from the last commit and prints a manifest. It takes every page and everything in `assets/`, and leaves out `tools/`.
 3. `POST /accounts/{account}/pages/projects/under-his-cover/deployments` as FormData: `manifest`, `branch=main`, `commit_hash`, `commit_message`, `commit_dirty=false`, and `_headers` as a file.
-4. Wait until the live files match the commit, then run `node test.mjs https://underhiscover.com/`.
+4. Wait until the live files match the commit, then run both tests again with `https://underhiscover.com/` at the end.
 
 Rules: KJV only, checked against `tools/verses.json`. No trackers, ads, cookies, or sound. Free services only. Always opens dark. Never commit a password, token, or private email.

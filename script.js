@@ -72,20 +72,9 @@
     });
 
     const menu = $('.menu');
-    const links = $$('.menu nav a');
     menu.addEventListener('click', (event) => {
       if (event.target.closest('nav a, nav button')) menu.open = false;
     });
-    // Mark where the reader is now.
-    menu.addEventListener('toggle', () => {
-      if (!menu.open) return;
-      const here = links.filter((link) => $(link.getAttribute('href')).getBoundingClientRect().top < innerHeight / 2).pop();
-      links.forEach((link) => {
-        if (link === here) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      });
-    });
-
     // Share and back to top stay off the welcome screen.
     const floating = $('#floating');
     const showFloating = () => floating.classList.toggle('show', scrollY > innerHeight * .8);
@@ -99,6 +88,7 @@
 
   /* ---------- Facebook series, from series.js ---------- */
   function setUpSeries($) {
+    if (!$('#series')) return;
     const list = window.SERIES || [];
     if (!list.length) { $('#series').hidden = true; return; }
 
@@ -154,7 +144,7 @@
       }));
       const send = make('button', 'text-btn', 'Send this to someone');
       send.type = 'button';
-      send.dataset.share = series.id;
+      send.dataset.share = '/series#' + series.id;
       const close = make('button', 'text-btn', 'Close');
       close.type = 'button';
       close.dataset.close = '';
@@ -214,7 +204,9 @@
 
   /* ---------- Share and copy ---------- */
   function setUpSharing($, $$) {
-    const base = $('link[rel="canonical"]').href;
+    // An empty address means this page. '/grief' or '/armor-of-god#armor-belt' means that one.
+    const page = $('link[rel="canonical"]').href;
+    const full = (address) => (address ? new URL(address, page).href : page);
     const toast = $('#toast');
     let toastTimer;
 
@@ -237,8 +229,7 @@
 
     $$('[data-share]').forEach((button) => {
       button.addEventListener('click', async () => {
-        const id = button.dataset.share;
-        const url = id ? base + '#' + id : base;
+        const url = full(button.dataset.share);
         if (!navigator.share) return copy(url);
         try {
           await navigator.share({
@@ -252,7 +243,7 @@
       });
     });
 
-    $$('[data-copy]').forEach((button) => button.addEventListener('click', () => copy(base)));
+    $$('[data-copy]').forEach((button) => button.addEventListener('click', () => copy(full(button.dataset.copy))));
   }
 
   /* ---------- Breathing guide: 4 in, 4 hold, 6 out, repeat ---------- */

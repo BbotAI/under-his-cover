@@ -34,19 +34,35 @@ git commit -m "Update My Story"
 git push
 ```
 
-**Right now a push saves to GitHub but does not update the live site**, because Cloudflare is not connected to this repository yet. Until it is, publish by hand: Cloudflare dashboard > Workers & Pages > `under-his-cover` > Create deployment, then upload a folder holding `index.html`, `404.html`, `styles.css`, `script.js`, `series.js`, `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, `sw.js`, `_headers`, and `assets/`.
+**A push saves to GitHub but does not update the live site.** `STATUS.md` has the publishing steps.
 
-To make pushes publish by themselves, authorize the Cloudflare Pages GitHub app for this repository, then recreate the Pages project from the repository with the settings below. (Cloudflare can't convert an uploaded project to a connected one.)
+## The pages
 
-## Send someone straight to one topic
+`index.html` is the home page. These 14 pages are made from it:
 
-Add the topic to the end of the link and it opens by itself:
+`/fear` `/anxiety` `/grief` `/money` `/addiction` `/loneliness` `/failure` `/affirmations` `/armor-of-god` `/salvation` `/psalm-91` `/series` `/my-story` `/next-step`
 
-`#fear` `#anxiety` `#grief` `#money` `#addiction` `#loneliness` `#failure`
+Don't edit those `.html` files by hand, because the next build replaces them. Instead:
 
-Example: https://underhiscover.com/#grief
+| To change | Edit |
+| --- | --- |
+| Cards, menu, My Story, top bar, footer | `index.html` |
+| Extra words on the seven topic pages | `tools/topics.mjs` |
+| Extra words on the other pages | `tools/sections.mjs` |
+| The search date on every page | `UPDATED` in `tools/build.mjs` |
 
-"Send this to someone" inside each topic does this for you.
+Then, in `tools/`:
+
+```
+node build.mjs        # writes the pages and sitemap.xml
+node pictures.mjs     # only if a page title changed: redraws the share pictures
+node test.mjs         # checks the home page
+node test-pages.mjs   # checks every page
+```
+
+Scripture is named by reference and filled in from `tools/verses.json`, which holds each verse from two KJV sources. To use a new verse, add it there first.
+
+Old links such as `/#grief` still open that card on the home page.
 
 ## Files
 
@@ -71,4 +87,4 @@ Example: https://underhiscover.com/#grief
 - Build command: leave empty
 - Build output directory: `/`
 
-If the site ever moves to another address, replace `underhiscover.com` in `index.html`, `robots.txt`, `sitemap.xml`, and this file.
+If the site ever moves to another address, replace `underhiscover.com` in `index.html`, `robots.txt`, `tools/build.mjs`, the two test files, and this file, then build again.

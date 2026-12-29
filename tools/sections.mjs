@@ -1,0 +1,235 @@
+// The words on the other pages. Each one starts with its card from the home page,
+// then adds what is written here. v('Ref') puts in the verse from verses.json.
+export const sections = ({ v, passage, hold, pray, steps, breathe }) => [
+{
+  slug: 'affirmations', name: 'Affirmations', hue: 'green', card: 'affirmations', open: true,
+  h1: 'Affirmations From Scripture', art: 'See It. Believe It. Build It.',
+  title: 'Bible Affirmations (KJV): See It, Believe It, Build It',
+  desc: 'Affirmations rooted in King James Scripture for your mind, your faith and your work. See it, believe it, build it, with true things to say out loud.',
+  body: [
+    { id: 'see-it', hue: 'blue', h2: 'See It', html: `
+      <p>Before anything gets built, somebody sees it. Seeing it doesn’t mean pretending. It means asking God what He’s putting in front of you, and writing it down so you can find it again on a bad day.</p>
+      ${v('Habakkuk 2:2-3', 'Tables are tablets, the kind you write on. God told a discouraged man to write it plain enough to read on the run, and then to wait for it.')}
+      ${v('Proverbs 29:18', 'Without something to look toward, people come apart. That’s as true of a family or a business as it is of a nation.')}
+      ${v('Ephesians 3:20', 'Your picture of it may be too small, and that’s all right. He can do more than you know how to ask for.')}
+      ${hold('Say it out loud', ['I can look past tonight. There’s something on the other side of this.', 'I’ll write down what God is showing me, even if I can only see the first step.', 'My past explains some things about me. It doesn’t get to draw the map.', 'I’m allowed to hope for something good.'])}
+      <h3>Do this</h3>
+      <p>Finish this sentence on paper: “By this time next year, with God’s help, I want to be a person who…” Put it where you’ll see it in the morning.</p>` },
+    { id: 'believe-it', hue: 'violet', h2: 'Believe It', html: `
+      <p>Some days you’ll see it clearly and not believe a word of it. The Bible has room for that. One of the most honest prayers in it came from a worried father who had about half the faith he wanted.</p>
+      ${v('Mark 9:23-24', 'He believed and he doubted in the same breath. Jesus helped his boy anyway.')}
+      ${v('Hebrews 11:1', 'Faith holds on to a thing before your eyes can see it.')}
+      ${v('Romans 12:2', 'Renewing is something that keeps happening. You don’t change your mind once. You feed it better, day after day.')}
+      ${v('Philippians 4:8', 'This is a filter for your thoughts. When one shows up, ask it: are you true? If it isn’t, it doesn’t get to stay for supper.')}
+      ${hold('Say it out loud', ['Lord, I believe. Help the part of me that doesn’t yet.', 'I don’t have to believe every thought I think.', 'What God says about me is older than what anybody else has said.', 'I am fearfully and wonderfully made, and I’ll say so even when I don’t feel it.'])}
+      <h3>Do this</h3>
+      <p>Catch one lie you’ve been telling yourself. Write it down, draw a line through it, and write what’s true underneath. Read the second line, not the first.</p>` },
+    { id: 'build-it', hue: 'gold', h2: 'Build It', html: `
+      <p>Then you get up and put your hands on it. Affirmations don’t do the work for you. They help you get to the work. When Nehemiah’s people rebuilt their wall, they were tired and people were making fun of them, and it went up one stone at a time.</p>
+      ${v('Nehemiah 4:6', 'They were half done, and they had a mind to work. Halfway is a good place to remember why you started.')}
+      ${v('James 2:17', 'If you believe it, your feet will show it. Small steps count.')}
+      ${v('Psalm 127:1', 'Work hard, and don’t do it without Him. He’s the one who makes it stand.')}
+      ${v('Luke 14:28', 'Dreaming big and counting the cost go together. Jesus told people to do the math.')}
+      ${v('Galatians 6:9', 'Due season means the right time. It’s coming. Don’t quit in the middle.')}
+      ${hold('Say it out loud', ['I’ll do today’s piece today.', 'Slow progress is still progress.', 'I can start again on a Tuesday. I don’t have to wait for a new year.', 'I’ll work like it matters and rest like God’s got it.'])}
+      <h3>Do this</h3>
+      <p>Pick the smallest brick: ten minutes, one phone call, one page. Do it before you check your phone tomorrow.</p>` },
+    { id: 'morning-and-night', hue: 'teal', h2: 'Morning and Night', html: `
+      <p>These are short enough to learn by heart. Say them the same time every day and they’ll start showing up when you need them.</p>
+      <h3>When you wake up</h3>
+      ${v('Psalm 118:24')}
+      ${v('Psalm 5:3')}
+      ${hold('This morning', ['This day was made before I got to it.', 'I have what I need for the next hour.', 'I’ll be kind to one person, and one of them might be me.', 'I can do all things through Christ, and today I only have to do today.'])}
+      <h3>Before you sleep</h3>
+      ${v('Psalm 4:8')}
+      ${hold('Tonight', ['I did what I could with what I had.', 'What’s unfinished can wait. God’s awake.', 'I’m forgiven, I’m loved, and I’m done for the day.'])}
+      ${pray('A short prayer', 'Lord, let me see what You see. Help me believe You when it’s hard to. Then put a tool in my hand and show me where to start. Amen.')}
+      ${breathe}` },
+    { id: 'about-affirmations', h2: 'Does this really work?', html: `
+      <p>Saying something out loud won’t make it come true, and God isn’t a machine you feed the right words into. What it can do is change what your mind goes back to when it’s tired.</p>
+      <p>That’s why every line here is tied to Scripture. You’re not trying to talk yourself into something. You’re reminding yourself of something God already said.</p>
+      ${v('Proverbs 18:21', 'Your words matter, including the ones you say to yourself.')}` }
+  ],
+  related: ['armor-of-god', 'anxiety', 'failure']
+},
+{
+  slug: 'armor-of-god', name: 'The Armor of God', hue: 'steel', card: 'armor',
+  h1: 'The Armor of God', art: 'The Armor of God',
+  title: 'The Armor of God, Piece by Piece (Ephesians 6 KJV)',
+  desc: 'The whole armor of God from Ephesians 6 in the King James Version. Tap each piece on the knight, read what it’s for, and learn how to put it on.',
+  body: [
+    { id: 'ephesians-6', hue: 'gold', h2: 'Ephesians 6:10–18', html: `
+      <p>Paul wrote this while he was a prisoner. He had a good reason to be thinking about soldiers.</p>
+      ${passage('Ephesians 6:10-18')}
+      <p>Look how many times he says to stand. He never says charge. Some nights standing is the whole victory: you’re still here, and you still believe.</p>` },
+    { id: 'the-real-fight', hue: 'coral', h2: 'Who the Fight Is With', html: `
+      <p>“We wrestle not against flesh and blood” means your real enemy isn’t your ex, your boss, your brother, or you. There’s something behind the lies, and it wants you tired and by yourself.</p>
+      ${v('2 Corinthians 10:5', 'To bring a thought into captivity is to arrest it. You get to stop it at the door and ask what it’s doing there.')}
+      ${v('James 4:7', 'It comes in that order. Get close to God first, and then resist.')}` },
+    { id: 'piece-by-piece', hue: 'steel', h2: 'How to Put It On', html: `
+      <p>Here’s one more verse for each piece, and one way to use it tonight.</p>
+      <h3>Belt of Truth</h3>
+      ${v('John 17:17', 'A soldier’s belt held everything else in place. Start with what’s true.')}
+      <p><b>Tonight:</b> Take the worst thought you’ve had today and ask, “Did God say that?”</p>
+      <h3>Breastplate of Righteousness</h3>
+      ${v('Proverbs 4:23', 'It covers your heart. “Issues” here means the springs that everything else flows from.')}
+      <p><b>Tonight:</b> If you did something wrong, tell God and let Him forgive it. Then quit picking at it.</p>
+      <h3>Shoes of Peace</h3>
+      ${v('Isaiah 52:7', 'Good shoes keep you from slipping. They also carry you to somebody else who needs good news.')}
+      <p><b>Tonight:</b> Put both feet flat on the floor and feel it hold you. Ask God for the next step, just the one.</p>
+      <h3>Shield of Faith</h3>
+      ${v('Proverbs 30:5', 'Roman shields were big enough to get behind. You don’t have to be strong. You have to stay behind Him.')}
+      <p><b>Tonight:</b> When a fiery thought comes, say, “That one’s not mine,” and say one thing you know about God.</p>
+      <h3>Helmet of Salvation</h3>
+      ${v('Isaiah 26:3', 'The battle for your mind needs something over your mind. Remember who you belong to.')}
+      <p><b>Tonight:</b> If you’ve trusted Jesus, say it: “I’m His.” If you haven’t, <a href="/salvation">here’s how to find salvation</a>.</p>
+      <h3>Sword of the Spirit</h3>
+      ${v('Matthew 4:4', 'When Jesus was tempted, He answered with Scripture every time. He was hungry and alone, and He used words He already knew.')}
+      <p><b>Tonight:</b> Pick one verse on this page. Say it three times. That’s one you own now.</p>` },
+    { id: 'prayer', hue: 'violet', h2: 'The Part People Forget', html: `
+      <p>After the sword, Paul keeps going: “Praying always.” Prayer is how a soldier stays in touch with the one in charge. It’s also how we cover each other, because he says to pray for all saints.</p>
+      ${hold('Hold on to this', ['I don’t fight for God’s love. I fight from inside it.', 'I can be tired and still be armored.', 'I’m not the only one in this line.', 'Having done all, I can stand.'])}
+      ${pray('A prayer to put on the armor', 'Lord, wrap me in Your truth. Cover my heart with what Jesus did right. Set my feet in peace. Lift my faith up in front of me, and where it’s small, hold it for me. Guard my mind with the hope that I’m Yours. Put Your word in my mouth. And keep me talking to You all day long. Amen.')}
+      <p>You can pray this while you get dressed in the morning, one piece at a time. It takes about a minute.</p>` }
+  ],
+  related: ['fear', 'psalm-91', 'affirmations']
+},
+{
+  slug: 'salvation', name: 'How to Find Salvation', hue: 'gold', card: 'salvation',
+  h1: 'How to Find Salvation', art: 'How to Find Salvation',
+  title: 'How to Be Saved: What the Bible Says (KJV)',
+  desc: 'How to find salvation, in plain words and King James Scripture. What Jesus did, how to pray, what to do next, and honest answers if you’re not sure.',
+  body: [
+    { id: 'the-whole-story', hue: 'blue', h2: 'The Whole Story, One Step at a Time', html: `
+      <h3>1. God loves you</h3>
+      ${v('John 3:16-17', 'It starts here, with love. He didn’t come to condemn you.')}
+      <h3>2. We’ve all sinned</h3>
+      ${v('Romans 3:23', 'All means the preacher too. Sin is the wrong we’ve done and the good we walked past.')}
+      ${v('Romans 6:23', 'Wages are what you earn. A gift is what you’re given. We earned one, and God is holding out the other.')}
+      <h3>3. Jesus took your place</h3>
+      ${v('Romans 5:8', 'While we were yet sinners. He didn’t wait for you to get better first.')}
+      ${v('1 Corinthians 15:3-4', 'This is the good news in one breath. He died, He was buried, and He got up.')}
+      <h3>4. You receive it</h3>
+      ${v('Ephesians 2:8-9', 'You can’t buy it, earn it, or pay it back. You take it by faith, the way you’d take a hand held out to you.')}
+      ${v('John 1:12', 'Receive Him, and you’re family.')}` },
+    { id: 'honest-questions', hue: 'coral', h2: 'If You’re Not Sure', html: `
+      <h3>“You don’t know what I’ve done.”</h3>
+      ${v('Isaiah 1:18', 'Scarlet dye didn’t wash out. That’s the point of the picture.')}
+      ${v('Luke 23:42-43', 'This man was a criminal, dying next to Jesus. He had no time left to do one good thing. He asked, and that day was enough.')}
+      <h3>“What if He says no?”</h3>
+      ${v('John 6:37', '“In no wise” means not for any reason.')}
+      <h3>“I prayed and I don’t feel any different.”</h3>
+      ${v('1 John 5:13', 'It says know. Your feelings will go up and down with how you slept. This rests on what He said.')}
+      <h3>“What if I mess up again?”</h3>
+      ${v('1 John 1:9', 'You will, and here’s what to do about it. Tell Him the truth. He forgives, and He cleans.')}
+      ${v('John 10:28', 'You’re not the one doing the holding.')}` },
+    { id: 'what-next', hue: 'teal', h2: 'You Prayed. What Now?', html: `
+      ${v('2 Corinthians 5:17')}
+      ${steps([['Tell somebody today.', 'A friend, your grandma, a pastor. Saying it out loud makes it real.'], ['Start reading John.', 'It’s the fourth book of the New Testament and a good place to meet Jesus. <a href="https://ebible.org/kjv/JHN01.htm" target="_blank" rel="noopener">Read John 1 free</a>.'], ['Talk to God like you’d talk to anybody.', 'In the truck, in the shower, in bed. Plain words are fine.'], ['Find a church that teaches the Bible.', 'Tell them you’re new to this, and ask them about being baptized. <a href="/next-step">Here’s what to look for</a>.'], ['Expect some hard days.', 'Trouble doesn’t mean it didn’t take. Get up, tell Him the truth, and keep going.']])}
+      ${hold('Hold on to this', ['I came to Him, and He said He won’t cast me out.', 'It’s a gift. I can quit trying to pay for it.', 'I’m new, even if my problems are the same ones I had yesterday.', 'My name is in His hand.'])}
+      ${pray('For the days after', 'Jesus, thank You for taking me. I don’t know how to do this yet. Teach me. When I doubt it, remind me. When I fall, pick me up. I’m Yours. Amen.')}` }
+  ],
+  related: ['next-step', 'psalm-91', 'failure']
+},
+{
+  slug: 'psalm-91', name: 'Psalm 91', hue: 'violet',
+  h1: 'Psalm 91', art: 'Psalm 91',
+  title: 'Psalm 91 KJV: Full Text and Plain-Words Meaning',
+  desc: 'Psalm 91 in the King James Version, all 16 verses, with a plain-words walk through what each part means when life is hard and you can’t sleep.',
+  intro: ['This is the psalm this site is named for. People have prayed it in foxholes, in hospital rooms, and in the dark at the end of a bad day.', 'Read it slowly, all the way through. Then, if you’d like, walk back through it a few verses at a time.'],
+  psalm: true,
+  body: [
+    { id: 'plain-words', hue: 'blue', h2: 'Psalm 91 in Plain Words', html: `
+      <h3>Verses 1–2: Where you live</h3>
+      <p>To dwell is to stay. The secret place is a place close to God, close enough to be standing in His shadow. Then somebody says it out loud: He is <i>my</i> refuge, <i>my</i> fortress, <i>my</i> God.</p>
+      <h3>Verses 3–4: Traps and feathers</h3>
+      <p>A fowler catches birds. A snare is the trap you don’t see until you’re in it. God’s answer is a wing to get under, the way chicks run beneath a hen. This is where “under His cover” comes from.</p>
+      <h3>Verses 5–6: Day and night</h3>
+      <p>Terror by night, arrows by day, something in the dark, something at noon. That covers all twenty-four hours. There’s no time of day when He’s off duty, and that goes for 2 a.m.</p>
+      <h3>Verses 7–8: When everybody around you is falling</h3>
+      <p>It can look like it’s coming for you next. The psalm tells you to keep your eyes open and stay close to Him.</p>
+      <h3>Verses 9–10: Your home address</h3>
+      <p>A habitation is where you live. Make God the place you live, and not just somewhere you visit when things go wrong.</p>
+      <h3>Verses 11–13: Angels and lions</h3>
+      <p>God gives His angels charge over you. The devil quoted these very lines to Jesus to get Him to jump off a roof. Jesus wouldn’t do it. The promise is there for trusting God. It isn’t there for testing Him.</p>
+      ${v('Matthew 4:6-7')}
+      <h3>Verses 14–16: God speaks</h3>
+      <p>At the end the voice changes, and God Himself is talking. Count the times He says “I will.” In the middle of them is the one to keep: “I will be with him in trouble.” He knew there would be trouble. He said He’d be in it with you.</p>` },
+    { id: 'when-it-hurts', hue: 'coral', h2: 'But Bad Things Do Happen', html: `
+      <p>They do, and to people who love God. You may have prayed this psalm over somebody and lost them. If so, I’m sorry, and you’re not foolish for asking about it.</p>
+      <p>The psalm itself says “in trouble,” so it never promised a life without any. What it promises is Him: with you in it, and with you at the end of it. Three men about to be thrown into a fire said it better than most of us can.</p>
+      ${v('Daniel 3:17-18', '“But if not.” They trusted Him either way.')}` },
+    { id: 'wings', hue: 'gold', h2: 'More About His Wings', html: `
+      ${v('Psalm 57:1', 'Overpast means passed over. Storms do that. Stay under until it’s gone.')}
+      ${v('Matthew 23:37', 'Jesus used the same picture about Himself. He wanted to gather them in, and He still does.')}
+      ${hold('Hold on to this', ['There’s room under His wing, and I don’t have to earn a spot.', 'He covers me at night, too.', 'I’m in trouble, and He’s in it with me.', 'I will say of the Lord, He is my refuge. I can say that tonight.'])}
+      ${pray('Praying Psalm 91', 'Lord, You’re my refuge and my fortress. My God, I trust You. Cover me tonight. Cover my family. Keep me from the trap I can’t see. When I’m scared, remind me who I’m standing under. Be with me in this trouble, and show me Your salvation. Amen.')}
+      <h3>One way to pray it for somebody else</h3>
+      <p>Read it out loud and put their name in: “He shall cover <i>Danny</i> with his feathers, and under his wings shall <i>Danny</i> trust.” Then text them and tell them you did.</p>
+      <p><a href="/series">I’m also going through Psalm 91 on Facebook, one part at a time</a>.</p>` }
+  ],
+  related: ['fear', 'armor-of-god', 'series']
+},
+{
+  slug: 'series', name: 'The Series', hue: 'coral', card: 'series', kind: 'CollectionPage',
+  h1: 'The Series', art: 'The Battle for Your Mind',
+  title: 'Psalm 91 Series: The Battle for Your Mind',
+  desc: 'Kaleb Diehl’s Facebook series through Psalm 91, The Battle for Your Mind. Every part in one place, with new ones added here as they’re posted.',
+  body: [
+    { id: 'read-along', hue: 'violet', h2: 'Read Along', html: `
+      <p>You don’t have to start at Part 1, and you don’t have to keep up. Open whichever part sounds like your week.</p>
+      ${steps([['Read the psalm first.', 'It’s sixteen verses, about two minutes. <a href="/psalm-91">Here’s Psalm 91 in the King James Version</a>, with plain words for each part.'], ['Read one post.', 'Then let it sit for a day before you open the next one.'], ['Pass it on.', 'If one of them helps, send it to somebody who’s fighting the same thing.']])}
+      ${v('Psalm 91:4')}` }
+  ],
+  related: ['psalm-91', 'armor-of-god', 'my-story']
+},
+{
+  slug: 'my-story', name: 'My Story', hue: 'rose', card: 'my-story', kind: 'ProfilePage',
+  h1: 'My Story', art: 'My Story',
+  title: 'My Story: Why Kaleb Diehl Made This Site',
+  desc: 'Who made Under His Cover, and why. Kaleb Diehl on troubles he couldn’t fix, telling God the truth, and building a quiet place for hurting minds.',
+  body: [
+    { id: 'why-its-free', hue: 'gold', h2: 'What This Site Is', html: `
+      ${v('2 Corinthians 1:3-4', 'Comfort is meant to be passed along. That’s what this site is for.')}
+      <ul class="plain">
+        <li><b>It’s free, all of it.</b> Nothing is for sale, and nobody will ask you for money.</li>
+        <li><b>It’s private.</b> No ads, no sign-ups, no tracking.</li>
+        <li><b>It’s King James Scripture.</b> Every verse was checked against two copies of the KJV. The words around the verses are just a person talking.</li>
+        <li><b>It isn’t a counselor or a doctor.</b> If you need one, please get one. If it’s urgent, tap In Danger Now at the top of any page.</li>
+      </ul>` }
+  ],
+  related: ['salvation', 'series', 'next-step']
+},
+{
+  slug: 'next-step', name: 'Next Step', hue: 'teal', card: 'next-step', kind: 'WebPage',
+  h1: 'Next Step', art: 'Your Next Step',
+  title: 'What to Do Next: Read John, Pray, Find a Church',
+  desc: 'Simple next steps with God: a seven-day start in the Gospel of John, how to pray in plain words, and how to find a church that teaches the Bible.',
+  body: [
+    { id: 'seven-days', hue: 'blue', h2: 'Seven Days in John', html: `
+      <p>John tells you why he wrote it, near the end:</p>
+      ${v('John 20:31')}
+      <p>One chapter a day, about five minutes each. If you miss a day, pick up where you left off.</p>
+      <ol class="days">
+        <li><a href="https://ebible.org/kjv/JHN01.htm" target="_blank" rel="noopener">John 1</a> <span>Who Jesus is</span></li>
+        <li><a href="https://ebible.org/kjv/JHN03.htm" target="_blank" rel="noopener">John 3</a> <span>A man with questions comes at night</span></li>
+        <li><a href="https://ebible.org/kjv/JHN04.htm" target="_blank" rel="noopener">John 4</a> <span>A woman at a well with a past</span></li>
+        <li><a href="https://ebible.org/kjv/JHN09.htm" target="_blank" rel="noopener">John 9</a> <span>A blind man, and whose fault it wasn’t</span></li>
+        <li><a href="https://ebible.org/kjv/JHN11.htm" target="_blank" rel="noopener">John 11</a> <span>Grief, and a tomb that opens</span></li>
+        <li><a href="https://ebible.org/kjv/JHN14.htm" target="_blank" rel="noopener">John 14</a> <span>“Let not your heart be troubled”</span></li>
+        <li><a href="https://ebible.org/kjv/JHN20.htm" target="_blank" rel="noopener">John 20</a> <span>The morning everything changed</span></li>
+      </ol>` },
+    { id: 'how-to-pray', hue: 'violet', h2: 'How to Pray', html: `
+      <p>Talk to God the way you’d talk to somebody who already loves you. No special voice. Eyes open or shut. Jesus gave His friends this one to learn from:</p>
+      ${passage('Matthew 6:9-13')}
+      <p>If you don’t know where to start, use three words:</p>
+      ${steps([['Thanks.', 'One thing, even if it’s only that you made it to tonight.'], ['Sorry.', 'Say what’s true. He already knows.'], ['Please.', 'Ask for what you need, and then name somebody else who needs something too.']])}` },
+    { id: 'find-a-church', hue: 'gold', h2: 'Finding a Church', html: `
+      ${v('Hebrews 10:24-25', 'Exhorting is encouraging. You need some of that, and somebody there needs it from you.')}
+      ${steps([['Look for these.', 'They open the Bible and teach from it. Jesus is the center. People talk to you like you’re a person.'], ['Go twice.', 'Everybody feels strange the first time. Wear what you’ve got, and sit in the back if you want to.'], ['Ask a question.', '“What do you believe about how a person is saved?” A good church will be glad you asked.'], ['Trust your gut about pressure.', 'If they push you for money, keep secrets, or tell you to cut off your family, leave and try another one.']])}
+      <p><a href="https://www.google.com/maps/search/churches+near+me" target="_blank" rel="noopener">See churches near you on a map</a></p>
+      ${pray('A short prayer', 'Lord, I don’t want to do this by myself. Show me where to go and who to sit with. Give me the nerve to walk in. Amen.')}` }
+  ],
+  related: ['salvation', 'psalm-91', 'loneliness']
+}
+];

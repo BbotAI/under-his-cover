@@ -1,0 +1,216 @@
+// Writes the pages (grief.html, salvation.html, ...) and sitemap.xml.
+// index.html is the source for everything shared: top bar, menu, cards, dialogs, footer.
+// Words live in topics.mjs and sections.mjs. Run: node build.mjs
+import fs from 'fs';
+import { topics } from './topics.mjs';
+import { sections } from './sections.mjs';
+
+const SITE = 'https://underhiscover.com';
+const FIRST = '2026-12-28';
+const UPDATED = '2026-12-28'; // change when the words change
+const home = fs.readFileSync('../index.html', 'utf8').replace(/\r\n/g, '\n');
+const verses = JSON.parse(fs.readFileSync('verses.json', 'utf8'));
+
+const must = (value, what) => { if (!value) throw new Error('Not found: ' + what); return value; };
+const cut = (pattern, what) => must(home.match(pattern), what)[0];
+const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
+const escape = (text) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+
+/* ---------- Scripture ---------- */
+const scripture = (ref) => must(verses[ref], ref).c.join(' ')
+  .replace(/LORD’S/g, '<span class="lord">Lord</span>’s').replace(/LORD/g, '<span class="lord">Lord</span>').replace(/'/g, '’');
+const figure = (ref) => `<figure class="verse">
+        <blockquote><p>${scripture(ref)}</p></blockquote>
+        <figcaption>${ref.replace('-', '–')} <abbr title="King James Version">KJV</abbr></figcaption>
+      </figure>`;
+const v = (ref, note) => figure(ref) + (note ? `\n      <p class="gloss">${note}</p>` : '');
+// A longer passage, with verse numbers like the Psalm 91 card.
+const passage = (ref) => {
+  const first = +ref.match(/:(\d+)/)[1];
+  const lines = must(verses[ref], ref).c.map((text, i) => `<span class="v"><sup>${first + i}</sup>${text.replace(/'/g, '’')}</span>`);
+  return `<div class="psalm passage" data-ref="${ref}"><p>${lines.join('\n        ')}</p>
+        <p class="cite">${ref.replace('-', '–')} <abbr title="King James Version">KJV</abbr></p></div>`;
+};
+const list = (items) => `<ul class="lines">${items.map((item) => `<li>${item}</li>`).join('')}</ul>`;
+const hold = (title, items) => `<div class="say hold"><h3>${title}</h3>${list(items)}</div>`;
+const pray = (title, text) => `<div class="say pray"><h3>${title}</h3><p class="prayer">${text}</p></div>`;
+const steps = (items) => `<ol class="todo">${items.map(([name, text]) => `<li><b>${name}</b> ${text}</li>`).join('')}</ol>`;
+const breathe = '<p class="js-only"><button type="button" class="breathe-btn" data-breathe>Take a Breath</button></p>';
+
+/* ---------- Pieces shared with the home page ---------- */
+const topBar = cut(/<header class="crisis">[\s\S]*?<\/details>\n<\/header>/, 'top bar').replace(' aria-current="page"', '');
+const kaleb = cut(/<div class="me">[\s\S]*?\n  <\/div>/, 'Kaleb’s card');
+const after = cut(/<footer>[\s\S]*<\/html>/, 'footer and dialogs');
+const icons = cut(/<link rel="icon"[\s\S]*?<script src="script\.js"><\/script>/, 'icons and scripts');
+const card = (id) => cut(new RegExp(`<section id="${id}">[\\s\\S]*?\\n  </section>`), id)
+  .replace(/\n *<(p|a) class="more[^>]*>.*<\/\1>/g, ''); // a page doesn't link to itself
+
+const all = [...topics, ...sections({ v, passage, hold, pray, steps, breathe })];
+const bySlug = Object.fromEntries(all.map((page) => [page.slug, page]));
+
+/* ---------- Topic pages ---------- */
+function topicBody(page) {
+  const panel = cut(new RegExp(`<details class="panel" name="carry" id="${page.slug}">[\\s\\S]*?\\n      </details>`), page.slug);
+  const firsts = panel.match(/<figure class="verse">[\s\S]*?<\/figure>/g);
+  const say = must(panel.match(/say hold">\s*<h4>.*<\/h4>\s*<p>(.*)<\/p>/), 'hold')[1];
+  const prayer = must(panel.match(/<p class="prayer">(.*)<\/p>/), 'prayer')[1];
+  const first = firsts.map((html) => {
+    const ref = plain(html.match(/<figcaption>(.*?) <abbr/)[1]);
+    const [title, note] = must(page.notes[ref], page.slug + ' ' + ref);
+    return `<h3>${title}</h3>\n      ${html}\n      <p class="gloss">${note}</p>`;
+  });
+  const more = page.more.map(([ref, title, note]) => `<h3>${title}</h3>\n      ${v(ref.replace('–', '-'), note)}`);
+  return `
+    <section id="scripture">
+      <h2>Scripture to Read Slowly</h2>
+      ${[...first, ...more].join('\n      ')}
+    </section>
+    <section id="hold">
+      <h2>Hold On to This</h2>
+      <p class="intro">Read these out loud if you can. A whisper counts.</p>
+      <div class="say hold"><p class="affirmation">${say}</p></div>
+      <div class="say hold">${list(page.hold)}</div>
+    </section>
+    <section id="pray">
+      <h2>A Short Prayer</h2>
+      <div class="say pray"><p class="prayer">${prayer}</p></div>
+      ${page.prayers.map(([title, text]) => pray(title, text)).join('\n      ')}
+    </section>
+    <section id="tonight">
+      <h2>What Can Help Tonight</h2>
+      ${steps(page.tonight)}
+      ${breathe}
+      <p class="help-line">${page.help}</p>
+    </section>
+    <section id="questions">
+      <h2>Questions People Ask</h2>
+      ${page.qa.map(([q, a]) => `<h3>${q}</h3>\n      <p>${a}</p>`).join('\n      ')}
+    </section>`;
+}
+
+const chips = (page) => {
+  const links = page.notes
+    ? [['scripture', 'Scripture'], ['hold', 'Hold on to this'], ['pray', 'Prayer'], ['tonight', 'Help tonight'], ['questions', 'Questions']]
+    : page.body.filter((part) => part.id).map((part) => [part.id, part.h2]);
+  return `<nav class="chips" aria-label="On this page">${links.map(([id, name]) => `<a href="#${id}">${name}</a>`).join('')}</nav>`;
+};
+const byline = `<p class="byline">By <a href="/my-story">Kaleb Diehl</a> · <time datetime="${UPDATED}">${new Date(UPDATED + 'T12:00').toLocaleDateString('en-US', { dateStyle: 'long' })}</time></p>`;
+const send = '<button type="button" class="line-btn" data-share="">Send this to someone</button>';
+
+function top(page) {
+  if (page.card) {
+    let html = card(page.card);
+    html = html.replace('important card here', 'important page here');
+    html = html.replace(/<h2>.*<\/h2>/, `<h1>${page.h1}</h1>`);
+    if (page.open) { // the new sections come first here, so point to them at the top
+      return html.replace('<details class="group"', '<details open class="group"').replace(/(<p class="intro">.*<\/p>)/, `$1\n    ${chips(page)}\n    ${byline}`);
+    }
+    // The jump links go under the opening line, so the card itself stays the same.
+    return html.replace(/\n  <\/section>$/, `\n    ${chips(page)}\n    ${byline}\n  </section>`);
+  }
+  return `<section class="page-top">
+      <h1>${page.h1}</h1>
+      ${page.intro.map((text) => `<p>${text}</p>`).join('\n      ')}
+      ${byline}
+      ${chips(page)}
+      <div class="share-row js-only"><button type="button" class="breathe-btn" data-breathe>Take a Breath</button>${send}</div>
+    </section>${page.psalm ? `
+    <section id="psalm">
+    ${cut(/<div class="psalm">[\s\S]*?\n    <\/div>/, 'Psalm 91').replace('<h3>Psalm 91</h3>', '<h2>The Whole Psalm</h2>')}
+    </section>` : ''}`;
+}
+
+/* ---------- Facts for search engines ---------- */
+function schema(page, url, image) {
+  const kalebRef = { '@id': `${SITE}/#kaleb` };
+  const picture = { '@type': 'ImageObject', url: image, width: 1200, height: 630 };
+  const common = { url, name: page.h1, description: page.desc, inLanguage: 'en-US', isPartOf: { '@id': `${SITE}/#website` }, primaryImageOfPage: picture, breadcrumb: { '@id': `${url}#breadcrumb` }, datePublished: FIRST, dateModified: UPDATED };
+  const kind = page.kind || 'WebPage';
+  const graph = [
+    { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Under His Cover', inLanguage: 'en-US', publisher: kalebRef },
+    { '@type': 'Person', '@id': `${SITE}/#kaleb`, name: 'Kaleb Diehl', url: `${SITE}/my-story`, image: `${SITE}/assets/kaleb.jpg`, sameAs: ['https://www.facebook.com/kaleb.diehl.5'] },
+    { '@type': kind, '@id': `${url}#webpage`, ...common, ...(kind === 'ProfilePage' ? { mainEntity: kalebRef } : {}) },
+    { '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: page.name, item: url }] }
+  ];
+  if (!page.kind) graph.push({ '@type': 'Article', '@id': `${url}#article`, headline: page.h1, description: page.desc, image: picture, author: kalebRef, publisher: kalebRef, datePublished: FIRST, dateModified: UPDATED, inLanguage: 'en-US', isAccessibleForFree: true, mainEntityOfPage: { '@id': `${url}#webpage` } });
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 1);
+}
+
+/* ---------- The page ---------- */
+function render(page) {
+  const url = `${SITE}/${page.slug}`;
+  const image = `${SITE}/assets/share/${page.slug}.jpg`;
+  const related = page.related.map((slug) => {
+    const other = must(bySlug[slug], slug);
+    return `<li><a class="hue-${other.hue}" href="/${slug}"><b>${other.name}</b></a></li>`;
+  }).join('');
+  const body = page.notes ? topicBody(page) : page.body.map((part) => `
+    <section id="${part.id}"${part.hue ? ` class="hue-${part.hue}"` : ''}>
+      <h2>${part.h2}</h2>${part.html}
+    </section>`).join('');
+  return `<!DOCTYPE html>
+<!-- Made by tools/build.mjs. Change the words in tools/topics.mjs or tools/sections.mjs, not here. -->
+<html lang="en" data-mode="dark" data-scene="night" data-motion="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${page.title}</title>
+<meta name="description" content="${escape(page.desc)}">
+<meta name="robots" content="max-image-preview:large">
+<meta name="author" content="Kaleb Diehl">
+<meta name="theme-color" content="#1a2740">
+<meta name="color-scheme" content="dark light">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="${url}">
+
+<meta property="og:type" content="${page.kind ? 'website' : 'article'}">
+<meta property="og:site_name" content="Under His Cover">
+<meta property="og:title" content="${escape(page.h1)}">
+<meta property="og:description" content="${escape(page.desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${image}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${escape(page.art)}, over a quiet prairie at night with first light on the horizon.">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+${schema(page, url, image)}
+</script>
+
+${icons}
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+${topBar.replace(`href="/${page.slug}"`, `href="/${page.slug}" aria-current="page"`)}
+
+<main class="page hue-${page.hue}">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">${page.name}</span></nav>
+  <article>
+    ${top(page)}${body}
+  </article>
+
+  <aside class="related" aria-label="More pages">
+    <h2>Where to next?</h2>
+    <ul>${related}<li><a href="/"><b>Home</b></a></li></ul>
+    <p class="js-only"><button type="button" class="solid-btn" data-share="">Send this page to someone</button></p>
+  </aside>
+
+  ${kaleb}
+</main>
+
+${after}
+`;
+}
+
+for (const page of all) fs.writeFileSync(`../${page.slug}.html`, render(page));
+fs.writeFileSync('../sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${['', ...all.map((page) => page.slug)].map((slug) => `  <url><loc>${SITE}/${slug}</loc><lastmod>${UPDATED}</lastmod></url>`).join('\n')}
+</urlset>
+`);
+console.log(all.length + ' pages written');

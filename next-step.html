@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<!-- Made by tools/build.mjs. Change the words in tools/topics.mjs or tools/sections.mjs, not here. -->
+<html lang="en" data-mode="dark" data-scene="night" data-motion="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What to Do Next: Read John, Pray, Find a Church</title>
+<meta name="description" content="Simple next steps with God: a seven-day start in the Gospel of John, how to pray in plain words, and how to find a church that teaches the Bible.">
+<meta name="robots" content="max-image-preview:large">
+<meta name="author" content="Kaleb Diehl">
+<meta name="theme-color" content="#1a2740">
+<meta name="color-scheme" content="dark light">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://underhiscover.com/next-step">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Under His Cover">
+<meta property="og:title" content="Next Step">
+<meta property="og:description" content="Simple next steps with God: a seven-day start in the Gospel of John, how to pray in plain words, and how to find a church that teaches the Bible.">
+<meta property="og:url" content="https://underhiscover.com/next-step">
+<meta property="og:image" content="https://underhiscover.com/assets/share/next-step.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Your Next Step, over a quiet prairie at night with first light on the horizon.">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://underhiscover.com/#website",
+   "url": "https://underhiscover.com/",
+   "name": "Under His Cover",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://underhiscover.com/#kaleb"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://underhiscover.com/#kaleb",
+   "name": "Kaleb Diehl",
+   "url": "https://underhiscover.com/my-story",
+   "image": "https://underhiscover.com/assets/kaleb.jpg",
+   "sameAs": [
+    "https://www.facebook.com/kaleb.diehl.5"
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://underhiscover.com/next-step#webpage",
+   "url": "https://underhiscover.com/next-step",
+   "name": "Next Step",
+   "description": "Simple next steps with God: a seven-day start in the Gospel of John, how to pray in plain words, and how to find a church that teaches the Bible.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://underhiscover.com/#website"
+   },
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://underhiscover.com/assets/share/next-step.jpg",
+    "width": 1200,
+    "height": 630
+   },
+   "breadcrumb": {
+    "@id": "https://underhiscover.com/next-step#breadcrumb"
+   },
+   "datePublished": "2026-12-28",
+   "dateModified": "2026-12-28"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://underhiscover.com/next-step#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://underhiscover.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Next Step",
+     "item": "https://underhiscover.com/next-step"
+    }
+   ]
+  }
+ ]
+}
+</script>
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<!-- Lets people keep this page on their home screen like an app -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Under His Cover">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" href="assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="series.js"></script>
+<script src="script.js"></script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="crisis">
+  <details class="crisis-menu">
+    <summary><span class="crisis-cta">In Danger Now?</span></summary>
+    <div class="crisis-panel">
+      <p>If you are in danger or thinking about hurting yourself, <a href="https://988lifeline.org" target="_blank" rel="noopener">call or text 988</a> (free, confidential, 24/7) or call 911 in an emergency.</p>
+      <div class="crisis-actions">
+        <a href="tel:988">Call 988</a>
+        <a href="sms:988">Text 988</a>
+        <a href="tel:911">Call 911</a>
+      </div>
+    </div>
+  </details>
+
+  <!-- Atmosphere: background, sound, light or dark -->
+  <div class="atmosphere js-only">
+    <button type="button" class="pill" id="pill" aria-expanded="false" aria-controls="drawer">Atmosphere</button>
+    <div class="drawer" id="drawer" role="group" aria-label="Atmosphere settings" hidden>
+      <fieldset>
+        <legend>Background</legend>
+        <div class="choices">
+          <label><input type="radio" name="scene" value="night" checked><span>Night Sky</span></label>
+          <label><input type="radio" name="scene" value="winter"><span>Winter</span></label>
+          <label><input type="radio" name="scene" value="autumn"><span>Autumn</span></label>
+          <label><input type="radio" name="scene" value="spring"><span>Spring</span></label>
+          <label><input type="radio" name="scene" value="still"><span>Still</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Movement</legend>
+        <div class="choices">
+          <label><input type="radio" name="motion" value="on"><span>On</span></label>
+          <label><input type="radio" name="motion" value="off" checked><span>Off</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Screen</legend>
+        <div class="choices">
+          <label><input type="radio" name="mode" value="dark" checked><span>Dark</span></label>
+          <label><input type="radio" name="mode" value="light"><span>Light</span></label>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+
+  <!-- Menu: every page -->
+  <details class="menu">
+    <summary aria-label="Menu"><span class="bars" aria-hidden="true"></span></summary>
+    <nav aria-label="Site pages">
+      <ul>
+        <li><a class="hue-gold" href="/"><b>Home</b><span>The front page, with everything on it</span></a></li>
+        <li><a class="hue-blue" href="/#carrying"><b>What Are You Carrying?</b><span>Tap one, or see them all</span></a>
+          <ul class="topics">
+            <li><a class="hue-blue" href="/fear">Fear</a></li>
+            <li><a class="hue-teal" href="/anxiety">Anxiety</a></li>
+            <li><a class="hue-violet" href="/grief">Grief</a></li>
+            <li><a class="hue-green" href="/money">Money</a></li>
+            <li><a class="hue-coral" href="/addiction">Addiction</a></li>
+            <li><a class="hue-steel" href="/loneliness">Loneliness</a></li>
+            <li><a class="hue-rose" href="/failure">Failure</a></li>
+          </ul>
+        </li>
+        <li><a class="hue-coral" href="/series"><b>The Series</b><span>My Facebook posts, all in one place</span></a></li>
+        <li><a class="hue-green" href="/affirmations"><b>Affirmations</b><span>See it, believe it, build it</span></a></li>
+        <li><a class="hue-steel" href="/armor-of-god"><b>The Armor of God</b><span>Six pieces for the battle in your mind</span></a></li>
+        <li><a class="hue-gold" href="/salvation"><b>How to Find Salvation</b><span>The most important page here</span></a></li>
+        <li><a class="hue-violet" href="/psalm-91"><b>Psalm 91</b><span>The psalm this site is named for</span></a></li>
+        <li><a class="hue-rose" href="/my-story"><b>My Story</b><span>Who made this, and why</span></a></li>
+        <li><a class="hue-teal" href="/next-step" aria-current="page"><b>Next Step</b><span>Read John, pray, find a church</span></a></li>
+      </ul>
+      <button type="button" class="breathe-btn js-only" data-breathe>Take a Breath</button>
+    </nav>
+  </details>
+</header>
+
+<main class="page hue-teal">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">Next Step</span></nav>
+  <article>
+    <section id="next-step">
+    <h1>Next Step</h1>
+    <p class="intro">Pick one. Or pick none, and get some sleep.</p>
+    <ul class="steps">
+      <li>
+        <h3><a href="https://ebible.org/kjv/JHN01.htm" target="_blank" rel="noopener">Read the Gospel of John</a></h3>
+        <p>King James Version, free, with no ads and no sign-up. A chapter takes about five minutes.</p>
+      </li>
+      <li>
+        <h3><a href="https://www.google.com/maps/search/churches+near+me" target="_blank" rel="noopener">Find a church near you</a></h3>
+        <p>Opens a map. Look for one that teaches from the Bible, and call first if walking in cold feels like too much.</p>
+      </li>
+      <li class="js-only" data-install-row>
+        <h3>Keep this on your phone</h3>
+        <p>Put it on your home screen and it opens like an app, even with no signal. Free, and nothing to sign up for.</p>
+        <div class="share-row">
+          <button type="button" class="line-btn" data-install>Add to Phone</button>
+        </div>
+      </li>
+      <li>
+        <h3>Send this site to a friend</h3>
+        <p>You might know somebody else who’s awake.</p>
+        <div class="share-row js-only">
+          <button type="button" class="solid-btn" data-share="/">Send to a friend</button>
+          <button type="button" class="line-btn" data-copy="/">Copy link</button>
+        </div>
+      </li>
+    </ul>
+    <nav class="chips" aria-label="On this page"><a href="#seven-days">Seven Days in John</a><a href="#how-to-pray">How to Pray</a><a href="#find-a-church">Finding a Church</a></nav>
+    <p class="byline">By <a href="/my-story">Kaleb Diehl</a> · <time datetime="2026-12-28">December 28, 2026</time></p>
+  </section>
+    <section id="seven-days" class="hue-blue">
+      <h2>Seven Days in John</h2>
+      <p>John tells you why he wrote it, near the end:</p>
+      <figure class="verse">
+        <blockquote><p>But these are written, that ye might believe that Jesus is the Christ, the Son of God; and that believing ye might have life through his name.</p></blockquote>
+        <figcaption>John 20:31 <abbr title="King James Version">KJV</abbr></figcaption>
+      </figure>
+      <p>One chapter a day, about five minutes each. If you miss a day, pick up where you left off.</p>
+      <ol class="days">
+        <li><a href="https://ebible.org/kjv/JHN01.htm" target="_blank" rel="noopener">John 1</a> <span>Who Jesus is</span></li>
+        <li><a href="https://ebible.org/kjv/JHN03.htm" target="_blank" rel="noopener">John 3</a> <span>A man with questions comes at night</span></li>
+        <li><a href="https://ebible.org/kjv/JHN04.htm" target="_blank" rel="noopener">John 4</a> <span>A woman at a well with a past</span></li>
+        <li><a href="https://ebible.org/kjv/JHN09.htm" target="_blank" rel="noopener">John 9</a> <span>A blind man, and whose fault it wasn’t</span></li>
+        <li><a href="https://ebible.org/kjv/JHN11.htm" target="_blank" rel="noopener">John 11</a> <span>Grief, and a tomb that opens</span></li>
+        <li><a href="https://ebible.org/kjv/JHN14.htm" target="_blank" rel="noopener">John 14</a> <span>“Let not your heart be troubled”</span></li>
+        <li><a href="https://ebible.org/kjv/JHN20.htm" target="_blank" rel="noopener">John 20</a> <span>The morning everything changed</span></li>
+      </ol>
+    </section>
+    <section id="how-to-pray" class="hue-violet">
+      <h2>How to Pray</h2>
+      <p>Talk to God the way you’d talk to somebody who already loves you. No special voice. Eyes open or shut. Jesus gave His friends this one to learn from:</p>
+      <div class="psalm passage" data-ref="Matthew 6:9-13"><p><span class="v"><sup>9</sup>After this manner therefore pray ye: Our Father which art in heaven, Hallowed be thy name.</span>
+        <span class="v"><sup>10</sup>Thy kingdom come. Thy will be done in earth, as it is in heaven.</span>
+        <span class="v"><sup>11</sup>Give us this day our daily bread.</span>
+        <span class="v"><sup>12</sup>And forgive us our debts, as we forgive our debtors.</span>
+        <span class="v"><sup>13</sup>And lead us not into temptation, but deliver us from evil: For thine is the kingdom, and the power, and the glory, for ever. Amen.</span></p>
+        <p class="cite">Matthew 6:9–13 <abbr title="King James Version">KJV</abbr></p></div>
+      <p>If you don’t know where to start, use three words:</p>
+      <ol class="todo"><li><b>Thanks.</b> One thing, even if it’s only that you made it to tonight.</li><li><b>Sorry.</b> Say what’s true. He already knows.</li><li><b>Please.</b> Ask for what you need, and then name somebody else who needs something too.</li></ol>
+    </section>
+    <section id="find-a-church" class="hue-gold">
+      <h2>Finding a Church</h2>
+      <figure class="verse">
+        <blockquote><p>And let us consider one another to provoke unto love and to good works: Not forsaking the assembling of ourselves together, as the manner of some is; but exhorting one another: and so much the more, as ye see the day approaching.</p></blockquote>
+        <figcaption>Hebrews 10:24–25 <abbr title="King James Version">KJV</abbr></figcaption>
+      </figure>
+      <p class="gloss">Exhorting is encouraging. You need some of that, and somebody there needs it from you.</p>
+      <ol class="todo"><li><b>Look for these.</b> They open the Bible and teach from it. Jesus is the center. People talk to you like you’re a person.</li><li><b>Go twice.</b> Everybody feels strange the first time. Wear what you’ve got, and sit in the back if you want to.</li><li><b>Ask a question.</b> “What do you believe about how a person is saved?” A good church will be glad you asked.</li><li><b>Trust your gut about pressure.</b> If they push you for money, keep secrets, or tell you to cut off your family, leave and try another one.</li></ol>
+      <p><a href="https://www.google.com/maps/search/churches+near+me" target="_blank" rel="noopener">See churches near you on a map</a></p>
+      <div class="say pray"><h3>A short prayer</h3><p class="prayer">Lord, I don’t want to do this by myself. Show me where to go and who to sit with. Give me the nerve to walk in. Amen.</p></div>
+    </section>
+  </article>
+
+  <aside class="related" aria-label="More pages">
+    <h2>Where to next?</h2>
+    <ul><li><a class="hue-gold" href="/salvation"><b>How to Find Salvation</b></a></li><li><a class="hue-violet" href="/psalm-91"><b>Psalm 91</b></a></li><li><a class="hue-steel" href="/loneliness"><b>Loneliness</b></a></li><li><a href="/"><b>Home</b></a></li></ul>
+    <p class="js-only"><button type="button" class="solid-btn" data-share="">Send this page to someone</button></p>
+  </aside>
+
+  <div class="me">
+    <img src="assets/kaleb.jpg" width="96" height="96" alt="Kaleb Diehl, smiling">
+    <div>
+      <p class="me-name">Hi, I’m Kaleb.</p>
+      <p>I made this page. Follow along for more mindset posts, or send a DM to say hi.</p>
+      <a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Find Kaleb on Facebook</a>
+    </div>
+    <p class="me-note">I’m stretched thin and can’t always answer. If it’s urgent, tap In Danger Now.</p>
+  </div>
+</main>
+
+<footer>
+  <nav class="foot-links" aria-label="All pages">
+    <a href="/fear">Fear</a> <a href="/anxiety">Anxiety</a> <a href="/grief">Grief</a> <a href="/money">Money Trouble</a> <a href="/addiction">Addiction</a> <a href="/loneliness">Loneliness</a> <a href="/failure">Failure</a> <a href="/affirmations">Affirmations</a> <a href="/armor-of-god">Armor of God</a> <a href="/salvation">Salvation</a> <a href="/psalm-91">Psalm 91</a> <a href="/series">The Series</a> <a href="/my-story">My Story</a> <a href="/next-step">Next Step</a>
+  </nav>
+  <p>Nothing here is for sale. No ads, no sign-ups, no tracking.</p>
+  <p>Outside the United States? <a href="https://findahelpline.com" target="_blank" rel="noopener">Find a helpline in your country</a>.</p>
+  <p>All Scripture is from the King James Version.</p>
+</footer>
+
+<!-- Guided breathing -->
+<dialog id="breath" aria-labelledby="breath-title" data-phase="ready">
+  <button type="button" class="breath-x" id="breath-close">Close</button>
+  <h2 id="breath-title">Take a Breath</h2>
+  <p id="phase" aria-live="polite">Press Start when you’re ready.</p>
+  <div class="orb-wrap" aria-hidden="true">
+    <div class="orb" id="orb"></div>
+    <p id="count"></p>
+  </div>
+  <div class="breath-controls">
+    <button type="button" class="breath-main" id="breath-toggle">Start</button>
+    <button type="button" id="breath-stop" disabled>Stop</button>
+  </div>
+  <div class="breath-foot">
+    <a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Find Kaleb on Facebook</a>
+    <details class="breath-help">
+      <summary>In Danger Now?</summary>
+      <div class="crisis-actions">
+        <a href="tel:988">Call 988</a>
+        <a href="sms:988">Text 988</a>
+        <a href="tel:911">Call 911</a>
+      </div>
+    </details>
+  </div>
+</dialog>
+
+<!-- Add to home screen -->
+<dialog id="install" aria-labelledby="install-title">
+  <div class="install-head">
+    <img src="assets/icon-192.png" width="72" height="72" alt="" loading="lazy">
+    <div>
+      <h2 id="install-title">Add to your home screen</h2>
+      <p>It takes about ten seconds.</p>
+    </div>
+  </div>
+  <p class="install-inapp" id="install-inapp" hidden>You’re inside another app’s browser, which usually can’t do this. Tap the menu (three dots), choose <b>Open in browser</b>, then come back to this button. You can also copy the link and paste it into Safari or Chrome.</p>
+  <details name="install" id="install-ios">
+    <summary>iPhone or iPad</summary>
+    <ol>
+      <li>Tap the <b>Share</b> button, the square with an arrow pointing up. If you don’t see it, tap the <b>three dots</b> first, then <b>Share</b>.</li>
+      <li>Scroll down and tap <b>Add to Home Screen</b>. You may need to tap <b>View More</b> to find it.</li>
+      <li>Tap <b>Add</b>.</li>
+    </ol>
+  </details>
+  <details name="install" id="install-android">
+    <summary>Android</summary>
+    <ol>
+      <li>Tap the <b>three dots</b> at the top right of Chrome.</li>
+      <li>Tap <b>Add to Home screen</b>.</li>
+      <li>Tap <b>Install</b> or <b>Add</b>.</li>
+    </ol>
+  </details>
+  <details name="install" id="install-samsung">
+    <summary>Samsung Internet</summary>
+    <ol>
+      <li>Tap the <b>three lines</b> at the bottom right.</li>
+      <li>Tap <b>Add page to</b>, then <b>Home screen</b>.</li>
+      <li>Tap <b>Add</b>.</li>
+    </ol>
+  </details>
+  <details name="install" id="install-desktop">
+    <summary>Computer</summary>
+    <ol>
+      <li>In Chrome or Edge, look for the <b>install</b> icon at the right end of the address bar.</li>
+      <li>Click it, then click <b>Install</b>.</li>
+    </ol>
+  </details>
+  <div class="install-actions">
+    <button type="button" class="line-btn" data-copy>Copy link</button>
+    <button type="button" class="solid-btn" id="install-close">Done</button>
+  </div>
+</dialog>
+
+<div class="floating js-only" id="floating">
+  <button type="button" class="share-btn" id="share-page" data-share="" aria-label="Share this page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 13.3l6.8 4M15.4 6.7l-6.8 4"/><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/></svg>
+  </button>
+  <button type="button" id="to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>
+  </button>
+</div>
+
+<p class="toast" id="toast" role="status"></p>
+</body>
+</html>

@@ -221,6 +221,9 @@ abbr { text-decoration: none; }
 .menu b { display: block; color: var(--hue); font: 500 1.25rem/1.3 var(--serif); }
 .menu a span { color: var(--muted); font-size: .9375rem; }
 .menu nav :focus-visible { outline-color: var(--text); outline-offset: -2px; }
+.menu .topics { display: flex; flex-wrap: wrap; gap: .375rem; padding: .125rem .5rem .5rem 1.5rem; }
+.menu .topics a { min-height: 2.75rem; display: grid; place-items: center; padding: 0 .75rem; border: 1px solid var(--hue); border-radius: 2rem; color: var(--hue); font-size: .9375rem; }
+.menu .topics a::before { display: none; }
 .menu nav .breathe-btn { width: 100%; margin-top: .5rem; }
 
 /* ---------- Floating buttons: share, back to top ---------- */
@@ -266,15 +269,15 @@ section:not(.hero), footer {
   border-radius: 1.25rem;
 }
 /* One color per card: a soft tint behind the words, the full color on its title. */
-#carrying, .menu [href="#carrying"] { --hue: var(--blue); }
-#series, .menu [href="#series"] { --hue: var(--coral); }
-#affirmations, .menu [href="#affirmations"] { --hue: var(--green); }
-#armor, .menu [href="#armor"] { --hue: var(--steel); }
-#salvation, .menu [href="#salvation"] { --hue: var(--gold); }
-#psalm-91, .menu [href="#psalm-91"] { --hue: var(--violet); }
-#my-story, .menu [href="#my-story"] { --hue: var(--rose); }
-#next-step, .menu [href="#next-step"] { --hue: var(--teal); }
-section:not(.hero) h2 { color: var(--hue); }
+.hue-blue, #carrying { --hue: var(--blue); }
+.hue-coral, #series { --hue: var(--coral); }
+.hue-green, #affirmations { --hue: var(--green); }
+.hue-steel, #armor { --hue: var(--steel); }
+.hue-gold, #salvation { --hue: var(--gold); }
+.hue-violet, #psalm-91 { --hue: var(--violet); }
+.hue-rose, #my-story { --hue: var(--rose); }
+.hue-teal, #next-step { --hue: var(--teal); }
+section:not(.hero) :is(h1, h2) { color: var(--hue); }
 section:not(.hero) { margin-bottom: 6rem; padding: 2.25rem 1.25rem 2.5rem; }
 section:not(.hero) > * + * { margin-top: 1.15rem; }
 section:not(.hero) > * + h3 { margin-top: 2.5rem; }
@@ -294,7 +297,7 @@ section:not(.hero) > * + h3 { margin-top: 2.5rem; }
 }
 #salvation .key svg { flex: none; width: 2rem; fill: currentColor; }
 #salvation .key p { font-size: .9375rem; font-weight: 650; line-height: 1.3; }
-#salvation .key h2 { color: inherit; font-weight: 600; }
+#salvation .key :is(h1, h2) { color: inherit; font-weight: 600; }
 
 [data-mode="light"] #salvation { background: #fff3cf; --accent: #7d4700; }
 #salvation { --muted: #e6d6bb; }
@@ -550,6 +553,62 @@ footer {
 }
 footer p + p { margin-top: .35rem; }
 
+.foot-links { display: flex; flex-wrap: wrap; gap: 0 1.125rem; margin-bottom: 1rem; }
+.foot-links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+/* ---------- Links from the home cards to the full pages ---------- */
+a.line-btn { display: inline-flex; align-items: center; color: inherit; text-decoration: none; }
+section:not(.hero) > .more { margin-top: 1.75rem; }
+.more-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
+
+/* ---------- The full pages ---------- */
+.page { padding-top: 1rem; }
+.page section { margin-bottom: 2.5rem; }
+.page h1 { font-size: clamp(2.125rem, 1.6rem + 2.6vw, 3rem); font-weight: 500; line-height: 1.12; letter-spacing: -.02em; }
+.crumbs { display: inline-block; margin-bottom: .875rem; padding: 0 1rem; border-radius: 2rem; background: var(--bg); font-size: .9375rem; }
+.crumbs a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.byline { color: var(--muted); font-size: .9375rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: .25rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  background: var(--bg);
+  color: var(--text);
+  font-size: .9375rem;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.chips a:hover { border-color: var(--hue); }
+.gloss { margin-top: .75rem !important; }
+.page .gloss + .verse { margin-top: 2.25rem; }
+.page .say { border: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+.page .passage { margin-top: 1.25rem !important; }
+.page section > .say + .say { margin-top: 1rem; }
+.lines { padding: 0; list-style: none; }
+.lines li { font: 400 1.25rem/1.45 var(--serif); }
+.lines li + li { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+.say h3 { margin-bottom: .75rem; font: 600 1.375rem/1.25 var(--serif); }
+.hold h3 { color: var(--hold); }
+.pray h3 { color: var(--pray); }
+.todo, .plain, .days { margin: 0; padding-left: 1.5rem; }
+:is(.todo, .plain, .days) li + li { margin-top: .875rem; }
+:is(.todo, .days) li::marker { color: var(--hue); font-weight: 650; }
+.days a { display: inline-block; padding: .375rem 0; font-weight: 600; }
+.days span { color: var(--muted); }
+#psalm .psalm { margin-top: 0 !important; }
+.related { margin-bottom: 2.5rem; padding: 1.75rem 1.25rem; border: 1px solid var(--line); border-radius: 1.25rem; background: var(--bg); }
+.related h2 { font-size: 1.75rem; }
+.related ul { margin: 1rem 0 1.25rem; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.related li { border-bottom: 1px solid var(--line); }
+.related li a { display: flex; align-items: center; justify-content: space-between; min-height: 3.5rem; color: var(--hue, var(--text)); font: 500 1.25rem/1.3 var(--serif); text-decoration: none; }
+.related li a::after { content: ""; width: .5rem; height: .5rem; margin-right: .5rem; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+.related li a:hover { text-decoration: underline 1px; }
+.page .me { margin-bottom: 2.5rem; }
+
 /* ---------- Atmosphere ---------- */
 .pill {
   display: inline-flex;
@@ -767,5 +826,5 @@ legend { padding: 0; margin-bottom: .5rem; color: var(--muted); font-size: .9375
 
 @media print {
   .crisis { position: static; }
-  #sky, .js-only, .menu, .scroll-hint { display: none !important; }
+  #sky, .js-only, .menu, .scroll-hint, .chips, .related, .foot-links { display: none !important; }
 }

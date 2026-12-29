@@ -1,7 +1,8 @@
 /* Keeps a copy of the page so it opens with no signal.
    Always tries the network first, so changes to the site show up right away. */
 const CACHE = 'under-his-cover';
-const FILES = ['./', 'styles.css', 'script.js', 'series.js', 'manifest.webmanifest', 'assets/newsreader.woff2', 'assets/kaleb.jpg', 'assets/favicon.svg', 'assets/icon-192.png'];
+const PAGES = ['fear', 'anxiety', 'grief', 'money', 'addiction', 'loneliness', 'failure', 'affirmations', 'armor-of-god', 'salvation', 'psalm-91', 'series', 'my-story', 'next-step'];
+const FILES = ['./', ...PAGES, 'styles.css', 'script.js', 'series.js', 'manifest.webmanifest', 'assets/newsreader.woff2', 'assets/kaleb.jpg', 'assets/favicon.svg', 'assets/icon-192.png'];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
