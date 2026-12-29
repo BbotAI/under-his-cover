@@ -4,7 +4,7 @@ A quiet page for a hard night: Scripture (KJV), a slow breath, and real help at 
 
 **Live:** https://under-his-cover.pages.dev
 
-Plain HTML, CSS, and JavaScript. No build step, trackers, cookies, ads, or sign-ups. The only things saved are the visitor's background, movement, and light/dark choices, on their own device.
+Plain HTML, CSS, and JavaScript. No build step, trackers, cookies, ads, or sign-ups. The only things saved are the visitor's background and movement choices, on their own device. The page always opens dark.
 
 ## Edit "My Story"
 
@@ -16,6 +16,16 @@ Plain HTML, CSS, and JavaScript. No build step, trackers, cookies, ads, or sign-
 
 The photo is `assets/kaleb.jpg` (square). Replace it with another square photo of the same name to change it everywhere. The Facebook address appears in `index.html`; use find and replace on `facebook.com/kaleb.diehl.5` to change every button at once.
 
+## Add a Facebook series post
+
+Open `series.js` and add one line to `parts`, with the link to the post (on Facebook, tap the post's date or Share > Copy link):
+
+```
+{ title: 'Part 2', link: 'https://www.facebook.com/...' }
+```
+
+Put a comma after the line above it. For a new series, copy a whole `{ ... }` block to the top of the list; the first one is shown as the current series and older ones stay under "All series."
+
 ## Publish a change
 
 ```
@@ -24,7 +34,7 @@ git commit -m "Update My Story"
 git push
 ```
 
-**Right now a push saves to GitHub but does not update the live site**, because Cloudflare is not connected to this repository yet. Until it is, publish by hand: Cloudflare dashboard > Workers & Pages > `under-his-cover` > Create deployment, then upload a folder holding `index.html`, `404.html`, `styles.css`, `script.js`, `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, `sw.js`, `_headers`, and `assets/`.
+**Right now a push saves to GitHub but does not update the live site**, because Cloudflare is not connected to this repository yet. Until it is, publish by hand: Cloudflare dashboard > Workers & Pages > `under-his-cover` > Create deployment, then upload a folder holding `index.html`, `404.html`, `styles.css`, `script.js`, `series.js`, `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, `sw.js`, `_headers`, and `assets/`.
 
 To make pushes publish by themselves, authorize the Cloudflare Pages GitHub app for this repository, then recreate the Pages project from the repository with the settings below. (Cloudflare can't convert an uploaded project to a connected one.)
 
@@ -45,6 +55,7 @@ Example: https://under-his-cover.pages.dev/#grief
 | `index.html` | All the words, plus the link preview tags |
 | `styles.css` | Colors, type, and layout. Colors are at the top |
 | `script.js` | Panels, breathing guide, backgrounds, sharing, add to phone |
+| `series.js` | The list of Facebook series posts |
 | `manifest.webmanifest`, `sw.js` | Make the page work as a home screen app, even with no signal |
 | `404.html` | Shown for a mistyped link |
 | `robots.txt`, `sitemap.xml` | Tell search engines what to read |

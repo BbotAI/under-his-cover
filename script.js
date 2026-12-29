@@ -12,9 +12,9 @@
     set(key, value) { try { localStorage.setItem(key, value); } catch { /* fine without it */ } }
   };
 
-  // Runs before first paint so a saved light screen never flashes dark.
+  // Runs before first paint so the saved background never flashes.
+  // The screen always opens dark. Light lasts only for the visit.
   root.classList.add('js');
-  if (store.get('uhc-mode') === 'light') root.dataset.mode = 'light';
   if (SCENES.includes(store.get('uhc-scene'))) root.dataset.scene = store.get('uhc-scene');
 
   // Follow the device's "reduce motion" setting unless the visitor picked for themselves.
@@ -29,6 +29,7 @@
 
     setUpLayout($);
     setUpCrisis($);
+    setUpSeries($); // first, so its panels get the same behavior as the rest
     setUpPanels($$);
     setUpSharing($, $$);
     setUpBreathing($, $$);
@@ -67,6 +68,58 @@
       menu.open = false;
       menu.querySelector('summary').focus();
     });
+  }
+
+  /* ---------- Facebook series, from series.js ---------- */
+  function setUpSeries($) {
+    const list = window.SERIES || [];
+    if (!list.length) { $('#series').hidden = true; return; }
+
+    const make = (tag, className, ...children) => {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      element.append(...children);
+      return element;
+    };
+    const profile = $('.me .fb-btn');
+    const pointTo = (link, part) => {
+      link.href = part.link || profile.href; // until a post has its own link
+      link.target = '_blank';
+      link.rel = 'noopener';
+      return link;
+    };
+
+    const current = list[0];
+    const newest = current.parts[current.parts.length - 1];
+    const button = pointTo(profile.cloneNode(true), newest);
+    button.lastChild.textContent = `${newest.link ? 'Read' : 'Find'} ${newest.title} on Facebook`;
+    $('#series-now').append(
+      make('p', 'now-label', 'Current series'),
+      make('h3', '', current.title),
+      make('p', '', current.about),
+      make('p', 'series-count', `${current.parts.length} of ${current.total} posted`),
+      button
+    );
+
+    const panels = make('div', 'panels');
+    list.forEach((series) => {
+      const parts = make('ol', 'parts', ...series.parts.map((part) => {
+        const link = pointTo(make('a', '', part.title), part);
+        const row = make('li', '', link);
+        if (part === newest) row.append(make('span', 'newest', 'Newest'));
+        return row;
+      }));
+      const body = make('div', 'panel-body', parts);
+      const left = series.total - series.parts.length;
+      if (left > 0) body.append(make('p', 'note', left === 1 ? '1 more on the way.' : `${left} more on the way.`));
+      const panel = make('details', 'panel',
+        make('summary', '', make('h3', '', series.title), make('span', 'series-count', `${series.parts.length} of ${series.total}`)),
+        body);
+      panel.id = series.id;
+      panel.setAttribute('name', 'series');
+      panels.append(panel);
+    });
+    $('#series-all').append(make('h3', '', 'All series'), panels);
   }
 
   /* ---------- Expandable panels ---------- */
@@ -282,7 +335,6 @@
     }));
     $$('input[name="mode"]').forEach((input) => input.addEventListener('change', () => {
       root.dataset.mode = input.value;
-      store.set('uhc-mode', input.value);
       scenery.start();
     }));
     $$('input[name="motion"]').forEach((input) => input.addEventListener('change', () => {
@@ -368,8 +420,8 @@
     const dot = (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); };
 
     function night() {
-      const light = isLight();
-      const star = light ? '255,255,255' : '236,241,255';
+      // Night Sky stays night, even with the light screen.
+      const star = '236,241,255';
 
       // The Milky Way never changes, so paint it once and reuse it.
       const sky = document.createElement('canvas');
@@ -378,7 +430,7 @@
       const s = sky.getContext('2d');
       s.scale(canvas.width / width, canvas.height / height);
       const air = s.createLinearGradient(0, 0, 0, height);
-      (light ? [[0, '#8fb0ea'], [.55, '#d9c3ea'], [1, '#ffd0a6']] : [[0, '#0a1230'], [.6, '#18285c'], [1, '#3a3f86']])
+      [[0, '#0a1230'], [.6, '#18285c'], [1, '#3a3f86']]
         .forEach(([at, color]) => air.addColorStop(at, color));
       s.fillStyle = air;
       s.fillRect(0, 0, width, height);
@@ -391,8 +443,8 @@
         const y = gauss() * band * .4;
         const r = rand(.8, 1.5) * band;
         const glow = s.createRadialGradient(x, y, 0, x, y, r);
-        const tint = light ? '255,255,255' : (i % 3 ? '118,146,226' : '206,150,190');
-        glow.addColorStop(0, `rgba(${tint},${light ? .16 : .13})`);
+        const tint = i % 3 ? '118,146,226' : '206,150,190';
+        glow.addColorStop(0, `rgba(${tint},.13)`);
         glow.addColorStop(1, `rgba(${tint},0)`);
         s.fillStyle = glow;
         s.fillRect(x - r, y - r, r * 2, r * 2);
