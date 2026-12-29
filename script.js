@@ -28,7 +28,7 @@
     const $$ = (selector) => [...document.querySelectorAll(selector)];
 
     setUpLayout($);
-    setUpCrisis($);
+    setUpTopBar($, $$);
     setUpSeries($); // first, so its panels get the same behavior as the rest
     setUpPanels($$);
     setUpSharing($, $$);
@@ -57,16 +57,42 @@
     new ResizeObserver(measure).observe(banner);
   }
 
-  /* ---------- Crisis help: open on purpose, close by tapping away ---------- */
-  function setUpCrisis($) {
-    const menu = $('.crisis-menu');
-    document.addEventListener('pointerdown', (event) => {
+  /* ---------- Top bar: crisis help and the menu. Tap away or press Escape to close ---------- */
+  function setUpTopBar($, $$) {
+    const menus = $$('.crisis-menu, .menu');
+    document.addEventListener('pointerdown', (event) => menus.forEach((menu) => {
       if (menu.open && !menu.contains(event.target)) menu.open = false;
-    });
+    }));
     document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape' || !menu.open) return;
-      menu.open = false;
-      menu.querySelector('summary').focus();
+      if (event.key !== 'Escape') return;
+      menus.filter((menu) => menu.open).forEach((menu) => {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      });
+    });
+
+    const menu = $('.menu');
+    const links = $$('.menu nav a');
+    menu.addEventListener('click', (event) => {
+      if (event.target.closest('nav a, nav button')) menu.open = false;
+    });
+    // Mark where the reader is now.
+    menu.addEventListener('toggle', () => {
+      if (!menu.open) return;
+      const here = links.filter((link) => $(link.getAttribute('href')).getBoundingClientRect().top < innerHeight / 2).pop();
+      links.forEach((link) => {
+        if (link === here) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    });
+
+    const up = $('#to-top');
+    const showUp = () => up.classList.toggle('show', scrollY > innerHeight * .8);
+    addEventListener('scroll', showUp, { passive: true });
+    showUp();
+    up.addEventListener('click', () => {
+      scrollTo({ top: 0 }); // glides or jumps, following the Movement setting
+      menu.querySelector('summary').focus({ preventScroll: true });
     });
   }
 
