@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://under-his-cover.pages.dev/sitemap.xml
+Sitemap: https://underhiscover.com/sitemap.xml

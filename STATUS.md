@@ -27,7 +27,9 @@ git clone https://github.com/BbotAI/under-his-cover.git
 
 | What | Where |
 | --- | --- |
-| Live site | https://under-his-cover.pages.dev |
+| Live site | https://underhiscover.com |
+| Old address, still works | https://under-his-cover.pages.dev |
+| Domain | `underhiscover.com`, registered at Cloudflare through December 2030, auto-renew on. `www` forwards to it |
 | Code | https://github.com/BbotAI/under-his-cover (branch `main`) |
 | Hosting | Cloudflare Pages, project `under-his-cover`, free plan |
 | How to edit things | `README.md` |
@@ -44,8 +46,6 @@ git clone https://github.com/BbotAI/under-his-cover.git
 ## Waiting on
 
 - [ ] Facebook links for Psalm 91 Parts 2 to 8, as each one is posted (goes in `series.js`)
-- [ ] New address `underhiscover.com`: Kaleb buys it on Cloudflare. Keep `pages.dev` working too.
-  - Then: add it and `www` to the Pages project, replace `under-his-cover.pages.dev` in `index.html`, `robots.txt`, `sitemap.xml`, `README.md`, `tools/test.mjs`, and here, then commit, push, publish, and test both addresses
 - [ ] Google Search Console for the new address, then submit `sitemap.xml`
 
 ## For Claude: check and publish
@@ -64,6 +64,6 @@ Then commit and push, and publish with the Cloudflare connector:
 1. `GET /accounts/{account}/pages/projects/under-his-cover/upload-token` for a short-lived upload token.
 2. In `tools/`, run `PJ=<token> node up.mjs`. It uploads the files from the last commit and prints a manifest. A new site file must be added to its list.
 3. `POST /accounts/{account}/pages/projects/under-his-cover/deployments` as FormData: `manifest`, `branch=main`, `commit_hash`, `commit_message`, `commit_dirty=false`, and `_headers` as a file.
-4. Wait until the live files match the commit, then run `node test.mjs https://under-his-cover.pages.dev/`.
+4. Wait until the live files match the commit, then run `node test.mjs https://underhiscover.com/`.
 
 Rules: KJV only, checked against `tools/verses.json`. No trackers, ads, cookies, or sound. Free services only. Always opens dark. Never commit a password, token, or private email.

@@ -2,7 +2,7 @@
 
 A quiet page for a hard night: Scripture (KJV), a slow breath, and real help at the top.
 
-**Live:** https://under-his-cover.pages.dev
+**Live:** https://underhiscover.com (the first address, https://under-his-cover.pages.dev, still works)
 
 Plain HTML, CSS, and JavaScript. No build step, trackers, cookies, ads, or sign-ups. The only things saved are the visitor's background and movement choices, on their own device. The page always opens dark.
 
@@ -44,7 +44,7 @@ Add the topic to the end of the link and it opens by itself:
 
 `#fear` `#anxiety` `#grief` `#money` `#addiction` `#loneliness` `#failure`
 
-Example: https://under-his-cover.pages.dev/#grief
+Example: https://underhiscover.com/#grief
 
 "Send this to someone" inside each topic does this for you.
 
@@ -71,4 +71,4 @@ Example: https://under-his-cover.pages.dev/#grief
 - Build command: leave empty
 - Build output directory: `/`
 
-If the site ever moves to another address, replace `under-his-cover.pages.dev` in `index.html`, `robots.txt`, `sitemap.xml`, and this file.
+If the site ever moves to another address, replace `underhiscover.com` in `index.html`, `robots.txt`, `sitemap.xml`, and this file.
