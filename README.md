@@ -38,9 +38,9 @@ git push
 
 ## The pages
 
-`index.html` is the home page. These 14 pages are made from it:
+`index.html` is the home page. These 15 pages are made from it:
 
-`/fear` `/anxiety` `/grief` `/money` `/addiction` `/loneliness` `/failure` `/affirmations` `/armor-of-god` `/salvation` `/psalm-91` `/series` `/my-story` `/next-step`
+`/take-a-breath` `/fear` `/anxiety` `/grief` `/money` `/addiction` `/loneliness` `/failure` `/affirmations` `/armor-of-god` `/salvation` `/psalm-91` `/series` `/my-story` `/next-step`
 
 Don't edit those `.html` files by hand, because the next build replaces them. Instead:
 
@@ -49,7 +49,7 @@ Don't edit those `.html` files by hand, because the next build replaces them. In
 | Cards, menu, My Story, top bar, footer | `index.html` |
 | Extra words on the seven topic pages | `tools/topics.mjs` |
 | Extra words on the other pages | `tools/sections.mjs` |
-| The search date on every page | `UPDATED` in `tools/build.mjs` |
+| The last-changed date in `sitemap.xml` (no dates show on the pages) | `UPDATED` in `tools/build.mjs` |
 
 Then, in `tools/`:
 
@@ -73,6 +73,7 @@ Old links such as `/#grief` still open that card on the home page.
 | `script.js` | Panels, breathing guide, backgrounds, sharing, add to phone |
 | `series.js` | The list of Facebook series posts |
 | `manifest.webmanifest`, `sw.js` | Make the page work as a home screen app, even with no signal |
+| `favicon.ico` | The small icon for browser tabs and search results |
 | `404.html` | Shown for a mistyped link |
 | `robots.txt`, `sitemap.xml` | Tell search engines what to read |
 | `_headers` | Security headers for Cloudflare Pages |

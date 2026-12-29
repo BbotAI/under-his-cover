@@ -6,8 +6,7 @@ import { topics } from './topics.mjs';
 import { sections } from './sections.mjs';
 
 const SITE = 'https://underhiscover.com';
-const FIRST = '2026-12-28';
-const UPDATED = '2026-12-28'; // change when the words change
+const UPDATED = '2026-12-29'; // only the sitemap uses this. No dates show on the pages or in search
 const home = fs.readFileSync('../index.html', 'utf8').replace(/\r\n/g, '\n');
 const verses = JSON.parse(fs.readFileSync('verses.json', 'utf8'));
 
@@ -94,7 +93,7 @@ const chips = (page) => {
     : page.body.filter((part) => part.id).map((part) => [part.id, part.h2]);
   return `<nav class="chips" aria-label="On this page">${links.map(([id, name]) => `<a href="#${id}">${name}</a>`).join('')}</nav>`;
 };
-const byline = `<p class="byline">By <a href="/my-story">Kaleb Diehl</a> · <time datetime="${UPDATED}">${new Date(UPDATED + 'T12:00').toLocaleDateString('en-US', { dateStyle: 'long' })}</time></p>`;
+const byline = '<p class="byline">By <a href="/my-story">Kaleb</a></p>';
 const send = '<button type="button" class="line-btn" data-share="">Send this to someone</button>';
 
 function top(page) {
@@ -124,7 +123,7 @@ function top(page) {
 function schema(page, url, image) {
   const kalebRef = { '@id': `${SITE}/#kaleb` };
   const picture = { '@type': 'ImageObject', url: image, width: 1200, height: 630 };
-  const common = { url, name: page.h1, description: page.desc, inLanguage: 'en-US', isPartOf: { '@id': `${SITE}/#website` }, primaryImageOfPage: picture, breadcrumb: { '@id': `${url}#breadcrumb` }, datePublished: FIRST, dateModified: UPDATED };
+  const common = { url, name: page.h1, description: page.desc, inLanguage: 'en-US', isPartOf: { '@id': `${SITE}/#website` }, primaryImageOfPage: picture, breadcrumb: { '@id': `${url}#breadcrumb` } };
   const kind = page.kind || 'WebPage';
   const graph = [
     { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Under His Cover', inLanguage: 'en-US', publisher: kalebRef },
@@ -134,7 +133,7 @@ function schema(page, url, image) {
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
       { '@type': 'ListItem', position: 2, name: page.name, item: url }] }
   ];
-  if (!page.kind) graph.push({ '@type': 'Article', '@id': `${url}#article`, headline: page.h1, description: page.desc, image: picture, author: kalebRef, publisher: kalebRef, datePublished: FIRST, dateModified: UPDATED, inLanguage: 'en-US', isAccessibleForFree: true, mainEntityOfPage: { '@id': `${url}#webpage` } });
+  if (!page.kind) graph.push({ '@type': 'Article', '@id': `${url}#article`, headline: page.h1, description: page.desc, image: picture, author: kalebRef, publisher: kalebRef, inLanguage: 'en-US', isAccessibleForFree: true, mainEntityOfPage: { '@id': `${url}#webpage` } });
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 1);
 }
 
@@ -150,6 +149,7 @@ function render(page) {
     <section id="${part.id}"${part.hue ? ` class="hue-${part.hue}"` : ''}>
       <h2>${part.h2}</h2>${part.html}
     </section>`).join('');
+  const main = `${top(page)}${body}`;
   return `<!DOCTYPE html>
 <!-- Made by tools/build.mjs. Change the words in tools/topics.mjs or tools/sections.mjs, not here. -->
 <html lang="en" data-mode="dark" data-scene="night" data-motion="off">
@@ -191,7 +191,7 @@ ${topBar.replace(`href="/${page.slug}"`, `href="/${page.slug}" aria-current="pag
 <main class="page hue-${page.hue}">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">${page.name}</span></nav>
   <article>
-    ${top(page)}${body}
+    ${page.begin ? main.replaceAll('data-breathe>', 'data-breathe="begin">') : main}
   </article>
 
   <aside class="related" aria-label="More pages">

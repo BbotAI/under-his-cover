@@ -75,9 +75,10 @@
     menu.addEventListener('click', (event) => {
       if (event.target.closest('nav a, nav button')) menu.open = false;
     });
-    // Share and back to top stay off the welcome screen.
+    // Share and back to top stay off the welcome cards.
     const floating = $('#floating');
-    const showFloating = () => floating.classList.toggle('show', scrollY > innerHeight * .8);
+    const hero = $('.hero');
+    const showFloating = () => floating.classList.toggle('show', hero ? hero.getBoundingClientRect().bottom < innerHeight * .5 : scrollY > innerHeight * .8);
     addEventListener('scroll', showFloating, { passive: true });
     showFloating();
     $('#to-top').addEventListener('click', () => {
@@ -254,6 +255,7 @@
     const countText = $('#count');
     const toggle = $('#breath-toggle');
     const stopButton = $('#breath-stop');
+    const begin = $('#breath-begin'); // goes on to the rest of the home page
     const SMALL = .5;
     const PHASES = [
       { name: 'in', label: 'OK, breathe in for 4 seconds', seconds: 4, from: SMALL, to: 1 },
@@ -332,12 +334,14 @@
 
     $$('[data-breathe]').forEach((button) => button.addEventListener('click', () => {
       stop();
+      begin.hidden = button.dataset.breathe !== 'begin';
       dialog.showModal();
       toggle.focus();
     }));
     toggle.addEventListener('click', () => (timer ? pause() : run()));
     stopButton.addEventListener('click', () => { stop(); toggle.focus(); });
     $('#breath-close').addEventListener('click', () => dialog.close());
+    begin.addEventListener('click', () => dialog.close());
     dialog.addEventListener('close', () => {
       stop();
       $('.breath-help').open = false;

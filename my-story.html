@@ -68,8 +68,6 @@
    "breadcrumb": {
     "@id": "https://underhiscover.com/my-story#breadcrumb"
    },
-   "datePublished": "2026-12-28",
-   "dateModified": "2026-12-28",
    "mainEntity": {
     "@id": "https://underhiscover.com/#kaleb"
    }
@@ -96,8 +94,10 @@
 }
 </script>
 
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 
 <!-- Lets people keep this page on their home screen like an app -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -163,6 +163,7 @@
     <nav aria-label="Site pages">
       <ul>
         <li><a class="hue-gold" href="/"><b>Home</b><span>The front page, with everything on it</span></a></li>
+        <li><a class="hue-teal" href="/take-a-breath"><b>Take a Breath</b><span>What it does in your brain and body</span></a></li>
         <li><a class="hue-blue" href="/#carrying"><b>What Are You Carrying?</b><span>Tap one, or see them all</span></a>
           <ul class="topics">
             <li><a class="hue-blue" href="/fear">Fear</a></li>
@@ -182,7 +183,7 @@
         <li><a class="hue-rose" href="/my-story" aria-current="page"><b>My Story</b><span>Who made this, and why</span></a></li>
         <li><a class="hue-teal" href="/next-step"><b>Next Step</b><span>Read John, pray, find a church</span></a></li>
       </ul>
-      <button type="button" class="breathe-btn js-only" data-breathe>Take a Breath</button>
+      <button type="button" class="breathe-btn js-only" data-breathe>Breathe Now</button>
     </nav>
   </details>
 </header>
@@ -216,7 +217,7 @@
 
     <!-- END EDIT: My Story -->
     <nav class="chips" aria-label="On this page"><a href="#why-its-free">What This Site Is</a></nav>
-    <p class="byline">By <a href="/my-story">Kaleb Diehl</a> · <time datetime="2026-12-28">December 28, 2026</time></p>
+    <p class="byline">By <a href="/my-story">Kaleb</a></p>
   </section>
     <section id="why-its-free" class="hue-gold">
       <h2>What This Site Is</h2>
@@ -253,7 +254,7 @@
 
 <footer>
   <nav class="foot-links" aria-label="All pages">
-    <a href="/fear">Fear</a> <a href="/anxiety">Anxiety</a> <a href="/grief">Grief</a> <a href="/money">Money Trouble</a> <a href="/addiction">Addiction</a> <a href="/loneliness">Loneliness</a> <a href="/failure">Failure</a> <a href="/affirmations">Affirmations</a> <a href="/armor-of-god">Armor of God</a> <a href="/salvation">Salvation</a> <a href="/psalm-91">Psalm 91</a> <a href="/series">The Series</a> <a href="/my-story">My Story</a> <a href="/next-step">Next Step</a>
+    <a href="/take-a-breath">Take a Breath</a> <a href="/fear">Fear</a> <a href="/anxiety">Anxiety</a> <a href="/grief">Grief</a> <a href="/money">Money Trouble</a> <a href="/addiction">Addiction</a> <a href="/loneliness">Loneliness</a> <a href="/failure">Failure</a> <a href="/affirmations">Affirmations</a> <a href="/armor-of-god">Armor of God</a> <a href="/salvation">Salvation</a> <a href="/psalm-91">Psalm 91</a> <a href="/series">The Series</a> <a href="/my-story">My Story</a> <a href="/next-step">Next Step</a>
   </nav>
   <p>Nothing here is for sale. No ads, no sign-ups, no tracking.</p>
   <p>Outside the United States? <a href="https://findahelpline.com" target="_blank" rel="noopener">Find a helpline in your country</a>.</p>
@@ -273,6 +274,7 @@
     <button type="button" class="breath-main" id="breath-toggle">Start</button>
     <button type="button" id="breath-stop" disabled>Stop</button>
   </div>
+  <a class="breath-begin" id="breath-begin" href="/#carrying" hidden>I’m ready, let’s begin</a>
   <div class="breath-foot">
     <a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Find Kaleb on Facebook</a>
     <details class="breath-help">

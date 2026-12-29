@@ -338,44 +338,39 @@ section:not(.hero) > * + h3 { margin-top: 2.5rem; }
 
 /* ---------- Welcome ---------- */
 .hero {
-  min-height: calc(100vh - var(--banner));
-  min-height: calc(100svh - var(--banner));
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+  padding: 1.25rem 0 0;
   text-align: center;
-  gap: .875rem;
-  padding: 1rem 0 1.25rem;
 }
 .welcome {
-  width: min(38rem, 100%);
-  margin: auto 0;
-  padding: 1.5rem 1.125rem 1.625rem;
-  border: 1px solid var(--line);
+  --card: color-mix(in srgb, var(--hue, var(--bg)) var(--tint), var(--bg));
+  width: 100%;
+  padding: 2rem 1.25rem 2.125rem;
+  border: 1px solid color-mix(in srgb, var(--hue, var(--text)) 45%, transparent);
   border-radius: 1.25rem;
-  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  background: color-mix(in srgb, var(--card) 95%, transparent);
 }
-.brand {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: .75rem;
-  font: 500 1.75rem/1.2 var(--serif);
-}
-.mark { width: 2.75rem; height: 2.75rem; }
-.purpose { margin: .375rem auto 0; color: var(--muted); font-size: 1rem; line-height: 1.4; text-wrap: balance; }
+.welcome > p { max-width: 31rem; margin: 1rem auto 0; text-wrap: pretty; }
+.mark { display: block; width: 3.5rem; height: 3.5rem; margin: 0 auto .75rem; }
 .mark .light { fill: var(--accent); }
 .hero h1 {
-  margin-top: 1.375rem;
-  padding-top: 1.375rem;
-  border-top: 1px solid var(--line);
   color: var(--title);
-  font-size: clamp(2.125rem, 1.4rem + 3.4vw, 3.25rem);
+  font-size: clamp(2.375rem, 1.5rem + 4vw, 3.5rem);
   font-weight: 500;
-  line-height: 1.12;
+  line-height: 1.1;
   letter-spacing: -.02em;
 }
-.hero h1 span { display: block; }
+.hero h1 span { display: block; margin-bottom: .25rem; color: var(--text); font-size: 1.375rem; font-weight: 400; letter-spacing: 0; }
+.hero h2 { color: var(--hue); font-weight: 500; line-height: 1.15; }
+.hero h2 span { display: block; }
+.welcome > .purpose { max-width: 24rem; margin-top: .75rem; color: var(--muted); line-height: 1.45; text-wrap: balance; }
+.reasons { max-width: 31rem; margin: 1.25rem auto 0; padding: 0; list-style: none; text-align: left; }
+.reasons li { padding: .75rem 0; border-top: 1px solid var(--line); line-height: 1.5; }
+.reasons b { display: block; color: var(--hue); font: 500 1.25rem/1.35 var(--serif); }
 
 /* ---------- Kaleb's card and links ---------- */
 .me {
@@ -718,6 +713,18 @@ legend { padding: 0; margin-bottom: .5rem; color: var(--muted); font-size: .9375
 .breath-controls .breath-main:hover { background: #e9e6ff; }
 .breath-x { position: absolute; top: calc(.75rem + env(safe-area-inset-top)); right: 1rem; min-height: 2.75rem; padding: 0 1rem; }
 #breath h2 { min-height: 2.25rem; display: grid; place-items: center; }
+.breath-begin {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 1.5px solid #fff;
+  border-radius: 2rem;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.breath-begin:hover { background: rgb(0 0 0 / .3); }
 .breath-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: .625rem; width: min(24rem, 100%); }
 .breath-help[open] { width: 100%; }
 .breath-help .crisis-actions { margin-top: .75rem; }
@@ -788,7 +795,6 @@ legend { padding: 0; margin-bottom: .5rem; color: var(--muted); font-size: .9375
   .crisis { padding-inline: .5rem; gap: .375rem; }
   .crisis-menu .crisis-cta, .pill { padding-inline: .625rem; font-size: .8125rem; }
   .crisis-menu .crisis-cta { gap: .4rem; }
-  .brand { font-size: 1.5rem; }
 }
 /* Narrow phones */
 @media (max-width: 23.5rem) {
@@ -798,30 +804,11 @@ legend { padding: 0; margin-bottom: .5rem; color: var(--muted); font-size: .9375
   .me .fb-btn { padding-inline: .75rem .875rem; font-size: .875rem; white-space: nowrap; }
 }
 
-/* Short phones: fit the welcome on the first screen */
-@media (max-height: 44rem) and (max-width: 43.99rem) {
-  .hero { gap: .5rem; padding: .625rem 0; }
-  .welcome { padding: .875rem .75rem 1rem; }
-  .brand { font-size: 1.5rem; }
-  .mark { width: 2.25rem; height: 2.25rem; }
-  .purpose { margin-top: .125rem; font-size: .9375rem; }
-  .hero h1 { margin-top: .75rem; padding-top: .75rem; font-size: 1.75rem; }
-  .verse-hero { margin-top: .375rem; }
-  .verse-hero blockquote { font-size: 1.125rem; line-height: 1.4; }
-  .verse-hero figcaption { margin-top: .125rem; }
-  .welcome-actions { margin-top: .625rem; }
-  .scroll-hint { font-size: .875rem; }
-}
-
-/* Laptops: same idea */
-@media (max-height: 44rem) and (min-width: 44rem) {
-  .hero { gap: .625rem; padding: .75rem 0; }
-  .brand { font-size: 1.5rem; }
-  .mark { width: 2.25rem; height: 2.25rem; }
-  .hero h1 { margin-top: .75rem; padding-top: .75rem; font-size: 2.375rem; }
-  .welcome { padding: 1.125rem 1.25rem 1.25rem; }
-  .verse-hero { margin-top: .75rem; }
-  .welcome-actions { margin-top: 1rem; }
+/* Short phones: keep every breathing button on the first screen */
+@media (max-height: 40rem) {
+  #breath { gap: .5rem !important; padding-block: .75rem; }
+  #phase { font-size: 1.375rem !important; }
+  .orb-wrap { width: min(12rem, 30vh); }
 }
 
 @media print {

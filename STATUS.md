@@ -1,6 +1,6 @@
 # Status: start here
 
-Last updated: December 28, 2026
+Last updated: December 29, 2026
 
 If the computer lost power or the terminal closed, nothing published is lost. The live site runs on Cloudflare, and the code is saved on GitHub.
 
@@ -39,8 +39,10 @@ git clone https://github.com/BbotAI/under-his-cover.git
 ## Done and live
 
 - Home page with every card, crisis buttons, Take a Breath, menu, floating share and back-to-top buttons
-- 14 full pages: seven topics, Affirmations (See It, Believe It, Build It), Armor of God, Salvation, Psalm 91, The Series, My Story, Next Step
+- The home page opens with three cards: Welcome, You’re Not Here by Accident, Take a Breath Before You Begin
+- 15 full pages: Take a Breath, seven topics, Affirmations (See It, Believe It, Build It), Armor of God, Salvation, Psalm 91, The Series, My Story, Next Step
 - Each page has its own title, description, search markup, share picture, and the setting that lets Google Discover show a large picture
+- No dates on any page or in the search markup; the byline is just “By Kaleb”
 - Works with no signal, opens dark, can be added to a phone's home screen
 - Google Search Console: verified, sitemap submitted
 
@@ -63,7 +65,7 @@ Nothing in `tools/` is part of the website. Needs Node, Microsoft Edge, and ffmp
 cd tools
 npm install
 node icons.mjs    # after a visual change: redraws icons and app screenshots
-node build.mjs    # rebuilds the 14 pages from index.html, topics.mjs and sections.mjs
+node build.mjs    # rebuilds the 15 pages from index.html, topics.mjs and sections.mjs
 node test.mjs     # must end with ALL PASS
 node test-pages.mjs   # must end with ALL PASS
 ```

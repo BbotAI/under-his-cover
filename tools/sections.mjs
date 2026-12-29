@@ -2,6 +2,59 @@
 // then adds what is written here. v('Ref') puts in the verse from verses.json.
 export const sections = ({ v, passage, hold, pray, steps, breathe }) => [
 {
+  slug: 'take-a-breath', name: 'Take a Breath', hue: 'teal', begin: true,
+  h1: 'Take a Breath', art: 'Take a Breath',
+  title: 'Take a Breath: What Slow Breathing Does for You',
+  desc: 'One slow minute before you begin. How to breathe when your mind is loud, what it does in your brain and body, and what the King James Bible says about breath.',
+  intro: ['Before you read anything else, give yourself one slow minute. You don’t have to fix anything in it. You only have to breathe.', 'Tap the button and follow the circle. When you’re done, it’ll take you back to the home page to begin.'],
+  body: [
+    { id: 'how', hue: 'blue', h2: 'How to Do It', html: `
+      ${steps([['Get comfortable.', 'Sit, stand, or stay in bed. Put a hand on your belly if that helps.'], ['Breathe in for 4.', 'Through your nose if you can. Let your belly rise.'], ['Hold for 4.', 'Easy, not tight. Skip this part if you don’t like it.'], ['Breathe out for 6.', 'Slowly, like you’re cooling soup. The long breath out is the part that matters most.'], ['Do it four times.', 'That’s about a minute. Keep going if it feels good.']])}
+      ${breathe}` },
+    { id: 'why', hue: 'green', h2: 'Why It’s Worth a Minute', html: `
+      <h3>Release</h3>
+      <p>Stress shows up in tight places: your jaw, your shoulders, your hands. Pick one, and let it loosen every time you breathe out.</p>
+      <h3>Relax</h3>
+      <p>You can’t order yourself to calm down. You can slow your breathing, and the rest of you tends to follow.</p>
+      <h3>Block the noise</h3>
+      <p>The phone, the argument, the bill, the thing they said. While you’re counting to six, your mind has one job, and it isn’t any of those.</p>
+      <h3>Strengthen your mind</h3>
+      <p>Your thoughts will wander off. That isn’t failing. Noticing it and coming back to the count is the exercise, and it’s the same thing you do when you bring a worried mind back to a verse.</p>` },
+    { id: 'body', hue: 'coral', h2: 'What It Does in Your Body', html: `
+      <ul class="plain">
+        <li><b>Your heart slows as you breathe out.</b> It speeds up a little when you breathe in and slows when you breathe out. A longer breath out gives it more of the slow part.</li>
+        <li><b>It reaches your “rest” system.</b> The vagus nerve runs from your brain down to your heart, lungs and belly. It’s part of how your body settles after a scare, and slow breathing works along with it.</li>
+        <li><b>Your blood pressure can ease.</b> Studies have found it can come down for a while after slow breathing. It doesn’t take the place of medicine.</li>
+      </ul>` },
+    { id: 'brain', hue: 'violet', h2: 'What It Does in Your Brain', html: `
+      <p>When you’re scared or worn out, your brain sounds an alarm, and your heart and breathing speed up to match. You can’t reach in and shut the alarm off. Your breathing is one part of it you can slow down on purpose.</p>
+      <ul class="plain">
+        <li><b>People feel calmer.</b> In a review of 15 studies, slow breathing went along with more comfort and relaxation, and less anxiety and anger.</li>
+        <li><b>The thinking part gets involved.</b> One brain scan study in that review saw more activity in several areas during slow breathing, including the front of the brain, which helps you think things through and make decisions.</li>
+      </ul>
+      <p>It won’t take the hurt away. It can give you enough room to think, pray, or make a phone call.</p>` },
+    { id: 'god-gave-it', hue: 'gold', h2: 'God Gave You That Breath', html: `
+      ${v('Genesis 2:7', 'The first breath anybody ever took came from God.')}
+      ${v('Job 33:4', 'That goes for you too. The breath you just took was His gift.')}
+      ${v('1 Kings 19:11-12', 'Elijah was worn out and wanted to die. God came to him quietly, after all the noise had passed.')}
+      ${v('Psalm 46:10', 'Heathen is an old word for the nations. God is God whether you hold it all together tonight or not.')}
+      ${v('Isaiah 26:3', 'To stay your mind is to lean it on something. When it wanders off, lean it back on Him.')}` },
+    { id: 'pray', hue: 'rose', h2: 'Breathe and Pray', html: `
+      ${hold('Say one line with each breath', ['Breathe in: “Come unto me.” Breathe out: “I will give you rest.”', 'Breathe in: “Be still.” Breathe out: “And know that I am God.”'])}
+      ${pray('A short prayer', 'Lord, You gave me this breath. Slow me down. Quiet the noise. Help me lay down what I walked in with, and hear You. Amen.')}` },
+    { id: 'gentle', hue: 'steel', h2: 'Go Easy', html: `
+      <ul class="plain">
+        <li>If you feel dizzy, stop and breathe the way you normally do.</li>
+        <li>If you’re pregnant, or you have heart or lung trouble, skip the hold, go at your own pace, and ask your doctor.</li>
+        <li>For some people, watching their breath makes them more anxious. If that’s you, look around and name five things you can see instead.</li>
+        <li>If you have chest pain or you can’t catch your breath, <a href="tel:911">call 911</a>.</li>
+      </ul>
+      <p class="note">Where this comes from: a <a href="https://www.frontiersin.org/articles/10.3389/fnhum.2018.00353/full" target="_blank" rel="noopener">review of slow breathing studies</a>, and <a href="https://www.health.harvard.edu/blog/stress-raising-your-blood-pressure-take-a-deep-breath-201602159168" target="_blank" rel="noopener">Harvard Health on breathing and blood pressure</a>.</p>
+      <p><a class="line-btn" href="/#carrying">I’m ready, let’s begin</a></p>` }
+  ],
+  related: ['anxiety', 'fear', 'psalm-91']
+},
+{
   slug: 'affirmations', name: 'Affirmations', hue: 'green', card: 'affirmations', open: true,
   h1: 'Affirmations From Scripture', art: 'See It. Believe It. Build It.',
   title: 'Bible Affirmations (KJV): See It, Believe It, Build It',
