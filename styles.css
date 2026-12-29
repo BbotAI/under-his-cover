@@ -23,6 +23,7 @@
   --rose: #ffb3c4;
   --teal: #83e3e0;
   --coral: #ffb48c;
+  --steel: #c3d4ee;
   --tint: 15%;
   --hold: #7ee6c6;   /* "Hold on to this" */
   --pray: #d3c0ff;   /* "A short prayer" */
@@ -55,6 +56,7 @@
   --rose: #9c2248;
   --teal: #0b5b62;
   --coral: #8c3b10;
+  --steel: #344d74;
   --tint: 12%;
   --hold: #0a5f4b;
   --pray: #5a359f;
@@ -187,6 +189,7 @@ section:not(.hero), footer {
 #carrying     { --hue: var(--blue); }
 #series       { --hue: var(--coral); }
 #affirmations { --hue: var(--green); }
+#armor        { --hue: var(--steel); }
 #salvation    { --hue: var(--gold); }
 #psalm-91     { --hue: var(--violet); }
 #my-story     { --hue: var(--rose); }
@@ -217,6 +220,17 @@ section:not(.hero) > * + h3 { margin-top: 2.5rem; }
 #salvation { --muted: #e6d6bb; }
 [data-mode="light"] #salvation { --muted: #5a4624; }
 
+/* ---------- The Armor of God ---------- */
+#armor { background: #1c2636; }
+[data-mode="light"] #armor { background: #e6edf7; }
+.knight { display: block; width: 100%; max-width: 32rem; margin-inline: auto; border: 1px solid #b98a35; border-radius: 1rem; }
+.knight text { fill: #ffd98a; font: 600 14.5px/1 var(--serif); }
+.knight .lead { fill: none; stroke: #d8a848; stroke-width: 1.25; }
+.knight .hit { fill: transparent; }
+.knight a { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.knight a:is(:hover, :focus-visible) { filter: brightness(1.25); }
+.knight a:is(:hover, :focus-visible) text { text-decoration: underline; }
+
 /* ---------- Facebook series ---------- */
 #series { background: #43202a; }
 [data-mode="light"] #series { background: #ffe9dc; }
@@ -233,7 +247,11 @@ section:not(.hero) > * + h3 { margin-top: 2.5rem; }
 .parts li + li { border-top: 1px solid var(--line); }
 .parts li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .parts a { flex: 1; padding: .75rem 0; }
-.parts .newest { color: var(--hue); font-size: .875rem; font-weight: 650; }
+.parts .coming { min-height: 3.25rem; color: var(--muted); }
+.now-part { font-weight: 600; }
+.now .series-count { margin-top: .875rem; }
+.tag { flex: none; color: var(--hue); font-size: .875rem; font-weight: 650; }
+.coming .tag { color: inherit; font-weight: 400; }
 
 /* ---------- Welcome ---------- */
 .hero {
@@ -282,7 +300,7 @@ section:not(.hero) > * + h3 { margin-top: 2.5rem; }
   grid-template-columns: auto 1fr;
   align-items: center;
   gap: .625rem 1rem;
-  width: min(38rem, 100%);
+  margin-bottom: 6rem;
   padding: 1rem;
   border: 1px solid var(--line);
   border-radius: 1.25rem;
@@ -627,21 +645,18 @@ legend { padding: 0; margin-bottom: .5rem; color: var(--muted); font-size: .9375
   .crisis { padding-inline: .75rem; }
   .crisis-cta, .pill { padding-inline: .875rem; font-size: .9375rem; }
   .welcome-actions button { padding-inline: .95rem; font-size: 1rem; }
+  .me { padding: .875rem; gap: .625rem .75rem; }
+  .me img { width: 4.25rem; height: 4.25rem; }
   .me .fb-btn { padding-inline: .75rem .875rem; font-size: .875rem; white-space: nowrap; }
 }
 
-/* Phones: fit the welcome and Kaleb's card on the first screen */
-@media (max-height: 60rem) and (max-width: 43.99rem) {
+/* Short phones: fit the welcome on the first screen */
+@media (max-height: 44rem) and (max-width: 43.99rem) {
   .hero { gap: .5rem; padding: .625rem 0; }
   .welcome { padding: .875rem .75rem 1rem; }
   .brand { font-size: 1.5rem; }
   .mark { width: 2.25rem; height: 2.25rem; }
   .purpose { margin-top: .125rem; font-size: .9375rem; }
-  .me { padding: .75rem .875rem; gap: .375rem .875rem; font-size: .875rem; }
-  .me img { width: 4.5rem; height: 4.5rem; }
-  .me-name { font-size: 1.1875rem; }
-  .me .fb-btn { margin-top: .4rem; }
-  .me-note { font-size: .8125rem; }
   .hero h1 { margin-top: .75rem; padding-top: .75rem; font-size: 1.75rem; }
   .verse-hero { margin-top: .375rem; }
   .verse-hero blockquote { font-size: 1.125rem; line-height: 1.4; }
@@ -651,7 +666,7 @@ legend { padding: 0; margin-bottom: .5rem; color: var(--muted); font-size: .9375
 }
 
 /* Laptops: same idea */
-@media (max-height: 56rem) and (min-width: 44rem) {
+@media (max-height: 44rem) and (min-width: 44rem) {
   .hero { gap: .625rem; padding: .75rem 0; }
   .brand { font-size: 1.5rem; }
   .mark { width: 2.25rem; height: 2.25rem; }

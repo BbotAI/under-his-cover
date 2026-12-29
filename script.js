@@ -81,40 +81,59 @@
       element.append(...children);
       return element;
     };
-    const profile = $('.me .fb-btn');
-    const pointTo = (link, part) => {
-      link.href = part.link || profile.href; // until a post has its own link
+    const facebook = (link, href) => {
+      link.href = href;
       link.target = '_blank';
       link.rel = 'noopener';
       return link;
     };
 
+    // Everything the page shows is worked out from which parts have a link.
+    const read = (series) => {
+      const rows = series.parts.map((part, i) => ({ name: `Part ${i + 1}`, title: part.title, link: part.link }));
+      const posted = rows.filter((row) => row.link);
+      const intro = series.intro && { name: 'Intro', title: series.about, link: series.intro };
+      return {
+        rows: intro ? [intro, ...rows] : rows,
+        newest: posted[posted.length - 1] || intro,
+        count: `${posted.length} of ${rows.length}`
+      };
+    };
+
     const current = list[0];
-    const newest = current.parts[current.parts.length - 1];
-    const button = pointTo(profile.cloneNode(true), newest);
-    button.lastChild.textContent = `${newest.link ? 'Read' : 'Find'} ${newest.title} on Facebook`;
-    $('#series-now').append(
+    const { newest, count } = read(current);
+    const now = $('#series-now');
+    now.append(
       make('p', 'now-label', 'Current series'),
       make('h3', '', current.title),
-      make('p', '', current.about),
-      make('p', 'series-count', `${current.parts.length} of ${current.total} posted`),
-      button
+      make('p', '', current.about)
     );
+    if (newest) {
+      const button = facebook($('.me .fb-btn').cloneNode(true), newest.link);
+      button.lastChild.textContent = `Read ${newest.name} on Facebook`;
+      now.append(make('p', 'now-part', `${newest.name}: ${newest.title}`), button);
+    }
+    now.append(make('p', 'series-count', `${count} posted`));
 
     const panels = make('div', 'panels');
     list.forEach((series) => {
-      const parts = make('ol', 'parts', ...series.parts.map((part) => {
-        const link = pointTo(make('a', '', part.title), part);
-        const row = make('li', '', link);
-        if (part === newest) row.append(make('span', 'newest', 'Newest'));
-        return row;
+      const { rows, count } = read(series);
+      const parts = make('ol', 'parts', ...rows.map((row) => {
+        const words = `${row.name}: ${row.title}`;
+        if (!row.link) return make('li', 'coming', make('span', '', words), make('span', 'tag', 'Coming'));
+        const item = make('li', '', facebook(make('a', '', words), row.link));
+        if (row.link === newest?.link) item.append(make('span', 'tag', 'Newest'));
+        return item;
       }));
-      const body = make('div', 'panel-body', parts);
-      const left = series.total - series.parts.length;
-      if (left > 0) body.append(make('p', 'note', left === 1 ? '1 more on the way.' : `${left} more on the way.`));
+      const send = make('button', 'text-btn', 'Send this to someone');
+      send.type = 'button';
+      send.dataset.share = series.id;
+      const close = make('button', 'text-btn', 'Close');
+      close.type = 'button';
+      close.dataset.close = '';
       const panel = make('details', 'panel',
-        make('summary', '', make('h3', '', series.title), make('span', 'series-count', `${series.parts.length} of ${series.total}`)),
-        body);
+        make('summary', '', make('h3', '', series.title), make('span', 'series-count', count)),
+        make('div', 'panel-body', parts, make('div', 'panel-actions', send, close)));
       panel.id = series.id;
       panel.setAttribute('name', 'series');
       panels.append(panel);
@@ -159,6 +178,10 @@
       setTimeout(() => target.scrollIntoView({ block: 'start' }), 350);
     };
     addEventListener('hashchange', openFromHash);
+    // Tapping the same piece of the picture twice does not change the address, so open it here too.
+    $$('.knight a').forEach((link) => link.addEventListener('click', () => {
+      if (link.getAttribute('href') === location.hash) openFromHash();
+    }));
     openFromHash();
   }
 
@@ -357,7 +380,6 @@
 
     if (navigator.standalone) root.classList.add('installed');
     $('#install-inapp').hidden = !/FBAN|FBAV|FB_IAB|Instagram|Messenger|Snapchat|TikTok|musical_ly/.test(agent);
-    if (system === 'desktop') $$('.welcome-actions [data-install]').forEach((button) => { button.textContent = 'Add to Computer'; });
 
     addEventListener('beforeinstallprompt', (event) => {
       event.preventDefault();

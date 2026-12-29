@@ -18,13 +18,13 @@ The photo is `assets/kaleb.jpg` (square). Replace it with another square photo o
 
 ## Add a Facebook series post
 
-Open `series.js` and add one line to `parts`, with the link to the post (on Facebook, tap the post's date or Share > Copy link):
+Open `series.js` and paste the link between the quotes for that part (on Facebook: Share > Copy link):
 
 ```
-{ title: 'Part 2', link: 'https://www.facebook.com/...' }
+{ title: 'The Snare', link: 'https://www.facebook.com/share/...' }
 ```
 
-Put a comma after the line above it. For a new series, copy a whole `{ ... }` block to the top of the list; the first one is shown as the current series and older ones stay under "All series."
+Parts without a link show as "Coming." For a new series, copy a whole `{ ... }` block to the top of the list; the first one is shown as the current series and older ones stay under "All series."
 
 ## Publish a change
 

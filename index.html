@@ -138,19 +138,7 @@
       </figure>
       <div class="welcome-actions js-only">
         <button type="button" class="breathe-btn" data-breathe>Take a Breath</button>
-        <button type="button" class="line-btn" data-install>Add to Phone</button>
       </div>
-    </div>
-
-    <!-- Kaleb's card -->
-    <div class="me">
-      <img src="assets/kaleb.jpg" width="96" height="96" alt="Kaleb Diehl, smiling">
-      <div>
-        <p class="me-name">Hi, I’m Kaleb.</p>
-        <p>I made this page. Follow along for more mindset posts, or send a DM to say hi.</p>
-        <a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Find Kaleb on Facebook</a>
-      </div>
-      <p class="me-note">I’m stretched thin and can’t always answer. If it’s urgent, tap In Danger Now.</p>
     </div>
 
     <a class="scroll-hint" href="#carrying">When you’re ready, keep going
@@ -380,6 +368,17 @@
     </div>
   </section>
 
+  <!-- Kaleb's card -->
+  <div class="me">
+    <img src="assets/kaleb.jpg" width="96" height="96" alt="Kaleb Diehl, smiling">
+    <div>
+      <p class="me-name">Hi, I’m Kaleb.</p>
+      <p>I made this page. Follow along for more mindset posts, or send a DM to say hi.</p>
+      <a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Find Kaleb on Facebook</a>
+    </div>
+    <p class="me-note">I’m stretched thin and can’t always answer. If it’s urgent, tap In Danger Now.</p>
+  </div>
+
   <!-- Facebook series. The posts are listed in series.js -->
   <section id="series">
     <h2>The Series</h2>
@@ -600,6 +599,263 @@
               <div class="panel-actions">
                 <button type="button" class="text-btn js-only" data-breathe>Breathe with a guide</button>
                 <button type="button" class="text-btn js-only" data-share="enough-for-today" data-title="Enough for Today">Send this to someone</button>
+                <button type="button" class="text-btn js-only" data-close>Close</button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- The Armor of God. Tapping a piece of the picture opens its panel -->
+  <section id="armor">
+    <h2>The Armor of God</h2>
+    <p class="intro">For the battle in your mind. Tap a piece to see what God gives you for it.</p>
+    <svg class="knight" viewBox="-14 0 374 430" role="group" aria-label="A knight in full armor. Tap a piece to read about it.">
+      <defs>
+        <radialGradient id="k-fire" cx=".5" cy="1" r=".75"><stop offset="0" stop-color="#ff8a2a" stop-opacity=".85"/><stop offset=".45" stop-color="#b5391a" stop-opacity=".4"/><stop offset="1" stop-color="#b5391a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="k-steel" x1="0" x2="1"><stop offset="0" stop-color="#8794ab"/><stop offset=".42" stop-color="#f1f4fa"/><stop offset=".58" stop-color="#cfd7e5"/><stop offset="1" stop-color="#66738b"/></linearGradient>
+        <linearGradient id="k-dark" x1="0" x2="1"><stop offset="0" stop-color="#4a566d"/><stop offset=".5" stop-color="#8e9bb2"/><stop offset="1" stop-color="#3b465b"/></linearGradient>
+        <linearGradient id="k-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe6a3"/><stop offset=".5" stop-color="#f0b43c"/><stop offset="1" stop-color="#a86a14"/></linearGradient>
+        <linearGradient id="k-red" x1="0" x2="1"><stop offset="0" stop-color="#5e1420"/><stop offset=".5" stop-color="#a32634"/><stop offset="1" stop-color="#4e101b"/></linearGradient>
+        <linearGradient id="k-shield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c03a42"/><stop offset="1" stop-color="#5c1220"/></linearGradient>
+      </defs>
+      <rect x="-14" width="374" height="430" fill="#0c111d"/>
+      <rect x="-14" width="374" height="430" fill="url(#k-fire)"/>
+      <g fill="#ffb45c"><circle cx="38" cy="372" r="1.8"/><circle cx="66" cy="338" r="1.2"/><circle cx="92" cy="392" r="2"/><circle cx="24" cy="316" r="1"/><circle cx="282" cy="340" r="1.8"/><circle cx="342" cy="384" r="2.2"/><circle cx="334" cy="350" r="1.3"/><circle cx="318" cy="306" r="1"/><circle cx="110" cy="296" r="1"/><circle cx="246" cy="352" r="1.1"/></g>
+      <path d="M-14 430v-22l60-9 38 7 44-15h100l42 12 40-9 50 13v23z" fill="#130c10"/>
+      <!-- cape -->
+      <path d="M146 118C118 170 112 270 104 388c24 10 40 2 52-6h44c14 9 32 14 54 5-8-118-16-216-46-269z" fill="url(#k-red)"/>
+    
+      <a href="#armor-shoes" aria-label="Shoes of Peace">
+      <rect class="hit" x="218" y="376" width="120" height="42"/>
+        <path d="M150 268h25l-1 58-3 60h-20l-4-60z" fill="url(#k-steel)"/>
+        <path d="M182 268h25l3 58-4 60h-20l-3-60z" fill="url(#k-steel)"/>
+        <path d="M145 316q16-11 31 0l-2 17q-14 8-27 0zM181 316q15-11 31 0l-2 17q-13 8-27 0z" fill="url(#k-gold)"/>
+        <path d="M150 380h22l3 20q-1 6-8 6h-31q-3-9 14-15zM185 380h22v11q17 6 14 15h-31q-7 0-8-6z" fill="url(#k-gold)"/>
+        <path class="lead" d="M222 398h42"/>
+        <text x="268" y="394">Shoes</text><text x="268" y="411">of Peace</text>
+      </a>
+    
+      <!-- mail skirt -->
+      <path d="M146 226h66l10 56q-21 10-43 5-22 5-43-5z" fill="url(#k-dark)"/>
+      <path d="M170 230h18l3 64-12 8-12-8z" fill="url(#k-red)"/>
+    
+      <a href="#armor-breastplate" aria-label="Breastplate of Righteousness">
+      <rect class="hit" x="8" y="188" width="140" height="34"/>
+        <path d="M142 122q37-16 74 0 9 36 0 68l-7 32h-60l-7-32q-9-32 0-68z" fill="url(#k-steel)"/>
+        <path d="M179 124v94M149 190q30 17 60 0" fill="none" stroke="#5b6880" stroke-width="1.5"/>
+        <path d="M175 134h8v14h13v8h-13v26h-8v-26h-13v-8h13z" fill="url(#k-gold)"/>
+        <path class="lead" d="M106 206h32l12-14"/>
+        <text x="102" y="202" text-anchor="end">Breastplate of</text><text x="102" y="219" text-anchor="end">Righteousness</text>
+      </a>
+    
+      <a href="#armor-belt" aria-label="Belt of Truth">
+      <rect class="hit" x="22" y="238" width="110" height="38"/>
+        <path d="M146 214h66l2 17h-70z" fill="#6b3d17"/>
+        <path d="M146 214h66M144 231h70" stroke="#f0b43c" stroke-width="2"/>
+        <rect x="167" y="210" width="24" height="25" rx="4" fill="url(#k-gold)"/><rect x="173" y="216" width="12" height="13" rx="2" fill="#6b3d17"/>
+        <path class="lead" d="M74 256h48l24-32"/>
+        <text x="70" y="252" text-anchor="end">Belt</text><text x="70" y="269" text-anchor="end">of Truth</text>
+      </a>
+    
+      <!-- arms and shoulders -->
+      <path d="M138 138q-20 22-22 50l-8 5q-8-3-9-12l-5-37 14-3 7 22q4-20 13-34z" fill="url(#k-dark)"/>
+      <path d="M218 136q22 24 20 58l-16 4-10-40z" fill="url(#k-dark)"/>
+      <path d="M154 116q-30-4-36 32 18 4 32-6zM204 116q30-4 36 32-18 4-32-6z" fill="url(#k-steel)"/>
+      <path d="M118 148q18 4 32-6M240 148q-18 4-32-6" fill="none" stroke="#f0b43c" stroke-width="3"/>
+    
+      <a href="#armor-sword" aria-label="Sword of the Spirit">
+      <rect class="hit" x="-10" y="46" width="100" height="40"/>
+        <path d="M94 24l7 14v92H87V38z" fill="url(#k-steel)"/><path d="M94 34v94" stroke="#6f7c93" stroke-width="1.5"/>
+        <path d="M72 128h44q4 5 0 9H72q-4-4 0-9z" fill="url(#k-gold)"/>
+        <rect x="90" y="137" width="8" height="27" fill="#6b3d17"/><circle cx="94" cy="168" r="6" fill="url(#k-gold)"/>
+        <rect x="84" y="141" width="20" height="17" rx="6" fill="url(#k-steel)"/>
+        <path class="lead" d="M66 66h20"/>
+        <text x="62" y="62" text-anchor="end">Sword of</text><text x="62" y="79" text-anchor="end">the Spirit</text>
+      </a>
+    
+      <a href="#armor-helmet" aria-label="Helmet of Salvation">
+      <rect class="hit" x="200" y="38" width="112" height="42"/>
+        <path d="M179 28q8-20 30-18-14 6-15 22z" fill="url(#k-red)"/>
+        <path d="M153 66q0-38 26-38t26 38v30q-10 19-26 24-16-5-26-24z" fill="url(#k-steel)"/>
+        <path d="M176 30h6v84l-3 4-3-4zM152 66h54v7h-54z" fill="url(#k-gold)"/>
+        <path d="M157 76h17v6h-14zM184 76h17l-3 6h-14z" fill="#0c111d"/>
+        <path d="M164 95v9M169 97v10M189 97v10M194 95v9" stroke="#2a3345" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="lead" d="M208 58h34"/>
+        <text x="246" y="54">Helmet of</text><text x="246" y="71">Salvation</text>
+      </a>
+    
+      <a href="#armor-shield" aria-label="Shield of Faith">
+      <rect class="hit" x="268" y="180" width="88" height="40"/>
+        <path d="M196 162q26-3 39-13 13 10 39 13 4 72-39 104-43-32-39-104z" fill="url(#k-gold)"/>
+        <path d="M203 168q20-3 32-11 12 8 32 11 2 62-32 88-34-26-32-88z" fill="url(#k-shield)"/>
+        <path d="M230 168h10v25h19v10h-19v41l-5 6-5-6v-41h-19v-10h19z" fill="url(#k-gold)"/>
+        <path class="lead" d="M273 200h18"/>
+        <text x="295" y="196">Shield</text><text x="295" y="213">of Faith</text>
+      </a>
+    </svg>
+    <figure class="verse">
+      <blockquote><p>Put on the whole armour of God, that ye may be able to stand against the wiles of the devil.</p></blockquote>
+      <figcaption>Ephesians 6:11 <abbr title="King James Version">KJV</abbr></figcaption>
+    </figure>
+    <details class="group" id="armor-list">
+      <summary><span class="when-closed">Open the armor</span><span class="when-open">Close the armor</span></summary>
+      <div class="group-body">
+        <div class="panels">
+          <details class="panel" name="armor" id="armor-belt">
+            <summary><h3>Belt of Truth</h3></summary>
+            <div class="panel-body">
+              <figure class="verse">
+                <blockquote><p>Stand therefore, having your loins girt about with truth, and having on the breastplate of righteousness;</p></blockquote>
+                <figcaption>Ephesians 6:14 <abbr title="King James Version">KJV</abbr></figcaption>
+              </figure>
+              <figure class="verse">
+                <blockquote><p>And ye shall know the truth, and the truth shall make you free.</p></blockquote>
+                <figcaption>John 8:32 <abbr title="King James Version">KJV</abbr></figcaption>
+              </figure>
+              <div class="say hold">
+                <h4>Hold on to this</h4>
+                <p>A lie can feel true at 2 a.m. I can hold it up next to what God said before I decide to believe it.</p>
+              </div>
+              <div class="say pray">
+                <h4>A short prayer</h4>
+                <p class="prayer">Lord, my head is loud tonight. Show me what’s true and help me hold on to it. Amen.</p>
+              </div>
+              <div class="talk"><img src="assets/kaleb.jpg" width="48" height="48" alt="" loading="lazy"><a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Find Kaleb on Facebook</a></div>
+              <div class="panel-actions">
+                <button type="button" class="text-btn js-only" data-share="armor-belt" data-title="Belt of Truth">Send this to someone</button>
+                <button type="button" class="text-btn js-only" data-close>Close</button>
+              </div>
+            </div>
+          </details>
+          <details class="panel" name="armor" id="armor-breastplate">
+            <summary><h3>Breastplate of Righteousness</h3></summary>
+            <div class="panel-body">
+              <figure class="verse">
+                <blockquote><p>Stand therefore, having your loins girt about with truth, and having on the breastplate of righteousness;</p></blockquote>
+                <figcaption>Ephesians 6:14 <abbr title="King James Version">KJV</abbr></figcaption>
+              </figure>
+              <figure class="verse">
+                <blockquote><p>For he hath made him to be sin for us, who knew no sin; that we might be made the righteousness of God in him.</p></blockquote>
+                <figcaption>2 Corinthians 5:21 <abbr title="King James Version">KJV</abbr></figcaption>
+              </figure>
+              <div class="say hold">
+                <h4>Hold on to this</h4>
+                <p>My heart isn’t guarded by how well I did today. It’s guarded by what Jesus did for me.</p>
+              </div>
+              <div class="say pray">
+                <h4>A short prayer</h4>
+                <p class="prayer">Jesus, I keep going over what I got wrong. Cover my heart with what You did right. Amen.</p>
+              </div>
+              <div class="talk"><img src="assets/kaleb.jpg" width="48" height="48" alt="" loading="lazy"><a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Find Kaleb on Facebook</a></div>
+              <div class="panel-actions">
+                <button type="button" class="text-btn js-only" data-share="armor-breastplate" data-title="Breastplate of Righteousness">Send this to someone</button>
+                <button type="button" class="text-btn js-only" data-close>Close</button>
+              </div>
+            </div>
+          </details>
+          <details class="panel" name="armor" id="armor-shoes">
+            <summary><h3>Shoes of Peace</h3></summary>
+            <div class="panel-body">
+              <figure class="verse">
+                <blockquote><p>And your feet shod with the preparation of the gospel of peace;</p></blockquote>
+                <figcaption>Ephesians 6:15 <abbr title="King James Version">KJV</abbr></figcaption>
+              </figure>
+              <figure class="verse">
+                <blockquote><p>These things I have spoken unto you, that in me ye might have peace. In the world ye shall have tribulation: but be of good cheer; I have overcome the world.</p></blockquote>
+                <figcaption>John 16:33 <abbr title="King James Version">KJV</abbr></figcaption>
+              </figure>
+              <div class="say hold">
+                <h4>Hold on to this</h4>
+                <p>I can have trouble all around me and still have somewhere solid to put my feet.</p>
+              </div>
+              <div class="say pray">
+                <h4>A short prayer</h4>
+                <p class="prayer">Lord, I don’t need the whole road tonight. Steady my feet for the next step, and give me Your peace. Amen.</p>
+              </div>
+              <div class="talk"><img src="assets/kaleb.jpg" width="48" height="48" alt="" loading="lazy"><a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Find Kaleb on Facebook</a></div>
+              <div class="panel-actions">
+                <button type="button" class="text-btn js-only" data-share="armor-shoes" data-title="Shoes of Peace">Send this to someone</button>
+                <button type="button" class="text-btn js-only" data-close>Close</button>
+              </div>
+            </div>
+          </details>
+          <details class="panel" name="armor" id="armor-shield">
+            <summary><h3>Shield of Faith</h3></summary>
+            <div class="panel-body">
+              <figure class="verse">
+                <blockquote><p>Above all, taking the shield of faith, wherewith ye shall be able to quench all the fiery darts of the wicked.</p></blockquote>
+                <figcaption>Ephesians 6:16 <abbr title="King James Version">KJV</abbr></figcaption>
+              </figure>
+              <figure class="verse">
+                <blockquote><p>The <span class="lord">Lord</span> is my strength and my shield; my heart trusted in him, and I am helped: therefore my heart greatly rejoiceth; and with my song will I praise him.</p></blockquote>
+                <figcaption>Psalm 28:7 <abbr title="King James Version">KJV</abbr></figcaption>
+              </figure>
+              <div class="say hold">
+                <h4>Hold on to this</h4>
+                <p>Not every thought that hits me is mine to keep. I can lift up what I know about God and let the rest fall.</p>
+              </div>
+              <div class="say pray">
+                <h4>A short prayer</h4>
+                <p class="prayer">God, the thoughts keep coming. Be my shield. Where my faith is small, hold it up for me. Amen.</p>
+              </div>
+              <div class="talk"><img src="assets/kaleb.jpg" width="48" height="48" alt="" loading="lazy"><a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Find Kaleb on Facebook</a></div>
+              <div class="panel-actions">
+                <button type="button" class="text-btn js-only" data-share="armor-shield" data-title="Shield of Faith">Send this to someone</button>
+                <button type="button" class="text-btn js-only" data-close>Close</button>
+              </div>
+            </div>
+          </details>
+          <details class="panel" name="armor" id="armor-helmet">
+            <summary><h3>Helmet of Salvation</h3></summary>
+            <div class="panel-body">
+              <figure class="verse">
+                <blockquote><p>And take the helmet of salvation, and the sword of the Spirit, which is the word of God:</p></blockquote>
+                <figcaption>Ephesians 6:17 <abbr title="King James Version">KJV</abbr></figcaption>
+              </figure>
+              <figure class="verse">
+                <blockquote><p>But let us, who are of the day, be sober, putting on the breastplate of faith and love; and for an helmet, the hope of salvation.</p></blockquote>
+                <figcaption>1 Thessalonians 5:8 <abbr title="King James Version">KJV</abbr></figcaption>
+              </figure>
+              <div class="say hold">
+                <h4>Hold on to this</h4>
+                <p>When my own mind turns on me, I can go back to what Jesus already did. A bad night can’t undo it.</p>
+              </div>
+              <div class="say pray">
+                <h4>A short prayer</h4>
+                <p class="prayer">Jesus, guard my mind. Remind me that You save, and that this night isn’t the end of my story. Amen.</p>
+              </div>
+              <div class="talk"><img src="assets/kaleb.jpg" width="48" height="48" alt="" loading="lazy"><a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Find Kaleb on Facebook</a></div>
+              <div class="panel-actions">
+                <button type="button" class="text-btn js-only" data-share="armor-helmet" data-title="Helmet of Salvation">Send this to someone</button>
+                <button type="button" class="text-btn js-only" data-close>Close</button>
+              </div>
+            </div>
+          </details>
+          <details class="panel" name="armor" id="armor-sword">
+            <summary><h3>Sword of the Spirit</h3></summary>
+            <div class="panel-body">
+              <figure class="verse">
+                <blockquote><p>And take the helmet of salvation, and the sword of the Spirit, which is the word of God:</p></blockquote>
+                <figcaption>Ephesians 6:17 <abbr title="King James Version">KJV</abbr></figcaption>
+              </figure>
+              <figure class="verse">
+                <blockquote><p>For the word of God is quick, and powerful, and sharper than any twoedged sword, piercing even to the dividing asunder of soul and spirit, and of the joints and marrow, and is a discerner of the thoughts and intents of the heart.</p></blockquote>
+                <figcaption>Hebrews 4:12 <abbr title="King James Version">KJV</abbr></figcaption>
+              </figure>
+              <div class="say hold">
+                <h4>Hold on to this</h4>
+                <p>I don’t have to come up with the right words. God already gave me some. I can say one verse out loud, even in a whisper.</p>
+              </div>
+              <div class="say pray">
+                <h4>A short prayer</h4>
+                <p class="prayer">Lord, put one verse in my heart tonight, and bring it back to me when I need it. Amen.</p>
+              </div>
+              <div class="talk"><img src="assets/kaleb.jpg" width="48" height="48" alt="" loading="lazy"><a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Find Kaleb on Facebook</a></div>
+              <div class="panel-actions">
+                <button type="button" class="text-btn js-only" data-share="armor-sword" data-title="Sword of the Spirit">Send this to someone</button>
                 <button type="button" class="text-btn js-only" data-close>Close</button>
               </div>
             </div>
