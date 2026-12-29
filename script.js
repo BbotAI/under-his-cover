@@ -86,11 +86,12 @@
       });
     });
 
-    const up = $('#to-top');
-    const showUp = () => up.classList.toggle('show', scrollY > innerHeight * .8);
-    addEventListener('scroll', showUp, { passive: true });
-    showUp();
-    up.addEventListener('click', () => {
+    // Share and back to top stay off the welcome screen.
+    const floating = $('#floating');
+    const showFloating = () => floating.classList.toggle('show', scrollY > innerHeight * .8);
+    addEventListener('scroll', showFloating, { passive: true });
+    showFloating();
+    $('#to-top').addEventListener('click', () => {
       scrollTo({ top: 0 }); // glides or jumps, following the Movement setting
       menu.querySelector('summary').focus({ preventScroll: true });
     });

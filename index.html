@@ -1088,9 +1088,14 @@
   </div>
 </dialog>
 
-<button type="button" class="to-top js-only" id="to-top" aria-label="Back to top">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>
-</button>
+<div class="floating js-only" id="floating">
+  <button type="button" class="share-btn" id="share-page" data-share="" aria-label="Share this page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 13.3l6.8 4M15.4 6.7l-6.8 4"/><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/></svg>
+  </button>
+  <button type="button" id="to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>
+  </button>
+</div>
 
 <p class="toast" id="toast" role="status"></p>
 </body>

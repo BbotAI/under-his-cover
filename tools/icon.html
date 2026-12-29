@@ -1,0 +1,13 @@
+<!DOCTYPE html><style>body{margin:0;background:transparent}canvas{display:block}</style><canvas id=c width=512 height=512></canvas><script>
+const x=c.getContext('2d'),q=new URLSearchParams(location.search),k=+q.get('k')||1;let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+if(q.get('r')){x.beginPath();x.roundRect(0,0,512,512,116);x.clip()}
+let g=x.createLinearGradient(0,0,0,512);[[0,'#0b1740'],[.5,'#27367f'],[.76,'#7a4c8c'],[.92,'#e58a6a'],[1,'#ffc27a']].forEach(a=>g.addColorStop(...a));x.fillStyle=g;x.fillRect(0,0,512,512);
+for(let i=0;i<34;i++){const y=R()*300;x.fillStyle=`rgba(255,255,255,${.25+R()*.55})`;x.beginPath();x.arc(R()*512,y,.9+R()*1.7,0,7);x.fill()}
+x.translate(256,256);x.scale(k,k);x.translate(-256,-256);
+const S=5.9;x.translate(256-32.5*S,250-31.5*S);x.scale(S,S);
+g=x.createRadialGradient(48,50,0,48,50,20);g.addColorStop(0,'rgba(255,214,130,.85)');g.addColorStop(1,'rgba(255,200,110,0)');x.fillStyle=g;x.fillRect(24,26,48,48);
+x.shadowColor='rgba(8,14,44,.45)';x.shadowBlur=18;x.shadowOffsetY=6;
+g=x.createLinearGradient(5,7,40,56);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#f7e9cf');x.fillStyle=g;
+for(const d of ['M5 45C5 20 26 5 60 7 36 13 19 25 5 45z','M14 51c3-19 19-31 43-32-17 7-30 17-43 32z','M25 56c4-14 15-23 29-25-9 7-17 15-29 25z'])x.fill(new Path2D(d));
+x.shadowColor='rgba(255,205,110,.9)';x.shadowBlur=26;x.shadowOffsetY=0;x.fillStyle='#ffd67e';x.beginPath();x.arc(48,50,5.2,0,7);x.fill();
+</script>

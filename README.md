@@ -60,6 +60,8 @@ Example: https://under-his-cover.pages.dev/#grief
 | `404.html` | Shown for a mistyped link |
 | `robots.txt`, `sitemap.xml` | Tell search engines what to read |
 | `_headers` | Security headers for Cloudflare Pages |
+| `STATUS.md` | Where the project stands, and how to pick it back up |
+| `tools/` | Checks and publishing scripts. Not part of the site |
 | `assets/` | Share image, icons, and the Newsreader font (SIL Open Font License) |
 
 ## Cloudflare Pages settings

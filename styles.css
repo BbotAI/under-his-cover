@@ -223,12 +223,20 @@ abbr { text-decoration: none; }
 .menu nav :focus-visible { outline-color: var(--text); outline-offset: -2px; }
 .menu nav .breathe-btn { width: 100%; margin-top: .5rem; }
 
-/* ---------- Back to top ---------- */
-.to-top {
+/* ---------- Floating buttons: share, back to top ---------- */
+.floating {
   position: fixed;
   right: max(1rem, env(safe-area-inset-right), 50vw - 25rem);
   bottom: calc(1.25rem + env(safe-area-inset-bottom));
   z-index: 9;
+  display: grid;
+  gap: .75rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s, visibility .25s;
+}
+.floating.show { opacity: 1; visibility: visible; }
+.floating button {
   display: grid;
   place-items: center;
   width: 3.25rem;
@@ -239,13 +247,10 @@ abbr { text-decoration: none; }
   background: var(--accent);
   color: var(--on-accent);
   box-shadow: 0 .375rem 1.25rem rgb(0 0 0 / .4);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity .25s, visibility .25s;
 }
-.to-top.show { opacity: 1; visibility: visible; }
-.to-top:hover { filter: brightness(1.1); }
-.to-top svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.floating .share-btn { border-color: var(--accent); background: var(--bg); color: var(--accent); }
+.floating button:hover { filter: brightness(1.1); }
+.floating svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Layout ---------- */
 main, footer {
