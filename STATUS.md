@@ -44,7 +44,11 @@ git clone https://github.com/BbotAI/under-his-cover.git
 ## Waiting on
 
 - [ ] Facebook links for Psalm 91 Parts 2 to 8, as each one is posted (goes in `series.js`)
-- [ ] A friendlier web address than `pages.dev`: choose one
+- [ ] New address `under-his-cover.web.app` (Firebase Hosting, free Spark plan). Keep `pages.dev` working too.
+  - Ready and tested locally: `tools/firebase.json`, `tools/stage.mjs`
+  - Needs Kaleb: create the Firebase project, then run `npx firebase-tools login`
+  - Then: claim the address, replace `under-his-cover.pages.dev` in `index.html`, `robots.txt`, `sitemap.xml`, `README.md`, `tools/test.mjs`, and here, commit, run `node stage.mjs` and `npx firebase-tools deploy --only hosting --project <id>` in `tools/`, and publish to Cloudflare too
+- [ ] Google Search Console: Kaleb sends the HTML tag for the new address, add it to `index.html`, publish, then verify and submit `sitemap.xml`
 
 ## For Claude: check and publish
 

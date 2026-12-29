@@ -1,0 +1,2 @@
+// Every file that belongs to the live site. Nothing else is ever published.
+export const files=['index.html','404.html','styles.css','script.js','series.js','robots.txt','sitemap.xml','sw.js','manifest.webmanifest','assets/icon-192.png','assets/icon-512.png','assets/icon-maskable-512.png','assets/screen-phone.jpg','assets/screen-wide.jpg','assets/favicon.svg','assets/apple-touch-icon.png','assets/share.jpg','assets/kaleb.jpg','assets/newsreader.woff2','assets/newsreader-LICENSE.txt'];
