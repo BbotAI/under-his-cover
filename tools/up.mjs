@@ -5,4 +5,5 @@ const T={'.html':'text/html','.css':'text/css','.js':'application/javascript','.
 const files=execFileSync('git',['-C',P,'ls-tree','-r','--name-only','HEAD']).toString().trim().split('\n').filter(f=>/^assets\//.test(f)||(/^[^/]+\.(html|css|js|txt|xml|ico|webmanifest)$/.test(f)));
 const m={},up=[];for(const f of files){const v=execFileSync('git',['-C',P,'show','HEAD:'+f],{maxBuffer:1e8}).toString('base64');const k=crypto.createHash('sha256').update(v+f).digest('hex').slice(0,32);m['/'+f]=k;up.push({key:k,value:v,metadata:{contentType:T[path.extname(f)]},base64:true})}
 const post=async(u,b)=>{const r=await fetch(A+u,{method:'POST',headers:{Authorization:'Bearer '+J,'content-type':'application/json'},body:JSON.stringify(b)});const j=await r.json();console.error(u,r.status,j.success,JSON.stringify(j.errors))};
-await post('upload',up);await post('upsert-hashes',{hashes:Object.values(m)});console.log(JSON.stringify(m));
+// The songs add up, so send in batches of about 20 MB.
+let part=[],size=0;for(const u of up){if(part.length&&size+u.value.length>2e7){await post('upload',part);part=[];size=0}part.push(u);size+=u.value.length}await post('upload',part);await post('upsert-hashes',{hashes:Object.values(m)});console.log(JSON.stringify(m));
