@@ -40,7 +40,8 @@ git clone https://github.com/BbotAI/under-his-cover.git
 
 - Home page with every card, crisis buttons, Take a Breath, menu, floating share and back-to-top buttons
 - The home page opens with three cards: Welcome, You’re Not Here by Accident, Take a Breath Before You Begin
-- Good Morning card and page: 90 messages with verses and prayers. The visitor’s phone picks one by the date, then they start over. No server
+- Good Morning card and page: 90 messages with verses and prayers. A new one shows at 4 AM Eastern, the same moment for everybody (`TURNS` in `script.js`), then they start over after 90. No server
+- A glowing coffee cup in the top bar of every page opens the Good Morning page. The glow pulses only when Movement is on
 - Each page has its own friendly words for shared links (`tools/previews.mjs`)
 - 16 full pages: Take a Breath, Good Morning, seven topics, Affirmations (See It, Believe It, Build It), Armor of God, Salvation, Psalm 91, The Series, My Story, Next Step
 - Each page has its own title, description, search markup, share picture, and the setting that lets Google Discover show a large picture

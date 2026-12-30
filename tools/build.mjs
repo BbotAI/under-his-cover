@@ -188,7 +188,7 @@ ${page.slug === 'good-morning' ? icons : icons.replace('<script src="daily.js"><
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
 
-${topBar.replace(`href="/${page.slug}"`, `href="/${page.slug}" aria-current="page"`)}
+${topBar.replaceAll(`href="/${page.slug}"`, `href="/${page.slug}" aria-current="page"`)}
 
 <main class="page hue-${page.hue}">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">${page.name}</span></nav>

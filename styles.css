@@ -123,7 +123,7 @@ abbr { text-decoration: none; }
 }
 .crisis a { color: inherit; }
 .crisis :focus-visible { outline-color: #fff; }
-.crisis-cta, .breath-help > summary {
+.crisis-cta {
   display: inline-flex;
   align-items: center;
   gap: .625rem;
@@ -136,7 +136,7 @@ abbr { text-decoration: none; }
   font-weight: 650;
   white-space: nowrap;
 }
-.crisis-cta::after, .breath-help > summary::after {
+.crisis-cta::after {
   content: "";
   width: .45rem;
   height: .45rem;
@@ -145,8 +145,8 @@ abbr { text-decoration: none; }
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
-[open] > summary > .crisis-cta::after, .breath-help[open] > summary::after { margin-top: .2rem; transform: rotate(225deg); }
-.crisis-menu > summary:hover .crisis-cta, .breath-help > summary:hover { background: #4a2430; }
+[open] > summary > .crisis-cta::after { margin-top: .2rem; transform: rotate(225deg); }
+.crisis-menu > summary:hover .crisis-cta { background: #4a2430; }
 /* Drops over the page instead of pushing it, so nothing jumps under a thumb. */
 .crisis-panel {
   position: absolute;
@@ -175,7 +175,6 @@ abbr { text-decoration: none; }
 .crisis-actions a:hover { background: #dfe7f5; }
 
 /* ---------- Menu ---------- */
-.atmosphere { margin-left: auto; }
 .menu > summary {
   display: grid;
   place-items: center;
@@ -400,7 +399,8 @@ section:not(.hero) > * + h3 { margin-top: 2.5rem; }
   line-height: 1.4;
 }
 .me img { width: 5.5rem; height: 5.5rem; border: 3px solid var(--title); }
-.me img, .talk img { display: block; border-radius: 50%; object-fit: cover; }
+.me img, .talk img, .portrait { display: block; border-radius: 50%; object-fit: cover; }
+.portrait { width: 8rem; height: 8rem; border: 3px solid var(--hue); }
 .me-name { font: 500 1.375rem/1.2 var(--serif); }
 .me .fb-btn { margin-top: .625rem; }
 .me-note { grid-column: 1 / -1; color: var(--muted); font-size: .875rem; }
@@ -616,6 +616,39 @@ section:not(.hero) > .more { margin-top: 1.75rem; }
 .related li a:hover { text-decoration: underline 1px; }
 .page .me { margin-bottom: 2.5rem; }
 
+/* ---------- Today's message, in the top bar ---------- */
+.cup-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  margin-left: auto;
+  padding: 0 1.125rem;
+  border: 1.5px solid #ffd27a;
+  border-radius: 2rem;
+  background: #4a3510;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.crisis .cup-btn { color: #ffe7b5; }
+.cup-btn:hover { background: #634717; }
+/* The glow is its own layer, so only its brightness has to change. */
+.cup-btn::after {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  box-shadow: 0 0 .5rem .125rem #ffd27a, 0 0 1.25rem .25rem rgb(255 190 80 / .75);
+  opacity: .55;
+  pointer-events: none;
+}
+[data-motion="on"] .cup-btn::after { animation: glow 2s ease-in-out infinite alternate; }
+@keyframes glow { from { opacity: .12; } to { opacity: 1; } }
+
 /* ---------- Atmosphere ---------- */
 .pill {
   display: inline-flex;
@@ -629,6 +662,7 @@ section:not(.hero) > .more { margin-top: 1.75rem; }
   font-weight: 600;
   white-space: nowrap;
 }
+.pill svg { display: none; width: 1.375rem; height: 1.375rem; fill: currentColor; }
 .pill:hover, .pill[aria-expanded="true"] { background: #503fa0; border-color: #ddd2ff; }
 .drawer {
   position: absolute;
@@ -738,8 +772,19 @@ legend { padding: 0; margin-bottom: .5rem; color: var(--muted); font-size: .9375
 }
 .breath-begin:hover { background: rgb(0 0 0 / .3); }
 .breath-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: .625rem; width: min(24rem, 100%); }
-.breath-help[open] { width: 100%; }
-.breath-help .crisis-actions { margin-top: .75rem; }
+.breath-easy {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 1.5px solid #ff7a70;
+  border-radius: 2rem;
+  background: #3a1a24;
+  color: #ffc2bc;
+  font-weight: 600;
+  text-decoration: none;
+}
+.breath-easy:hover { background: #4a2430; }
 
 /* ---------- Add to home screen ---------- */
 #install {
@@ -798,15 +843,21 @@ legend { padding: 0; margin-bottom: .5rem; color: var(--muted); font-size: .9375
 [data-motion="on"] main details[open]::details-content { height: auto; }
 [data-motion="off"] :is(*, *::before, *::after) { transition-duration: .01ms !important; }
 
-/* Phones: all three top buttons on one line */
+/* Phones: all four top buttons on one line. The cup and the moon drop their words,
+   but screen readers still say them */
+@media (max-width: 40rem) {
+  .cup-btn, .pill { justify-content: center; width: 2.75rem; padding: 0; }
+  .cup-btn > :first-child { font-size: 1.375rem; line-height: 1; }
+  .pill svg { display: block; }
+  .crisis .word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 @media (max-width: 28rem) {
   .crisis { padding-inline: .75rem; }
-  .crisis-menu .crisis-cta, .pill { padding-inline: .8125rem; font-size: .9375rem; }
+  .crisis-menu .crisis-cta { padding-inline: .8125rem; font-size: .9375rem; }
 }
 @media (max-width: 22rem) {
   .crisis { padding-inline: .5rem; gap: .375rem; }
-  .crisis-menu .crisis-cta, .pill { padding-inline: .625rem; font-size: .8125rem; }
-  .crisis-menu .crisis-cta { gap: .4rem; }
+  .crisis-menu .crisis-cta { gap: .4rem; padding-inline: .625rem; font-size: .8125rem; }
 }
 /* Narrow phones */
 @media (max-width: 23.5rem) {

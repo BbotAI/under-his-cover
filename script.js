@@ -204,20 +204,21 @@
     openFromHash();
   }
 
-  /* ---------- Good Morning: one of the messages in daily.js, picked by the date on this phone ---------- */
+  /* ---------- Good Morning: one of the messages in daily.js, picked by the date ---------- */
   function setUpDaily($) {
     const list = window.DAILY;
     if (!list || !$('#good-morning')) return null;
     const START = Date.UTC(2026, 11, 29); // the day message 1 first showed
+    const TURNS = 4; // a new one comes at 4 AM Eastern, at the same moment for everybody
     let entry;
 
     const show = () => {
-      const now = new Date();
-      const days = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - START) / 864e5);
+      const [month, day, year] = new Date(Date.now() - TURNS * 36e5)
+        .toLocaleDateString('en-US', { timeZone: 'America/New_York' }).split('/');
+      const days = Math.round((Date.UTC(year, month - 1, day) - START) / 864e5);
       const next = list[((days % list.length) + list.length) % list.length];
       if (next === entry) return;
       entry = next;
-      $('#daily-day').textContent = `Something to carry with you this ${now.toLocaleDateString('en-US', { weekday: 'long' })}.`;
       $('#daily-word').textContent = entry.word;
       $('#daily-prayer').textContent = entry.prayer;
       $('#daily-verse figcaption').firstChild.textContent = entry.ref.replace('-', '–') + ' ';
@@ -400,11 +401,8 @@
     toggle.addEventListener('click', () => (timer ? pause() : run()));
     stopButton.addEventListener('click', () => { stop(); toggle.focus(); });
     $('#breath-close').addEventListener('click', () => dialog.close());
-    begin.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('close', () => {
-      stop();
-      $('.breath-help').open = false;
-    });
+    [begin, $('#breath-easy')].forEach((link) => link.addEventListener('click', () => dialog.close()));
+    dialog.addEventListener('close', stop);
     document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
   }
 

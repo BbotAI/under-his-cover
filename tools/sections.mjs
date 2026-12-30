@@ -12,12 +12,14 @@ export const sections = ({ v, passage, hold, pray, steps, breathe }) => [
       ${steps([['Get comfortable.', 'Sit, stand, or stay in bed. Put a hand on your belly if that helps.'], ['Breathe in for 4.', 'Through your nose if you can. Let your belly rise.'], ['Hold for 4.', 'Easy, not tight. Skip this part if you don’t like it.'], ['Breathe out for 6.', 'Slowly, like you’re cooling soup. The long breath out is the part that matters most.'], ['Do it four times.', 'That’s about a minute. Keep going if it feels good.']])}
       ${breathe}` },
     { id: 'gentle', hue: 'red', h2: 'Please Read: Go Easy', html: `
+      <p>Slow breathing is safe for most healthy people. Now and then it makes somebody dizzy or more anxious, so don’t push it.</p>
       <ul class="plain">
         <li>If you feel dizzy, stop and breathe the way you normally do.</li>
         <li>If you’re pregnant, or you have heart or lung trouble, skip the hold, go at your own pace, and ask your doctor.</li>
         <li>For some people, watching their breath makes them more anxious. If that’s you, look around and name five things you can see instead.</li>
         <li>If you have chest pain or you can’t catch your breath, <a href="tel:911">call 911</a>.</li>
-      </ul>` },
+      </ul>
+      <p class="note">Where this comes from: the <a href="https://www.nccih.nih.gov/health/relaxation-techniques-what-you-need-to-know" target="_blank" rel="noopener">National Institutes of Health on relaxation and safety</a>, and the <a href="https://kb.wisc.edu/osher/150517" target="_blank" rel="noopener">University of Wisconsin on belly breathing</a>. <a href="#body">See what breathing does for you</a>.</p>` },
     { id: 'why', hue: 'green', h2: 'Why It’s Worth a Minute', html: `
       <h3>Release</h3>
       <p>Stress shows up in tight places: your jaw, your shoulders, your hands. Pick one, and let it loosen every time you breathe out.</p>
