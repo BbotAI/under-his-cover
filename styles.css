@@ -786,6 +786,108 @@ legend { padding: 0; margin-bottom: .5rem; color: var(--muted); font-size: .9375
 }
 .breath-easy:hover { background: #4a2430; }
 
+/* ---------- Games: a dark neon panel, the same on the light and dark screens ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.arcade {
+  --pink: #ff4fa3;
+  --cyan: #1fe5ff;
+  --lime: #b8ff2e;
+  --orange: #ffa62b;
+  position: relative;
+  scroll-margin-top: calc(var(--banner) + .75rem);
+  padding: 1rem;
+  border: 2px solid var(--cyan);
+  border-radius: 1.5rem;
+  background: #0a0718;
+  color: #f6f2ff;
+  box-shadow: 0 0 1.75rem rgb(31 229 255 / .3), 0 0 4rem rgb(255 79 163 / .18);
+  text-align: center;
+}
+.arcade [hidden] { display: none; }
+.arcade > * + * { margin-top: 1rem; }
+.arcade > div:not(.levels) > * + *, #verse-answer > * + * { margin-top: 1rem; }
+.arcade :focus-visible { outline-color: #fff; }
+.arcade [tabindex="-1"] { outline: none; }
+.arcade h2, .arcade h3 { color: var(--cyan) !important; }
+#light-result, #verse-result { color: var(--lime) !important; font-size: 2.5rem; }
+.levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.levels.two { grid-template-columns: repeat(2, 1fr); }
+.levels button {
+  min-height: 3.5rem;
+  padding: .375rem .25rem;
+  border: 1.5px solid #6d5fb0;
+  border-radius: 1rem;
+  background: #17102f;
+  color: #f6f2ff;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.levels span { display: block; color: #cfc6f2; font-size: .875rem; font-weight: 400; }
+.levels [aria-pressed="true"] { border-color: var(--pink); background: #3a1036; box-shadow: 0 0 .875rem rgb(255 79 163 / .55); }
+.game-say { min-height: 1.5em; font-size: 1.125rem; }
+.game-line { display: flex; justify-content: space-between; color: #cfc6f2; font-variant-numeric: tabular-nums; }
+#light-time { color: var(--lime); font-weight: 650; }
+
+.arcade .pads { margin-top: .5rem; }
+.pads { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; width: min(100%, 21rem, 48vh); margin-inline: auto; }
+.pad {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 3px solid var(--neon);
+  border-radius: 1.5rem;
+  background: color-mix(in srgb, var(--neon) 13%, #0a0718);
+  color: var(--neon);
+  opacity: .72;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.pad svg { width: 38%; fill: currentColor; }
+.pads.ready .pad { opacity: 1; }
+.pad.lit { opacity: 1 !important; background: var(--neon); color: #0a0718; box-shadow: 0 0 1.25rem var(--neon), 0 0 3rem var(--neon); }
+.pad.pink { --neon: var(--pink); }
+.pad.cyan { --neon: var(--cyan); }
+.pad.lime { --neon: var(--lime); }
+.pad.orange { --neon: var(--orange); }
+
+.game-btn {
+  min-height: 3rem;
+  padding: .5rem 1.75rem;
+  border: 2px solid var(--lime);
+  border-radius: 2rem;
+  background: var(--lime);
+  color: #0a0718;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.game-btn:hover { box-shadow: 0 0 1.25rem rgb(184 255 46 / .6); }
+.game-btn.quiet { background: #0a0718; color: var(--lime); }
+.game-row { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+
+#verse-ask blockquote p { font: 400 1.375rem/1.45 var(--serif); text-wrap: pretty; }
+.game-ref { color: var(--orange); font-weight: 600; }
+.game-ref:empty { display: none; }
+.gap { color: var(--pink); letter-spacing: -.05em; }
+.options { display: grid; gap: .625rem; }
+.option {
+  min-height: 3rem;
+  padding: .625rem 1rem;
+  border: 1.5px solid #8b7bd8;
+  border-radius: 1rem;
+  background: #17102f;
+  color: #f6f2ff;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.option:not([aria-disabled]):hover { border-color: var(--cyan); }
+.option[aria-disabled] { color: #cfc6f2; cursor: default; }
+.option.right { border-color: var(--lime); background: #24330a; color: #fff; }
+.option.wrong { border-color: var(--orange); background: #33200a; color: #fff; }
+#verse-missed { text-align: left; }
+#verse-missed ul { display: grid; gap: .875rem; margin-top: .625rem; padding: 0; list-style: none; }
+#verse-missed b { display: block; color: var(--orange); }
+.playing :is(.share-btn, #to-top) { display: none; }
+
 /* ---------- Add to home screen ---------- */
 #install {
   width: min(28rem, calc(100vw - 1.5rem));

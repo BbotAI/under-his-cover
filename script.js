@@ -256,10 +256,10 @@
       toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
     };
 
-    const copy = async (url) => {
+    const copy = async (url, text) => {
       try {
-        await navigator.clipboard.writeText(url);
-        say('Link copied. Paste it in a text.');
+        await navigator.clipboard.writeText(text ? `${text}\n${url}` : url);
+        say(text ? 'Copied. Paste it anywhere.' : 'Link copied. Paste it in a text.');
       } catch {
         say('Couldn’t copy. The link is ' + url);
       }
@@ -276,15 +276,16 @@
     $$('[data-share]').forEach((button) => {
       button.addEventListener('click', async () => {
         const url = full(button.dataset.share);
-        if (!navigator.share) return copy(url);
+        const { text } = button.dataset; // a game score brings its own words
+        if (!navigator.share) return copy(url, text);
         try {
           await navigator.share({
             title: 'Under His Cover',
-            text: 'I thought of you today. No need to answer.',
+            text: button.dataset.text || 'I thought of you today. No need to answer.',
             url
           });
         } catch (error) {
-          if (error.name !== 'AbortError') copy(url);
+          if (error.name !== 'AbortError') copy(url, text);
         }
       });
     });

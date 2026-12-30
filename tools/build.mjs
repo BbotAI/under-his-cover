@@ -6,6 +6,7 @@ import { topics } from './topics.mjs';
 import { sections } from './sections.mjs';
 import { previews } from './previews.mjs';
 import { daily } from './daily.mjs';
+import { games } from './games.mjs';
 
 const SITE = 'https://underhiscover.com';
 const UPDATED = '2026-12-29'; // only the sitemap uses this. No dates show on the pages or in search
@@ -109,6 +110,15 @@ function top(page) {
     // The jump links go under the opening line, so the card itself stays the same.
     return html.replace(/\n  <\/section>$/, `\n    ${chips(page)}\n    ${byline}\n  </section>`);
   }
+  if (page.game) { // the game goes right under the title, so it's on the first screen
+    return `<section class="page-top">
+      <h1>${page.h1}</h1>
+      <p class="intro">${page.intro}</p>
+      ${page.game}
+      <noscript><p>This game needs JavaScript. The rest of the page works without it.</p></noscript>
+      ${byline}
+    </section>`;
+  }
   return `<section class="page-top">
       <h1>${page.h1}</h1>
       ${page.intro.map((text) => `<p>${text}</p>`).join('\n      ')}
@@ -140,6 +150,10 @@ function schema(page, url, image) {
 }
 
 /* ---------- The page ---------- */
+const DAILY = '<script src="daily.js"></script>\n';
+const scripts = (page) => (page.slug === 'good-morning' ? icons : icons.replace(DAILY, ''))
+  + (page.game ? `\n${page.scripts.map((file) => `<script src="${file}"></script>`).join('\n')}` : '');
+
 function render(page) {
   const url = `${SITE}/${page.slug}`;
   const image = `${SITE}/assets/share/${page.slug}.jpg`;
@@ -183,7 +197,7 @@ function render(page) {
 ${schema(page, url, image)}
 </script>
 
-${page.slug === 'good-morning' ? icons : icons.replace('<script src="daily.js"></script>\n', '')}
+${scripts(page)}
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -213,6 +227,18 @@ ${after}
 fs.writeFileSync('../daily.js', `/* Made by tools/build.mjs from tools/daily.mjs. Change the words there, not here. */
 window.DAILY = [
 ${daily.map(({ ref, word, prayer }) => JSON.stringify({ ref, word, verse: must(verses[ref], ref).c.join(' ').replace(/’S/g, '’s').replace(/'/g, '’'), prayer })).join(',\n')}
+];
+`);
+// verses.js: the verses for the verse games, with the missing word and where the ending starts.
+fs.writeFileSync('../verses.js', `/* Made by tools/build.mjs from tools/games.mjs. Change the list there, not here. */
+window.VERSES = [
+${games.map(({ ref, word, wrong, end }) => {
+    const text = must(verses[ref], ref).c.join(' ').replace(/’S/g, '’s').replace(/'/g, '’');
+    must((text.match(new RegExp(`\\b${word}\\b`, 'g')) || []).length === 1, `${ref}: "${word}" exactly once`);
+    must(wrong.length === 3 && !wrong.some((item) => new RegExp(`\\b${item}\\b`, 'i').test(text)), `${ref}: three wrong words that aren't in it`);
+    must(text.split(end).length === 2 && text.indexOf(end) > 8, `${ref}: "${end}" once, not at the start`);
+    return JSON.stringify({ ref, text, word, wrong, end: text.indexOf(end) });
+  }).join(',\n')}
 ];
 `);
 for (const page of all) fs.writeFileSync(`../${page.slug}.html`, render(page));

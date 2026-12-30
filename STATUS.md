@@ -43,7 +43,8 @@ git clone https://github.com/BbotAI/under-his-cover.git
 - Good Morning card and page: 90 messages with verses and prayers. A new one shows at 4 AM Eastern, the same moment for everybody (`TURNS` in `script.js`), then they start over after 90. No server
 - A glowing coffee cup in the top bar of every page opens the Good Morning page. The glow pulses only when Movement is on
 - Each page has its own friendly words for shared links (`tools/previews.mjs`)
-- 16 full pages: Take a Breath, Good Morning, seven topics, Affirmations (See It, Believe It, Build It), Armor of God, Salvation, Psalm 91, The Series, My Story, Next Step
+- 18 full pages: Take a Breath, Good Morning, seven topics, Affirmations (See It, Believe It, Build It), Armor of God, Salvation, Psalm 91, The Series, Follow the Light, Verse Games, My Story, Next Step
+- Three quiet games: Follow the Light (Easy, Medium, Hard, with best times), Know the Verse, Missing Word. Best scores stay on the visitor’s phone, by Kaleb’s choice: no scoreboard, no names. Score links carry the time to beat
 - Each page has its own title, description, search markup, share picture, and the setting that lets Google Discover show a large picture
 - No dates on any page or in the search markup; the byline is just “By Kaleb”
 - Works with no signal, opens dark, can be added to a phone's home screen
@@ -68,7 +69,7 @@ Nothing in `tools/` is part of the website. Needs Node, Microsoft Edge, and ffmp
 cd tools
 npm install
 node icons.mjs    # after a visual change: redraws icons and app screenshots
-node build.mjs    # rebuilds the 16 pages and daily.js
+node build.mjs    # rebuilds the 18 pages, daily.js and verses.js
 node test.mjs     # must end with ALL PASS
 node test-pages.mjs   # must end with ALL PASS
 ```

@@ -260,6 +260,109 @@ export const sections = ({ v, passage, hold, pray, steps, breathe }) => [
   related: ['psalm-91', 'armor-of-god', 'my-story']
 },
 {
+  slug: 'follow-the-light', name: 'Follow the Light', hue: 'coral', kind: 'WebPage', scripts: ['games.js'],
+  h1: 'Follow the Light', art: 'Follow the Light',
+  title: 'Follow the Light: A Quiet Memory Game',
+  desc: 'A quiet memory game with four lights. Watch the order, tap it back, and try to beat your own best time. Free, no sound, no sign-up, no ads.',
+  intro: 'Watch the lights. Tap them back in the same order.',
+  game: `<div class="arcade js-only" id="light">
+        <div class="levels" role="group" aria-label="Level">
+          <button type="button" data-level="easy">Easy <span></span></button>
+          <button type="button" data-level="medium">Medium <span></span></button>
+          <button type="button" data-level="hard">Hard <span></span></button>
+        </div>
+        <div id="light-play">
+          <p class="game-say" id="light-say" aria-live="polite"></p>
+          <p class="sr-only" id="light-heard" aria-live="polite"></p>
+          <button type="button" class="game-btn" id="light-start">Start</button>
+          <p class="game-line"><span id="light-round"></span> <span id="light-time"></span></p>
+          <div class="pads">
+          <button type="button" class="pad pink" aria-label="Heart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.600 12.600a5.300 5.300 0 0 1 7.500-7.500l.9.9.9-.9a5.300 5.300 0 0 1 7.500 7.500z"/></svg></button>
+          <button type="button" class="pad cyan" aria-label="Drop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500c4 5 7 8.500 7 12a7 7 0 0 1-14 0c0-3.500 3-7 7-12z"/></svg></button>
+          <button type="button" class="pad lime" aria-label="Star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z"/></svg></button>
+          <button type="button" class="pad orange" aria-label="Sun"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM4 5.400 5.400 4l2.800 2.800-1.400 1.400zM15.800 17.200l1.400-1.400L20 18.600 18.600 20zM4 18.600l2.800-2.800 1.400 1.400L5.400 20zM15.800 6.800 18.600 4 20 5.400l-2.800 2.800z"/></svg></button>
+          </div>
+        </div>
+        <div id="light-done" hidden>
+          <h2 id="light-result" tabindex="-1">Your time</h2>
+          <p class="game-say" id="light-note"></p>
+          <div class="game-row">
+            <button type="button" class="game-btn" id="light-share" data-share="/follow-the-light">Share my time</button>
+            <button type="button" class="game-btn quiet" id="light-again">Play again</button>
+          </div>
+        </div>
+      </div>`,
+  body: [
+    { id: 'how-to-play', hue: 'teal', h2: 'How to Play', html: `
+      <ul class="plain">
+        <li><b>Watch, then tap.</b> It starts with one light and adds one more each round.</li>
+        <li><b>You can’t lose.</b> If you tap the wrong one, the round plays again and you keep going.</li>
+        <li><b>The clock runs until the last tap.</b> Easy is 5 rounds, Medium is 8, and Hard is 12. The lights come faster as you move up.</li>
+        <li><b>Your best times stay on your phone.</b> Nobody else sees them unless you share.</li>
+      </ul>` },
+    { id: 'a-light', hue: 'gold', h2: 'A Light for the Next Step', html: `
+      ${v('Psalm 119:105', 'A lamp at your feet lights the next step, not the whole road. One step at a time is enough here, too.')}
+      <p>If your mind is still loud, <a href="/take-a-breath">take a breath</a> or go to <a href="/anxiety">anxiety</a>.</p>` }
+  ],
+  related: ['verse-games', 'take-a-breath', 'good-morning']
+},
+{
+  slug: 'verse-games', name: 'Verse Games', hue: 'green', kind: 'WebPage', scripts: ['verses.js', 'games.js'],
+  h1: 'Verse Games', art: 'Verse Games',
+  title: 'Bible Verse Games: Know the Verse and Missing Word (KJV)',
+  desc: 'Two free King James Bible verse games. Pick how a verse ends or where it’s found, or fill in the missing word. Ten questions a round, no sign-up.',
+  intro: 'Two games to help good words stick.',
+  game: `<div class="arcade js-only" id="verses">
+        <div class="levels two" role="group" aria-label="Game">
+          <button type="button" data-game="know">Know the Verse <span></span></button>
+          <button type="button" data-game="word">Missing Word <span></span></button>
+        </div>
+        <div id="verse-ready">
+          <p class="game-say" id="verse-say" aria-live="polite"></p>
+          <button type="button" class="game-btn" id="verse-start">Start</button>
+        </div>
+        <div id="verse-ask" hidden>
+          <p class="game-line"><span id="verse-count"></span> <span id="verse-score"></span></p>
+          <h2 id="verse-title" tabindex="-1">Question</h2>
+          <blockquote><p id="verse-text"></p></blockquote>
+          <p class="game-ref" id="verse-ref"></p>
+          <div class="options" id="verse-options"></div>
+          <div id="verse-answer" hidden>
+            <p class="game-say" id="verse-verdict" role="status"></p>
+            <blockquote><p id="verse-full"></p></blockquote>
+            <p class="game-ref" id="verse-where"></p>
+            <button type="button" class="game-btn" id="verse-next">Next</button>
+          </div>
+        </div>
+        <div id="verse-done" hidden>
+          <h2 id="verse-result" tabindex="-1">Your score</h2>
+          <p class="game-say" id="verse-note"></p>
+          <div class="game-row">
+            <button type="button" class="game-btn" id="verse-share" data-share="/verse-games">Share my score</button>
+            <button type="button" class="game-btn quiet" id="verse-again">Play again</button>
+          </div>
+          <div id="verse-missed" hidden>
+            <h3>Worth reading again</h3>
+            <ul id="verse-missed-list"></ul>
+          </div>
+        </div>
+      </div>`,
+  body: [
+    { id: 'why', hue: 'gold', h2: 'Why Learn a Verse?', html: `
+      <p>On a bad night you may not feel like looking anything up. A verse you already know can come to you right there in the dark.</p>
+      ${v('John 17:17', 'Jesus prayed this for the people He loved.')}
+      ${steps([['Play a round.', 'Every answer shows you the whole verse.'], ['Pick one.', 'Take the one you needed today.'], ['Say it out loud.', 'Three times now, and once before bed.']])}` },
+    { id: 'how-to-play', hue: 'teal', h2: 'How to Play', html: `
+      <ul class="plain">
+        <li><b>Know the Verse:</b> pick how a verse ends, or where it’s found in the Bible.</li>
+        <li><b>Missing Word:</b> one word is left out. Pick the one that belongs.</li>
+        <li><b>Take your time.</b> There’s no clock. A wrong answer shows you the right one, and you can read it again at the end.</li>
+        <li><b>Your best scores stay on your phone.</b> Nobody else sees them unless you share.</li>
+      </ul>` }
+  ],
+  related: ['follow-the-light', 'affirmations', 'good-morning']
+},
+{
   slug: 'my-story', name: 'My Story', hue: 'rose', card: 'my-story', kind: 'ProfilePage',
   h1: 'My Story', art: 'My Story',
   title: 'My Story: Why Kaleb Made This Site',
