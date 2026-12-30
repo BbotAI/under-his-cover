@@ -13,7 +13,7 @@ export const previews = {
   affirmations: 'See it. Believe it. Build it. True things from Scripture to say out loud over your life today.',
   'armor-of-god': 'There’s a battle going on for your mind, and God didn’t leave you without armor. Tap each piece to see what it’s for.',
   salvation: 'Jesus died for you, and He’s alive. If you’ve ever wondered how to be saved, here it is in plain words.',
-  'psalm-91': 'He shall cover thee with his feathers. Read the whole psalm slowly, with plain words for every part.',
+  'psalm-91': 'He shall cover thee with his feathers. Read the whole psalm slowly, or press play and listen to it.',
   series: 'A walk through Psalm 91, one post at a time. Start with whichever part sounds like your week.',
   'follow-the-light': 'Watch the lights and tap them back. A quiet little game for a loud mind. See if you can beat my time.',
   'verse-games': 'Can you finish the verse? Ten questions, no clock, and every answer is worth reading twice.',

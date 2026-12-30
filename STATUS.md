@@ -42,7 +42,9 @@ git clone https://github.com/BbotAI/under-his-cover.git
 - The home page opens with five cards: Welcome, Let a Song Show You Around, You’re Not Here by Accident, Take a Breath Before You Begin, Reach Back for the Next One
 - Good Morning card and page: 90 messages with verses and prayers. A new one shows at 4 AM Eastern, the same moment for everybody (`TURNS` in `script.js`), then they start over after 90. No server
 - A glowing coffee cup in the top bar of every page opens the Good Morning page. The glow pulses only when Movement is on
-- Music page (`/music`): three songs, more to come (`tools/songs.mjs`). The music note in the top bar opens it. Nothing plays until somebody taps. On other pages a small bar at the bottom pauses the song or puts it away; iPhones may ask for a tap on each new page
+- Music page (`/music`): four songs, more to come (`tools/songs.mjs`). The music note in the top bar opens it. Nothing plays until somebody taps. On other pages a small bar at the bottom pauses the song or puts it away; iPhones may ask for a tap on each new page
+- A 91 button in the top bar opens The Whole Psalm card, where the whole psalm can be played out loud. On screens 352 pixels wide or less the button is hidden; Psalm 91 is still in the menu
+- Post to Facebook on every page: copies a message written for that page (`tools/posts.mjs`), then opens Facebook to paste it. Facebook doesn't allow filling it in
 - “Let a Song Show You Around,” the second card on the home page: the app’s own song plays, and links light up in time with the words (`data-at` seconds in `index.html`)
 - “Reach Back for the Next One,” the last welcome card, plus My Story and What This Site Is, in Kaleb’s own words (December 30)
 - Each page has its own friendly words for shared links (`tools/previews.mjs`)
@@ -58,6 +60,7 @@ git clone https://github.com/BbotAI/under-his-cover.git
 - [ ] Facebook links for Psalm 91 Parts 2 to 8, as each one is posted (goes in `series.js`)
 - [ ] Kaleb: request indexing for the new pages in Search Console, a few a day
 - [ ] Kaleb: check that the SongGenerator.io plan allows using the songs on a public website
+- [ ] Kaleb: listen to “Cover Those Sins” at about 1:35. It sounds like “not puffed up but full of pride,” and 1 Corinthians 13:4 says charity is not puffed up
 - [ ] Kaleb: read the new pages and change anything that doesn't sound right
 
 ## Ideas for later

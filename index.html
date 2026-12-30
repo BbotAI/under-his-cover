@@ -103,6 +103,9 @@
   <!-- The Music page. It glows while a song is playing -->
   <a class="note-btn" id="songs-btn" href="/music" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500 20 2v13.500a3.500 3 0 1 1-2-2.700V7.300l-7 1.600v9.600a3.500 3 0 1 1-2-2.700z"/></svg></a>
 
+  <!-- Straight to the whole of Psalm 91, to read or hear. It glows while the psalm is playing -->
+  <a class="note-btn psalm-btn" id="psalm-btn" href="/psalm-91#psalm" aria-label="Psalm 91, read or listen">91</a>
+
   <!-- Atmosphere: background, movement, light or dark. On phones the button is just the moon -->
   <div class="atmosphere js-only">
     <button type="button" class="pill" id="pill" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 14.500A8.500 8.500 0 0 1 9.500 3.500a8.500 8.500 0 1 0 11 11z"/></svg><span class="word">Atmosphere</span></button>
@@ -180,7 +183,7 @@
     </div>
 
     <!-- The app's song walks people through the site. data-at is the second each line is sung -->
-    <div class="welcome hue-violet" id="app-song">
+    <div class="welcome hue-violet" id="app-song" data-player="under-his-cover">
       <img class="cover" src="assets/songs/under-his-cover.jpg" width="288" height="288" alt="People standing together before a cross at sunrise">
       <h2>Let a Song Show You Around</h2>
       <p>This is “Under His Cover,” the app’s own song. Press play, and each place below lights up when the song gets to it. Tap any one to go there.</p>
@@ -1129,8 +1132,10 @@
         <p>You might know somebody else who’s awake.</p>
         <div class="share-row js-only">
           <button type="button" class="solid-btn" data-share="/">Send to a friend</button>
+          <a class="fb-btn" data-post="If you’re having a hard night, or you know somebody who is, this is a quiet place to rest. Scripture, prayer, songs, and real help if you need it. It’s all free, with nothing to sign up for." href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Funderhiscover.com%2F" target="_blank" rel="noopener">Post to Facebook</a>
           <button type="button" class="line-btn" data-copy="/">Copy link</button>
         </div>
+        <p class="note js-only">Post to Facebook copies a message first. When Facebook opens, press and hold in the post and tap Paste.</p>
       </li>
     </ul>
     <p class="more"><a class="line-btn" href="/next-step">More next steps</a></p>

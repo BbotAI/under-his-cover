@@ -292,7 +292,7 @@ section:not(.hero) > * + h3 { margin-top: 2.5rem; }
 .cup { font-size: 2.75rem; line-height: 1; }
 #good-morning .cup + * { margin-top: .625rem; }
 .daily-word { font: 400 1.5rem/1.45 var(--serif); text-wrap: pretty; }
-#good-morning .fb-btn { min-height: 3rem; margin: 0; padding: .5rem 1.25rem; font-size: 1.0625rem; }
+#good-morning .fb-btn, .share-row .fb-btn { min-height: 3rem; margin: 0; padding: .5rem 1.25rem; font-size: 1.0625rem; }
 
 /* ---------- Salvation: the one card that should never be missed ---------- */
 #salvation { background: #3d2405; border: 2px solid #ffc84f; box-shadow: 0 0 3rem rgb(255 196 74 / .38); }
@@ -671,6 +671,14 @@ section:not(.hero) > .more { margin-top: 1.75rem; }
 .note-btn:hover { background: #17666d; }
 /* Glows only while a song is playing. */
 .note-btn.on { background: #83e3e0; color: #06282b; box-shadow: 0 0 .875rem rgb(131 227 224 / .8); }
+.psalm-btn { border-color: #cdb8ff; background: #3a2b66; color: #efe7ff; font: 600 1.25rem/1 var(--serif); font-variant-numeric: lining-nums; text-decoration: none; }
+.crisis .psalm-btn { color: #efe7ff; }
+.psalm-btn:hover { background: #4d3b85; }
+.crisis .psalm-btn.on { background: #cdb8ff; color: #1f1440; box-shadow: 0 0 .875rem rgb(205 184 255 / .8); }
+.related .note { margin-top: .75rem; }
+.listen { margin-bottom: 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.psalm .listen p { margin-top: .75rem; font: inherit; }
+.psalm .listen .note { font-size: .9375rem; }
 .song { display: grid; grid-template-columns: 6rem 1fr; align-items: center; gap: 1rem; }
 .song .cover { width: 6rem; height: 6rem; margin: 0; }
 .song-length { color: var(--muted); font-size: .9375rem; }
@@ -1021,7 +1029,7 @@ legend { padding: 0; margin-bottom: .5rem; color: var(--muted); font-size: .9375
 [data-motion="on"] main details[open]::details-content { height: auto; }
 [data-motion="off"] :is(*, *::before, *::after) { transition-duration: .01ms !important; }
 
-/* Phones: all five top buttons on one line. The cup and the moon drop their words,
+/* Phones: all six top buttons on one line. The cup and the moon drop their words,
    but screen readers still say them */
 @media (max-width: 40rem) {
   .cup-btn, .pill { justify-content: center; width: 2.75rem; padding: 0; }
@@ -1029,12 +1037,12 @@ legend { padding: 0; margin-bottom: .5rem; color: var(--muted); font-size: .9375
   .pill svg { display: block; }
   .crisis .word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
-@media (max-width: 28rem) {
-  .crisis { padding-inline: .5rem; gap: .375rem; }
-  .crisis-menu .crisis-cta { gap: .4rem; padding-inline: .6875rem; font-size: .875rem; }
+@media (max-width: 31rem) {
+  .crisis { padding-inline: .375rem; gap: .25rem; }
+  .crisis-menu .crisis-cta { gap: .375rem; padding-inline: .625rem; font-size: .8125rem; line-height: 1.15; text-align: center; white-space: normal; }
 }
 @media (max-width: 22rem) {
-  .crisis-menu .crisis-cta { padding-inline: .5625rem; font-size: .8125rem; line-height: 1.15; white-space: normal; }
+  .psalm-btn { display: none; } /* the smallest phones have no room for it. Psalm 91 is still in the menu */
 }
 /* Narrow phones */
 @media (max-width: 23.5rem) {

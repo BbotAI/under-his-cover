@@ -1,4 +1,4 @@
-/* Songs. Nothing plays until somebody taps one.
+/* Songs, and the reading of Psalm 91. Nothing plays until somebody taps one.
    The songs themselves are in assets/songs. The Music page's list is tools/songs.mjs. */
 (() => {
   'use strict';
@@ -12,10 +12,13 @@
   document.addEventListener('DOMContentLoaded', () => {
     const $ = (selector) => document.querySelector(selector);
     const $$ = (selector) => [...document.querySelectorAll(selector)];
+    const PSALM = 'psalm-91'; // a reading, not a song: it has its own button in the top bar
     const note = $('#songs-btn');
+    const psalmButton = $('#psalm-btn');
     const nowBar = $('#now-playing');
     const nowToggle = $('#now-toggle');
     const musicPage = location.pathname.replace(/\.html$/, '').endsWith('/music');
+    const card = $('[data-player]');
     const bars = $$('.song-bar');
     const stops = $$('.tour [data-at]');
     const audio = new Audio();
@@ -29,10 +32,13 @@
     /* ---------- Show what is happening ---------- */
     const show = () => {
       const playing = !audio.paused;
-      note.classList.toggle('on', playing);
-      note.setAttribute('aria-label', playing ? 'Music, playing now' : 'Music');
-      nowBar.hidden = !song || musicPage || (cardInView && song === 'under-his-cover');
+      const reading = song === PSALM;
+      note.classList.toggle('on', playing && !reading);
+      note.setAttribute('aria-label', playing && !reading ? 'Music, playing now' : 'Music');
+      psalmButton.classList.toggle('on', playing && reading);
+      nowBar.hidden = !song || (musicPage && !reading) || (cardInView && song === card.dataset.player);
       $('#now-name').textContent = name;
+      $('#now-name').href = reading ? '/psalm-91#psalm' : '/music';
       nowToggle.classList.toggle('playing-now', playing);
       nowToggle.setAttribute('aria-label', playing ? 'Pause' : 'Play');
       $$('[data-song]').forEach((button) => {
@@ -40,7 +46,8 @@
         button.classList.toggle('current', mine);
         button.setAttribute('aria-pressed', String(mine && playing));
         const word = button.querySelector('[data-word]');
-        if (word) word.textContent = !mine ? 'Play the song' : playing ? 'Pause' : resumeAt || audio.currentTime > 0 ? 'Keep playing' : 'Play the song';
+        const start = button.dataset.play || 'Play the song';
+        if (word) word.textContent = !mine ? start : playing ? 'Pause' : resumeAt || audio.currentTime > 0 ? 'Keep playing' : start;
       });
       tick();
     };
@@ -77,7 +84,7 @@
     const play = (id, title = name) => {
       if (id !== song || audio.error) load(id, title, id === song ? resumeAt || audio.currentTime : 0);
       audio.play().catch((error) => {
-        if (error.name !== 'AbortError') say('That song couldn’t load. Check your signal and try again.');
+        if (error.name !== 'AbortError') say('That couldn’t load. Check your signal and try again.');
         show();
       });
     };
@@ -105,7 +112,7 @@
       if (!last.playing) { show(); return; }
       // Some phones, iPhones most of all, want a fresh tap on every page.
       audio.play().catch((error) => {
-        if (error.name === 'NotAllowedError') say(musicPage ? 'Tap Keep playing to go on listening.' : 'Tap play to keep listening.');
+        if (error.name === 'NotAllowedError') say(musicPage && song !== PSALM ? 'Tap Keep playing to go on listening.' : 'Tap play to keep listening.');
         save();
         show();
       });
@@ -127,8 +134,7 @@
       write(null);
       show();
     });
-    // On the home page the song's own card has a pause button, so the bar waits until it's out of sight.
-    const card = $('#app-song');
+    // The app song's card and the psalm's have their own pause buttons, so the bar waits until they're out of sight.
     if (card) new IntersectionObserver(([entry]) => { cardInView = entry.isIntersecting; show(); }).observe(card);
   });
 })();

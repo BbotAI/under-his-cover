@@ -212,7 +212,7 @@ export const sections = ({ v, passage, hold, pray, steps, breathe }) => [
   slug: 'psalm-91', name: 'Psalm 91', hue: 'violet',
   h1: 'Psalm 91', art: 'Psalm 91',
   title: 'Psalm 91 KJV: Full Text and Plain-Words Meaning',
-  desc: 'Psalm 91 in the King James Version, all 16 verses, with a plain-words walk through what each part means when life is hard and you can’t sleep.',
+  desc: 'Psalm 91 in the King James Version, all 16 verses to read or hear out loud, with a plain-words walk through what each part means when life is hard.',
   intro: ['This is the psalm this site is named for. People have prayed it in foxholes, in hospital rooms, and in the dark at the end of a bad day.', 'Read it slowly, all the way through. Then, if you’d like, walk back through it a few verses at a time.'],
   psalm: true,
   body: [
@@ -242,7 +242,7 @@ export const sections = ({ v, passage, hold, pray, steps, breathe }) => [
       ${hold('Hold on to this', ['There’s room under His wing, and I don’t have to earn a spot.', 'He covers me at night, too.', 'I’m in trouble, and He’s in it with me.', 'I will say of the Lord, He is my refuge. I can say that tonight.'])}
       ${pray('Praying Psalm 91', 'Lord, You’re my refuge and my fortress. My God, I trust You. Cover me tonight. Cover my family. Keep me from the trap I can’t see. When I’m scared, remind me who I’m standing under. Be with me in this trouble, and show me Your salvation. Amen.')}
       <h3>One way to pray it for somebody else</h3>
-      <p>Read it out loud and put their name in: “He shall cover <i>Danny</i> with his feathers, and under his wings shall <i>Danny</i> trust.” Then text them and tell them you did.</p>
+      <p>Read it out loud and put their name in: “He shall cover <i>Kaleb</i> with his feathers, and under his wings shall <i>Kaleb</i> trust.” Then text them and tell them you did.</p>
       <p><a href="/series">I’m also going through Psalm 91 on Facebook, one part at a time</a>.</p>` }
   ],
   related: ['fear', 'armor-of-god', 'series']

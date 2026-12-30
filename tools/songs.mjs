@@ -18,5 +18,10 @@ export const songs = [
     id: 'clean-the-inside', name: 'Clean the Inside', length: '4:58', hue: 'teal',
     about: 'A prayer that comes out of Matthew 23. It asks God to change the heart, not just how things look, and to start with me.',
     verse: 'Psalm 51:10'
+  },
+  {
+    id: 'cover-those-sins', name: 'Cover Those Sins', length: '2:10', hue: 'rose',
+    about: 'A song about charity, the kind of love that lifts somebody up when they’re down and covers what they got wrong.',
+    verse: '1 Peter 4:8'
   }
 ];

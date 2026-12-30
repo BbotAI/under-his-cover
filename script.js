@@ -266,9 +266,9 @@
         say('Couldn’t copy. The link is ' + url);
       }
     };
-    const copyMessage = async (done) => {
+    const copyMessage = async (words, done) => {
       try {
-        await navigator.clipboard.writeText(today.message());
+        await navigator.clipboard.writeText(words);
         say(done);
       } catch {
         say('Couldn’t copy. Press and hold the words to copy them.');
@@ -292,16 +292,20 @@
       });
     });
 
+    // Facebook doesn't let a website fill in somebody's post. This copies the words, and the link itself opens Facebook.
+    const PASTE = 'Message copied. Now paste it in your post.';
+    $$('[data-post]').forEach((link) => link.addEventListener('click', () => copyMessage(link.dataset.post, PASTE)));
+
     // Good Morning: the whole message, ready to paste.
     const daily = {
-      copy: () => copyMessage('Copied. Paste it anywhere.'),
-      post: () => copyMessage('Copied. Now paste it in your post.'), // the link itself opens Facebook
+      copy: () => copyMessage(today.message(), 'Copied. Paste it anywhere.'),
+      post: () => copyMessage(today.message(), PASTE), // the link itself opens Facebook
       send: async () => {
-        if (!navigator.share) return copyMessage('Copied. Paste it in a text.');
+        if (!navigator.share) return copyMessage(today.message(), 'Copied. Paste it in a text.');
         try {
           await navigator.share({ text: today.message() });
         } catch (error) {
-          if (error.name !== 'AbortError') copyMessage('Copied. Paste it in a text.');
+          if (error.name !== 'AbortError') copyMessage(today.message(), 'Copied. Paste it in a text.');
         }
       }
     };

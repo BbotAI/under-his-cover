@@ -5,6 +5,7 @@ import fs from 'fs';
 import { topics } from './topics.mjs';
 import { sections } from './sections.mjs';
 import { previews } from './previews.mjs';
+import { posts } from './posts.mjs';
 import { daily } from './daily.mjs';
 import { games } from './games.mjs';
 
@@ -97,6 +98,26 @@ const chips = (page) => {
   return `<nav class="chips" aria-label="On this page">${links.map(([id, name]) => `<a href="#${id}">${name}</a>`).join('')}</nav>`;
 };
 const byline = '<p class="byline">By <a href="/my-story">Kaleb</a></p>';
+// Facebook won't let a website fill in somebody's post, so this copies the words first and they paste them in.
+const post = (slug) => {
+  const [say, ref] = must(posts[slug], slug + ' post');
+  const words = say + (ref ? `\n\n“${must(verses[ref], ref).c.join(' ').replace(/’S/g, '’s').replace(/'/g, '’')}”\n${ref.replace('-', '–')} KJV` : '');
+  return `<a class="fb-btn" data-post="${escape(words)}" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${SITE}/${slug}`)}" target="_blank" rel="noopener">Post to Facebook</a>`;
+};
+const pasteNote = '<p class="note js-only">Post to Facebook copies a message first. When Facebook opens, press and hold in the post and tap Paste.</p>';
+// The reading of the whole psalm, at the top of its card. songs.js plays it.
+const listen = `<h2>The Whole Psalm</h2>
+      <div class="listen" data-player="psalm-91">
+        <p>Read along, or close your eyes and listen. It takes about two minutes.</p>
+        <div class="share-row js-only">
+          <button type="button" class="solid-btn song-play" data-song="psalm-91" data-name="Psalm 91" data-play="Play the psalm" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.500v15l12.500-7.500z"/><path class="i-pause" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg><span data-word>Play the psalm</span></button>
+          ${post('psalm-91')}
+          <button type="button" class="line-btn" data-share="/psalm-91#psalm" data-text="Here’s Psalm 91. Press play and let it be read to you.">Send to someone</button>
+        </div>
+        <div class="song-bar js-only" data-seek="psalm-91" hidden><input type="range" min="0" max="100" value="0" aria-label="Place in the psalm"><span></span></div>
+        <noscript><p><a href="assets/songs/psalm-91.mp3">Listen to Psalm 91</a></p></noscript>
+        ${pasteNote}
+      </div>`;
 const send = '<button type="button" class="line-btn" data-share="">Send this to someone</button>';
 
 function top(page) {
@@ -127,7 +148,7 @@ function top(page) {
       <div class="share-row js-only"><button type="button" class="breathe-btn" data-breathe>Take a Breath</button>${send}</div>
     </section>${page.psalm ? `
     <section id="psalm">
-    ${cut(/<div class="psalm">[\s\S]*?\n    <\/div>/, 'Psalm 91').replace('<h3>Psalm 91</h3>', '<h2>The Whole Psalm</h2>')}
+    ${cut(/<div class="psalm">[\s\S]*?\n    <\/div>/, 'Psalm 91').replace('<h3>Psalm 91</h3>', listen)}
     </section>` : ''}`;
 }
 
@@ -213,7 +234,8 @@ ${topBar.replaceAll(`href="/${page.slug}"`, `href="/${page.slug}" aria-current="
   <aside class="related" aria-label="More pages">
     <h2>Where to next?</h2>
     <ul>${related}<li><a href="/"><b>Home</b></a></li></ul>
-    <p class="js-only"><button type="button" class="solid-btn" data-share="">Send this page to someone</button></p>
+    <div class="share-row js-only"><button type="button" class="solid-btn" data-share="">Send this page to someone</button>${page.slug === 'good-morning' ? '' : post(page.slug)}</div>
+    ${page.slug === 'good-morning' ? '' : pasteNote}
   </aside>
 
   ${kaleb}
