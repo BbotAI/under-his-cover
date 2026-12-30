@@ -4,6 +4,8 @@
 import fs from 'fs';
 import { topics } from './topics.mjs';
 import { sections } from './sections.mjs';
+import { previews } from './previews.mjs';
+import { daily } from './daily.mjs';
 
 const SITE = 'https://underhiscover.com';
 const UPDATED = '2026-12-29'; // only the sitemap uses this. No dates show on the pages or in search
@@ -127,7 +129,7 @@ function schema(page, url, image) {
   const kind = page.kind || 'WebPage';
   const graph = [
     { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Under His Cover', inLanguage: 'en-US', publisher: kalebRef },
-    { '@type': 'Person', '@id': `${SITE}/#kaleb`, name: 'Kaleb Diehl', url: `${SITE}/my-story`, image: `${SITE}/assets/kaleb.jpg`, sameAs: ['https://www.facebook.com/kaleb.diehl.5'] },
+    { '@type': 'Person', '@id': `${SITE}/#kaleb`, name: 'Kaleb', url: `${SITE}/my-story`, image: `${SITE}/assets/kaleb.jpg`, sameAs: ['https://www.facebook.com/kaleb.diehl.5'] },
     { '@type': kind, '@id': `${url}#webpage`, ...common, ...(kind === 'ProfilePage' ? { mainEntity: kalebRef } : {}) },
     { '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
@@ -159,7 +161,7 @@ function render(page) {
 <title>${page.title}</title>
 <meta name="description" content="${escape(page.desc)}">
 <meta name="robots" content="max-image-preview:large">
-<meta name="author" content="Kaleb Diehl">
+<meta name="author" content="Kaleb">
 <meta name="theme-color" content="#1a2740">
 <meta name="color-scheme" content="dark light">
 <meta name="referrer" content="no-referrer">
@@ -168,7 +170,7 @@ function render(page) {
 <meta property="og:type" content="${page.kind ? 'website' : 'article'}">
 <meta property="og:site_name" content="Under His Cover">
 <meta property="og:title" content="${escape(page.h1)}">
-<meta property="og:description" content="${escape(page.desc)}">
+<meta property="og:description" content="${escape(must(previews[page.slug], page.slug + ' preview'))}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${image}">
 <meta property="og:image:type" content="image/jpeg">
@@ -181,7 +183,7 @@ function render(page) {
 ${schema(page, url, image)}
 </script>
 
-${icons}
+${page.slug === 'good-morning' ? icons : icons.replace('<script src="daily.js"></script>\n', '')}
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -207,6 +209,12 @@ ${after}
 `;
 }
 
+// daily.js: the Good Morning messages with their verses filled in, one per line.
+fs.writeFileSync('../daily.js', `/* Made by tools/build.mjs from tools/daily.mjs. Change the words there, not here. */
+window.DAILY = [
+${daily.map(({ ref, word, prayer }) => JSON.stringify({ ref, word, verse: must(verses[ref], ref).c.join(' ').replace(/’S/g, '’s').replace(/'/g, '’'), prayer })).join(',\n')}
+];
+`);
 for (const page of all) fs.writeFileSync(`../${page.slug}.html`, render(page));
 fs.writeFileSync('../sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

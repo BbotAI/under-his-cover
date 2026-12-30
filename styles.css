@@ -24,6 +24,7 @@
   --teal: #83e3e0;
   --coral: #ffb48c;
   --steel: #c3d4ee;
+  --red: #ff9d9d;
   --tint: 15%;
   --hold: #7ee6c6;   /* "Hold on to this" */
   --pray: #d3c0ff;   /* "A short prayer" */
@@ -57,6 +58,7 @@
   --teal: #0b5b62;
   --coral: #8c3b10;
   --steel: #344d74;
+  --red: #a01c1c;
   --tint: 12%;
   --hold: #0a5f4b;
   --pray: #5a359f;
@@ -273,7 +275,8 @@ section:not(.hero), footer {
 .hue-coral, #series { --hue: var(--coral); }
 .hue-green, #affirmations { --hue: var(--green); }
 .hue-steel, #armor { --hue: var(--steel); }
-.hue-gold, #salvation { --hue: var(--gold); }
+.hue-red { --hue: var(--red); }
+.hue-gold, #salvation, #good-morning { --hue: var(--gold); }
 .hue-violet, #psalm-91 { --hue: var(--violet); }
 .hue-rose, #my-story { --hue: var(--rose); }
 .hue-teal, #next-step { --hue: var(--teal); }
@@ -282,6 +285,15 @@ section:not(.hero) { margin-bottom: 6rem; padding: 2.25rem 1.25rem 2.5rem; }
 section:not(.hero) > * + * { margin-top: 1.15rem; }
 section:not(.hero) > * + h3 { margin-top: 2.5rem; }
 .intro, .note { color: var(--muted); }
+
+/* ---------- Please read: the safety card on Take a Breath ---------- */
+#gentle { border: 2px solid #ff5a5a; box-shadow: 0 0 2.75rem rgb(255 70 70 / .42); }
+
+/* ---------- Good Morning ---------- */
+.cup { font-size: 2.75rem; line-height: 1; }
+#good-morning .cup + * { margin-top: .625rem; }
+.daily-word { font: 400 1.5rem/1.45 var(--serif); text-wrap: pretty; }
+#good-morning .fb-btn { min-height: 3rem; margin: 0; padding: .5rem 1.25rem; font-size: 1.0625rem; }
 
 /* ---------- Salvation: the one card that should never be missed ---------- */
 #salvation { background: #3d2405; border: 2px solid #ffc84f; box-shadow: 0 0 3rem rgb(255 196 74 / .38); }
@@ -610,14 +622,14 @@ section:not(.hero) > .more { margin-top: 1.75rem; }
   align-items: center;
   min-height: 2.75rem;
   padding: 0 1.125rem;
-  border: 1.5px solid rgb(255 255 255 / .55);
+  border: 1.5px solid #b9a4ff;
   border-radius: 2rem;
-  background: none;
-  color: #fff;
+  background: #3b2f78;
+  color: #efe9ff;
   font-weight: 600;
   white-space: nowrap;
 }
-.pill:hover, .pill[aria-expanded="true"] { background: rgb(255 255 255 / .16); border-color: #fff; }
+.pill:hover, .pill[aria-expanded="true"] { background: #503fa0; border-color: #ddd2ff; }
 .drawer {
   position: absolute;
   top: calc(100% + .5rem);

@@ -31,7 +31,8 @@
     setUpTopBar($, $$);
     setUpSeries($); // first, so its panels get the same behavior as the rest
     setUpPanels($$);
-    setUpSharing($, $$);
+    const today = setUpDaily($);
+    setUpSharing($, $$, today);
     setUpBreathing($, $$);
     const scenery = createScenery($('#sky'));
     setUpAtmosphere($, $$, scenery);
@@ -203,8 +204,43 @@
     openFromHash();
   }
 
+  /* ---------- Good Morning: one of the messages in daily.js, picked by the date on this phone ---------- */
+  function setUpDaily($) {
+    const list = window.DAILY;
+    if (!list || !$('#good-morning')) return null;
+    const START = Date.UTC(2026, 11, 29); // the day message 1 first showed
+    let entry;
+
+    const show = () => {
+      const now = new Date();
+      const days = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - START) / 864e5);
+      const next = list[((days % list.length) + list.length) % list.length];
+      if (next === entry) return;
+      entry = next;
+      $('#daily-day').textContent = `Something to carry with you this ${now.toLocaleDateString('en-US', { weekday: 'long' })}.`;
+      $('#daily-word').textContent = entry.word;
+      $('#daily-prayer').textContent = entry.prayer;
+      $('#daily-verse figcaption').firstChild.textContent = entry.ref.replace('-', '–') + ' ';
+      // The King James prints LORD in small capitals.
+      $('#daily-verse p').replaceChildren(...entry.verse.split(/(LORD)/).map((part) => {
+        if (part !== 'LORD') return part;
+        const lord = document.createElement('span');
+        lord.className = 'lord';
+        lord.textContent = 'Lord';
+        return lord;
+      }));
+    };
+    show();
+    // Left open overnight? Change it when they come back.
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) show(); });
+
+    return {
+      message: () => `☕ Good Morning!\n\n${entry.word}\n\n“${entry.verse}”\n${entry.ref} KJV\n\n🙏 ${entry.prayer}\n\nhttps://underhiscover.com/good-morning`
+    };
+  }
+
   /* ---------- Share and copy ---------- */
-  function setUpSharing($, $$) {
+  function setUpSharing($, $$, today) {
     // An empty address means this page. '/grief' or '/armor-of-god#armor-belt' means that one.
     const page = $('link[rel="canonical"]').href;
     const full = (address) => (address ? new URL(address, page).href : page);
@@ -227,6 +263,14 @@
         say('Couldn’t copy. The link is ' + url);
       }
     };
+    const copyMessage = async (done) => {
+      try {
+        await navigator.clipboard.writeText(today.message());
+        say(done);
+      } catch {
+        say('Couldn’t copy. Press and hold the words to copy them.');
+      }
+    };
 
     $$('[data-share]').forEach((button) => {
       button.addEventListener('click', async () => {
@@ -235,7 +279,7 @@
         try {
           await navigator.share({
             title: 'Under His Cover',
-            text: 'Thinking of you. No need to answer. This is a quiet page for a hard night.',
+            text: 'I thought of you today. No need to answer.',
             url
           });
         } catch (error) {
@@ -243,6 +287,21 @@
         }
       });
     });
+
+    // Good Morning: the whole message, ready to paste.
+    const daily = {
+      copy: () => copyMessage('Copied. Paste it anywhere.'),
+      post: () => copyMessage('Copied. Now paste it in your post.'), // the link itself opens Facebook
+      send: async () => {
+        if (!navigator.share) return copyMessage('Copied. Paste it in a text.');
+        try {
+          await navigator.share({ text: today.message() });
+        } catch (error) {
+          if (error.name !== 'AbortError') copyMessage('Copied. Paste it in a text.');
+        }
+      }
+    };
+    $$('[data-daily]').forEach((button) => button.addEventListener('click', daily[button.dataset.daily]));
 
     $$('[data-copy]').forEach((button) => button.addEventListener('click', () => copy(full(button.dataset.copy))));
   }

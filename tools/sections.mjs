@@ -11,6 +11,13 @@ export const sections = ({ v, passage, hold, pray, steps, breathe }) => [
     { id: 'how', hue: 'blue', h2: 'How to Do It', html: `
       ${steps([['Get comfortable.', 'Sit, stand, or stay in bed. Put a hand on your belly if that helps.'], ['Breathe in for 4.', 'Through your nose if you can. Let your belly rise.'], ['Hold for 4.', 'Easy, not tight. Skip this part if you don’t like it.'], ['Breathe out for 6.', 'Slowly, like you’re cooling soup. The long breath out is the part that matters most.'], ['Do it four times.', 'That’s about a minute. Keep going if it feels good.']])}
       ${breathe}` },
+    { id: 'gentle', hue: 'red', h2: 'Please Read: Go Easy', html: `
+      <ul class="plain">
+        <li>If you feel dizzy, stop and breathe the way you normally do.</li>
+        <li>If you’re pregnant, or you have heart or lung trouble, skip the hold, go at your own pace, and ask your doctor.</li>
+        <li>For some people, watching their breath makes them more anxious. If that’s you, look around and name five things you can see instead.</li>
+        <li>If you have chest pain or you can’t catch your breath, <a href="tel:911">call 911</a>.</li>
+      </ul>` },
     { id: 'why', hue: 'green', h2: 'Why It’s Worth a Minute', html: `
       <h3>Release</h3>
       <p>Stress shows up in tight places: your jaw, your shoulders, your hands. Pick one, and let it loosen every time you breathe out.</p>
@@ -32,7 +39,8 @@ export const sections = ({ v, passage, hold, pray, steps, breathe }) => [
         <li><b>People feel calmer.</b> In a review of 15 studies, slow breathing went along with more comfort and relaxation, and less anxiety and anger.</li>
         <li><b>The thinking part gets involved.</b> One brain scan study in that review saw more activity in several areas during slow breathing, including the front of the brain, which helps you think things through and make decisions.</li>
       </ul>
-      <p>It won’t take the hurt away. It can give you enough room to think, pray, or make a phone call.</p>` },
+      <p>It won’t take the hurt away. It can give you enough room to think, pray, or make a phone call.</p>
+      <p class="note">Where this comes from: a <a href="https://www.frontiersin.org/articles/10.3389/fnhum.2018.00353/full" target="_blank" rel="noopener">review of slow breathing studies</a>, and <a href="https://www.health.harvard.edu/blog/stress-raising-your-blood-pressure-take-a-deep-breath-201602159168" target="_blank" rel="noopener">Harvard Health on breathing and blood pressure</a>.</p>` },
     { id: 'god-gave-it', hue: 'gold', h2: 'God Gave You That Breath', html: `
       ${v('Genesis 2:7', 'The first breath anybody ever took came from God.')}
       ${v('Job 33:4', 'That goes for you too. The breath you just took was His gift.')}
@@ -41,18 +49,31 @@ export const sections = ({ v, passage, hold, pray, steps, breathe }) => [
       ${v('Isaiah 26:3', 'To stay your mind is to lean it on something. When it wanders off, lean it back on Him.')}` },
     { id: 'pray', hue: 'rose', h2: 'Breathe and Pray', html: `
       ${hold('Say one line with each breath', ['Breathe in: “Come unto me.” Breathe out: “I will give you rest.”', 'Breathe in: “Be still.” Breathe out: “And know that I am God.”'])}
-      ${pray('A short prayer', 'Lord, You gave me this breath. Slow me down. Quiet the noise. Help me lay down what I walked in with, and hear You. Amen.')}` },
-    { id: 'gentle', hue: 'steel', h2: 'Go Easy', html: `
-      <ul class="plain">
-        <li>If you feel dizzy, stop and breathe the way you normally do.</li>
-        <li>If you’re pregnant, or you have heart or lung trouble, skip the hold, go at your own pace, and ask your doctor.</li>
-        <li>For some people, watching their breath makes them more anxious. If that’s you, look around and name five things you can see instead.</li>
-        <li>If you have chest pain or you can’t catch your breath, <a href="tel:911">call 911</a>.</li>
-      </ul>
-      <p class="note">Where this comes from: a <a href="https://www.frontiersin.org/articles/10.3389/fnhum.2018.00353/full" target="_blank" rel="noopener">review of slow breathing studies</a>, and <a href="https://www.health.harvard.edu/blog/stress-raising-your-blood-pressure-take-a-deep-breath-201602159168" target="_blank" rel="noopener">Harvard Health on breathing and blood pressure</a>.</p>
-      <p><a class="line-btn" href="/#carrying">I’m ready, let’s begin</a></p>` }
+      ${pray('A short prayer', 'Lord, You gave me this breath. Slow me down. Quiet the noise. Help me lay down what I walked in with, and hear You. Amen.')}
+      <p><a class="line-btn" href="/#carrying">I’m ready, let’s begin</a></p>` },
   ],
   related: ['anxiety', 'fear', 'psalm-91']
+},
+{
+  slug: 'good-morning', name: 'Good Morning', hue: 'gold', card: 'good-morning', kind: 'WebPage',
+  h1: 'Good Morning', art: 'Good Morning',
+  title: 'Good Morning Bible Verse and Prayer for Today (KJV)',
+  desc: 'A new good morning message, King James Bible verse and short prayer every day, ready to copy, text to a friend, or post on Facebook.',
+  body: [
+    { id: 'first-five', hue: 'coral', h2: 'Your First Five Minutes', html: `
+      <p>Before the phone gets hold of you, try this. The coffee can brew while you do it.</p>
+      ${steps([['Breathe.', 'One slow breath in, and a longer one out.'], ['Say thank You.', 'Name one thing. “I woke up” counts.'], ['Read one verse.', 'The one at the top of this page is new every day. Read it twice.'], ['Ask for today.', 'Only today. Tell God the part you’re dreading.'], ['Tell somebody good morning.', 'Send them the message above. It takes ten seconds, and they might need it.']])}` },
+    { id: 'morning-verses', hue: 'blue', h2: 'Mornings in the Bible', html: `
+      ${v('Mark 1:35', 'Jesus had a full day ahead and a crowd looking for Him. He got up early and prayed first.')}
+      ${v('Psalm 59:16', 'David wrote this with enemies watching his house. He was already planning to sing in the morning.')}
+      ${v('Psalm 88:13', 'Prevent is an old word for come before. Even in the saddest psalm in the book, he’s up early talking to God.')}` },
+    { id: 'hard-morning', hue: 'violet', h2: 'If It Isn’t a Good Morning', html: `
+      <p>Some mornings aren’t. If you didn’t sleep, or you woke up and remembered, you don’t have to put on a smile here.</p>
+      ${pray('For a hard morning', 'Lord, I’m up, and that’s about all I’ve got. Stay with me until lunch. Then stay with me until supper. Amen.')}
+      <p>You can go straight to what you’re carrying: <a href="/grief">grief</a>, <a href="/anxiety">anxiety</a>, <a href="/fear">fear</a>, <a href="/loneliness">loneliness</a>, or <a href="/#carrying">something else</a>.</p>
+      ${breathe}` }
+  ],
+  related: ['affirmations', 'take-a-breath', 'psalm-91']
 },
 {
   slug: 'affirmations', name: 'Affirmations', hue: 'green', card: 'affirmations', open: true,
@@ -227,7 +248,7 @@ export const sections = ({ v, passage, hold, pray, steps, breathe }) => [
   slug: 'series', name: 'The Series', hue: 'coral', card: 'series', kind: 'CollectionPage',
   h1: 'The Series', art: 'The Battle for Your Mind',
   title: 'Psalm 91 Series: The Battle for Your Mind',
-  desc: 'Kaleb Diehl’s Facebook series through Psalm 91, The Battle for Your Mind. Every part in one place, with new ones added here as they’re posted.',
+  desc: 'Kaleb’s Facebook series through Psalm 91, The Battle for Your Mind. Every part in one place, with new ones added here as they’re posted.',
   body: [
     { id: 'read-along', hue: 'violet', h2: 'Read Along', html: `
       <p>You don’t have to start at Part 1, and you don’t have to keep up. Open whichever part sounds like your week.</p>
@@ -239,8 +260,8 @@ export const sections = ({ v, passage, hold, pray, steps, breathe }) => [
 {
   slug: 'my-story', name: 'My Story', hue: 'rose', card: 'my-story', kind: 'ProfilePage',
   h1: 'My Story', art: 'My Story',
-  title: 'My Story: Why Kaleb Diehl Made This Site',
-  desc: 'Who made Under His Cover, and why. Kaleb Diehl on troubles he couldn’t fix, telling God the truth, and building a quiet place for hurting minds.',
+  title: 'My Story: Why Kaleb Made This Site',
+  desc: 'Who made Under His Cover, and why. Kaleb on troubles he couldn’t fix, telling God the truth, and building a quiet place for hurting minds.',
   body: [
     { id: 'why-its-free', hue: 'gold', h2: 'What This Site Is', html: `
       ${v('2 Corinthians 1:3-4', 'Comfort is meant to be passed along. That’s what this site is for.')}

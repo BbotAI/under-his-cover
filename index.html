@@ -6,7 +6,7 @@
 <title>Under His Cover: Bible Verses and Prayer for Hard Nights</title>
 <meta name="description" content="A quiet page for a hard night. Scripture, a slow breath, and real help if you need it.">
 <meta name="robots" content="max-image-preview:large">
-<meta name="author" content="Kaleb Diehl">
+<meta name="author" content="Kaleb">
 <meta name="theme-color" content="#1a2740">
 <meta name="color-scheme" content="dark light">
 <meta name="referrer" content="no-referrer">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Under His Cover">
 <meta property="og:title" content="Under His Cover">
-<meta property="og:description" content="A quiet page for a hard night. Scripture, a slow breath, and real help if you need it.">
+<meta property="og:description" content="You’re not here by accident. Come in, take a breath, and rest a minute. Scripture, prayer, and real help if you need it.">
 <meta property="og:url" content="https://underhiscover.com/">
 <meta property="og:image" content="https://underhiscover.com/assets/share.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -54,7 +54,7 @@
     {
       "@type": "Person",
       "@id": "https://underhiscover.com/#kaleb",
-      "name": "Kaleb Diehl",
+      "name": "Kaleb",
       "url": "https://underhiscover.com/my-story",
       "image": "https://underhiscover.com/assets/kaleb.jpg",
       "sameAs": ["https://www.facebook.com/kaleb.diehl.5"]
@@ -77,6 +77,7 @@
 <link rel="preload" href="assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script src="series.js"></script>
+<script src="daily.js"></script>
 <script src="script.js"></script>
 </head>
 <body>
@@ -133,6 +134,7 @@
       <ul>
         <li><a class="hue-gold" href="/" aria-current="page"><b>Home</b><span>The front page, with everything on it</span></a></li>
         <li><a class="hue-teal" href="/take-a-breath"><b>Take a Breath</b><span>What it does in your brain and body</span></a></li>
+        <li><a class="hue-gold" href="/good-morning"><b>Good Morning</b><span>A new message and prayer every day</span></a></li>
         <li><a class="hue-blue" href="/#carrying"><b>What Are You Carrying?</b><span>Tap one, or see them all</span></a>
           <ul class="topics">
             <li><a class="hue-blue" href="/fear">Fear</a></li>
@@ -426,7 +428,7 @@
 
   <!-- Kaleb's card -->
   <div class="me">
-    <img src="assets/kaleb.jpg" width="96" height="96" alt="Kaleb Diehl, smiling">
+    <img src="assets/kaleb.jpg" width="96" height="96" alt="Kaleb, smiling">
     <div>
       <p class="me-name">Hi, I’m Kaleb.</p>
       <p>I made this page. Follow along for more mindset posts, or send a DM to say hi.</p>
@@ -434,6 +436,29 @@
     </div>
     <p class="me-note">I’m stretched thin and can’t always answer. If it’s urgent, tap In Danger Now.</p>
   </div>
+
+  <!-- 3. Good Morning: the words come from tools/daily.mjs, one for each day -->
+  <section id="good-morning">
+    <p class="cup" aria-hidden="true">☕</p>
+    <h2>Good Morning</h2>
+    <p class="intro" id="daily-day">Something to carry with you today.</p>
+    <p class="daily-word" id="daily-word">You woke up, and God already had today made. You don’t have to love everything in it. Find one thing to be glad about before noon.</p>
+    <figure class="verse" id="daily-verse">
+      <blockquote><p>This is the day which the <span class="lord">Lord</span> hath made; we will rejoice and be glad in it.</p></blockquote>
+      <figcaption>Psalm 118:24 <abbr title="King James Version">KJV</abbr></figcaption>
+    </figure>
+    <div class="say pray">
+      <h3>Today’s prayer</h3>
+      <p class="prayer" id="daily-prayer">Lord, thank You for today. Help me see one good thing in it, and help me be one good thing for somebody else. Amen.</p>
+    </div>
+    <div class="share-row js-only">
+      <button type="button" class="breathe-btn" data-daily="copy">Copy message</button>
+      <a class="fb-btn" data-daily="post" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Funderhiscover.com%2Fgood-morning" target="_blank" rel="noopener">Post to Facebook</a>
+      <button type="button" class="line-btn" data-daily="send">Send to someone</button>
+    </div>
+    <p class="note js-only">Post to Facebook copies the message first. When Facebook opens, press and hold in the post and tap Paste.</p>
+    <p class="more"><a class="line-btn" href="/good-morning">Open the Good Morning page</a></p>
+  </section>
 
   <!-- Facebook series. The posts are listed in series.js -->
   <section id="series">
@@ -1056,7 +1081,7 @@
 
 <footer>
   <nav class="foot-links" aria-label="All pages">
-    <a href="/take-a-breath">Take a Breath</a> <a href="/fear">Fear</a> <a href="/anxiety">Anxiety</a> <a href="/grief">Grief</a> <a href="/money">Money Trouble</a> <a href="/addiction">Addiction</a> <a href="/loneliness">Loneliness</a> <a href="/failure">Failure</a> <a href="/affirmations">Affirmations</a> <a href="/armor-of-god">Armor of God</a> <a href="/salvation">Salvation</a> <a href="/psalm-91">Psalm 91</a> <a href="/series">The Series</a> <a href="/my-story">My Story</a> <a href="/next-step">Next Step</a>
+    <a href="/take-a-breath">Take a Breath</a> <a href="/good-morning">Good Morning</a> <a href="/fear">Fear</a> <a href="/anxiety">Anxiety</a> <a href="/grief">Grief</a> <a href="/money">Money Trouble</a> <a href="/addiction">Addiction</a> <a href="/loneliness">Loneliness</a> <a href="/failure">Failure</a> <a href="/affirmations">Affirmations</a> <a href="/armor-of-god">Armor of God</a> <a href="/salvation">Salvation</a> <a href="/psalm-91">Psalm 91</a> <a href="/series">The Series</a> <a href="/my-story">My Story</a> <a href="/next-step">Next Step</a>
   </nav>
   <p>Nothing here is for sale. No ads, no sign-ups, no tracking.</p>
   <p>Outside the United States? <a href="https://findahelpline.com" target="_blank" rel="noopener">Find a helpline in your country</a>.</p>

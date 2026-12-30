@@ -40,7 +40,9 @@ git clone https://github.com/BbotAI/under-his-cover.git
 
 - Home page with every card, crisis buttons, Take a Breath, menu, floating share and back-to-top buttons
 - The home page opens with three cards: Welcome, You’re Not Here by Accident, Take a Breath Before You Begin
-- 15 full pages: Take a Breath, seven topics, Affirmations (See It, Believe It, Build It), Armor of God, Salvation, Psalm 91, The Series, My Story, Next Step
+- Good Morning card and page: 90 messages with verses and prayers. The visitor’s phone picks one by the date, then they start over. No server
+- Each page has its own friendly words for shared links (`tools/previews.mjs`)
+- 16 full pages: Take a Breath, Good Morning, seven topics, Affirmations (See It, Believe It, Build It), Armor of God, Salvation, Psalm 91, The Series, My Story, Next Step
 - Each page has its own title, description, search markup, share picture, and the setting that lets Google Discover show a large picture
 - No dates on any page or in the search markup; the byline is just “By Kaleb”
 - Works with no signal, opens dark, can be added to a phone's home screen
@@ -65,7 +67,7 @@ Nothing in `tools/` is part of the website. Needs Node, Microsoft Edge, and ffmp
 cd tools
 npm install
 node icons.mjs    # after a visual change: redraws icons and app screenshots
-node build.mjs    # rebuilds the 15 pages from index.html, topics.mjs and sections.mjs
+node build.mjs    # rebuilds the 16 pages and daily.js
 node test.mjs     # must end with ALL PASS
 node test-pages.mjs   # must end with ALL PASS
 ```
@@ -77,4 +79,4 @@ Then commit and push, and publish with the Cloudflare connector:
 3. `POST /accounts/{account}/pages/projects/under-his-cover/deployments` as FormData: `manifest`, `branch=main`, `commit_hash`, `commit_message`, `commit_dirty=false`, and `_headers` as a file.
 4. Wait until the live files match the commit, then run both tests again with `https://underhiscover.com/` at the end.
 
-Rules: KJV only, checked against `tools/verses.json`. No trackers, ads, cookies, or sound. Free services only. Always opens dark. Never commit a password, token, or private email.
+Rules: KJV only, checked against `tools/verses.json`. No trackers, ads, cookies, or sound. Free services only. Always opens dark. Kaleb’s first name only on the site. Never commit a password, token, or private email.
