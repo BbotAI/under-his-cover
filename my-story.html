@@ -109,6 +109,7 @@
 <link rel="stylesheet" href="styles.css">
 <script src="series.js"></script>
 <script src="script.js"></script>
+<script src="songs.js"></script>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -128,6 +129,20 @@
 
   <!-- Today's message, one tap from every page. It glows until Movement is turned off -->
   <a class="cup-btn" href="/good-morning"><span aria-hidden="true">☕</span> <span class="word">Good Morning</span></a>
+
+  <!-- Songs: three of them, on every page. Nothing plays until somebody taps one (songs.js) -->
+  <div class="music js-only">
+    <button type="button" class="note-btn" id="songs-btn" aria-expanded="false" aria-controls="songs" aria-label="Songs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500 20 2v13.500a3.500 3 0 1 1-2-2.700V7.300l-7 1.600v9.600a3.500 3 0 1 1-2-2.700z"/></svg></button>
+    <div class="drawer" id="songs" role="group" aria-label="Songs" hidden>
+      <h2>Songs</h2>
+      <ul>
+        <li><button type="button" class="song" data-song="under-his-cover" data-name="Under His Cover" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.500v15l12.500-7.500z"/><path class="i-pause" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg><span><b>Under His Cover</b> The app’s own song. It shows you around. <i>4:27</i></span></button></li>
+        <li><button type="button" class="song" data-song="there-is-room" data-name="There Is Room" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.500v15l12.500-7.500z"/><path class="i-pause" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg><span><b>There Is Room</b> For the weary heart. Come as you are. <i>3:57</i></span></button></li>
+        <li><button type="button" class="song" data-song="clean-the-inside" data-name="Clean the Inside" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.500v15l12.500-7.500z"/><path class="i-pause" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg><span><b>Clean the Inside</b> A prayer from Matthew 23. Lord, change my heart. <i>4:58</i></span></button></li>
+      </ul>
+      <div class="song-bar" data-seek="" hidden><input type="range" min="0" max="100" value="0" aria-label="Place in the song"><span></span></div>
+    </div>
+  </div>
 
   <!-- Atmosphere: background, movement, light or dark. On phones the button is just the moon -->
   <div class="atmosphere js-only">
@@ -168,6 +183,7 @@
         <li><a class="hue-gold" href="/"><b>Home</b><span>The front page, with everything on it</span></a></li>
         <li><a class="hue-teal" href="/take-a-breath"><b>Take a Breath</b><span>What it does in your brain and body</span></a></li>
         <li><a class="hue-gold" href="/good-morning"><b>Good Morning</b><span>A new message and prayer every day</span></a></li>
+        <li><a class="hue-violet" href="/#app-song"><b>The Song</b><span>Let it show you around</span></a></li>
         <li><a class="hue-blue" href="/#carrying"><b>What Are You Carrying?</b><span>Tap one, or see them all</span></a>
           <ul class="topics">
             <li><a class="hue-blue" href="/fear">Fear</a></li>

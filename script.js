@@ -256,6 +256,8 @@
       toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
     };
 
+    addEventListener('uhc-say', (event) => say(event.detail)); // songs.js has things to say too
+
     const copy = async (url, text) => {
       try {
         await navigator.clipboard.writeText(text ? `${text}\n${url}` : url);

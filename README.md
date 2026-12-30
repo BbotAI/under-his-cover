@@ -4,7 +4,7 @@ A quiet page for a hard night: Scripture (KJV), a slow breath, and real help at 
 
 **Live:** https://underhiscover.com (the first address, https://under-his-cover.pages.dev, still works)
 
-Plain HTML, CSS, and JavaScript. No build step, trackers, cookies, ads, or sign-ups. The only things saved are the visitor's background and movement choices, on their own device. The page always opens dark.
+Plain HTML, CSS, and JavaScript. No build step, trackers, cookies, ads, or sign-ups. The only things saved are the visitor's background and movement choices, on their own device, along with best game scores and, until the tab closes, the song they were playing. The page always opens dark.
 
 ## Edit "My Story"
 
@@ -25,6 +25,12 @@ Open `series.js` and paste the link between the quotes for that part (on Faceboo
 ```
 
 Parts without a link show as "Coming." For a new series, copy a whole `{ ... }` block to the top of the list; the first one is shown as the current series and older ones stay under "All series."
+
+## Songs
+
+The songs are in `assets/songs/` (MP3, 128 kbps). To swap one, replace the file and keep the name. To add one, copy a `data-song` button in the Songs part of `index.html`; its `data-song` is the file name without `.mp3`. Then run `node build.mjs` in `tools/`.
+
+The app song's card lights up its links as the song plays. `data-at` on each link is the second it lights up.
 
 ## Publish a change
 
@@ -76,6 +82,7 @@ Old links such as `/#grief` still open that card on the home page.
 | `script.js` | Panels, breathing guide, backgrounds, sharing, add to phone |
 | `series.js` | The list of Facebook series posts |
 | `daily.js` | The Good Morning messages. Made by the build, so edit `tools/daily.mjs` instead |
+| `songs.js` | The songs: play, pause, keep the place from page to page, light up the app song's links |
 | `games.js` | Follow the Light, Know the Verse, and Missing Word. Best scores are kept in the browser only |
 | `verses.js` | The verses for the games. Made by the build, so edit `tools/games.mjs` instead |
 | `manifest.webmanifest`, `sw.js` | Make the page work as a home screen app, even with no signal |

@@ -9,7 +9,7 @@ import { daily } from './daily.mjs';
 import { games } from './games.mjs';
 
 const SITE = 'https://underhiscover.com';
-const UPDATED = '2026-12-29'; // only the sitemap uses this. No dates show on the pages or in search
+const UPDATED = '2026-12-30'; // only the sitemap uses this. No dates show on the pages or in search
 const home = fs.readFileSync('../index.html', 'utf8').replace(/\r\n/g, '\n');
 const verses = JSON.parse(fs.readFileSync('verses.json', 'utf8'));
 
@@ -43,7 +43,7 @@ const breathe = '<p class="js-only"><button type="button" class="breathe-btn" da
 const topBar = cut(/<header class="crisis">[\s\S]*?<\/details>\n<\/header>/, 'top bar').replace(' aria-current="page"', '');
 const kaleb = cut(/<div class="me">[\s\S]*?\n  <\/div>/, 'Kaleb’s card');
 const after = cut(/<footer>[\s\S]*<\/html>/, 'footer and dialogs');
-const icons = cut(/<link rel="icon"[\s\S]*?<script src="script\.js"><\/script>/, 'icons and scripts');
+const icons = cut(/<link rel="icon"[\s\S]*?<script src="songs\.js"><\/script>/, 'icons and scripts');
 const card = (id) => cut(new RegExp(`<section id="${id}">[\\s\\S]*?\\n  </section>`), id)
   .replace(/\n *<(p|a) class="more[^>]*>.*<\/\1>/g, ''); // a page doesn't link to itself
 

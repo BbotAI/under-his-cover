@@ -79,6 +79,7 @@
 <script src="series.js"></script>
 <script src="daily.js"></script>
 <script src="script.js"></script>
+<script src="songs.js"></script>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -98,6 +99,20 @@
 
   <!-- Today's message, one tap from every page. It glows until Movement is turned off -->
   <a class="cup-btn" href="/good-morning"><span aria-hidden="true">☕</span> <span class="word">Good Morning</span></a>
+
+  <!-- Songs: three of them, on every page. Nothing plays until somebody taps one (songs.js) -->
+  <div class="music js-only">
+    <button type="button" class="note-btn" id="songs-btn" aria-expanded="false" aria-controls="songs" aria-label="Songs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500 20 2v13.500a3.500 3 0 1 1-2-2.700V7.300l-7 1.600v9.600a3.500 3 0 1 1-2-2.700z"/></svg></button>
+    <div class="drawer" id="songs" role="group" aria-label="Songs" hidden>
+      <h2>Songs</h2>
+      <ul>
+        <li><button type="button" class="song" data-song="under-his-cover" data-name="Under His Cover" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.500v15l12.500-7.500z"/><path class="i-pause" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg><span><b>Under His Cover</b> The app’s own song. It shows you around. <i>4:27</i></span></button></li>
+        <li><button type="button" class="song" data-song="there-is-room" data-name="There Is Room" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.500v15l12.500-7.500z"/><path class="i-pause" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg><span><b>There Is Room</b> For the weary heart. Come as you are. <i>3:57</i></span></button></li>
+        <li><button type="button" class="song" data-song="clean-the-inside" data-name="Clean the Inside" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.500v15l12.500-7.500z"/><path class="i-pause" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg><span><b>Clean the Inside</b> A prayer from Matthew 23. Lord, change my heart. <i>4:58</i></span></button></li>
+      </ul>
+      <div class="song-bar" data-seek="" hidden><input type="range" min="0" max="100" value="0" aria-label="Place in the song"><span></span></div>
+    </div>
+  </div>
 
   <!-- Atmosphere: background, movement, light or dark. On phones the button is just the moon -->
   <div class="atmosphere js-only">
@@ -138,6 +153,7 @@
         <li><a class="hue-gold" href="/" aria-current="page"><b>Home</b><span>The front page, with everything on it</span></a></li>
         <li><a class="hue-teal" href="/take-a-breath"><b>Take a Breath</b><span>What it does in your brain and body</span></a></li>
         <li><a class="hue-gold" href="/good-morning"><b>Good Morning</b><span>A new message and prayer every day</span></a></li>
+        <li><a class="hue-violet" href="/#app-song"><b>The Song</b><span>Let it show you around</span></a></li>
         <li><a class="hue-blue" href="/#carrying"><b>What Are You Carrying?</b><span>Tap one, or see them all</span></a>
           <ul class="topics">
             <li><a class="hue-blue" href="/fear">Fear</a></li>
@@ -172,6 +188,28 @@
       <h1><span>Welcome to</span> Under His Cover</h1>
       <p class="purpose">Scripture, prayer, and a quiet place for hurting hearts.</p>
       <p>I’m glad you’re here. Come in just as you are, whatever kind of day or night it’s been. There’s nothing to sign up for and nothing to pay. Stay as long as you need.</p>
+    </div>
+
+    <!-- The app's song walks people through the site. data-at is the second each line is sung -->
+    <div class="welcome hue-violet" id="app-song">
+      <img class="cover" src="assets/songs/under-his-cover.jpg" width="288" height="288" alt="People standing together before a cross at sunrise">
+      <h2>Let a Song Show You Around</h2>
+      <p>This is “Under His Cover,” the app’s own song. Press play, and each place below lights up when the song gets to it. Tap any one to go there.</p>
+      <div class="welcome-actions js-only">
+        <button type="button" class="solid-btn song-play" data-song="under-his-cover" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.500v15l12.500-7.500z"/><path class="i-pause" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg><span data-word>Play the song</span></button>
+        <button type="button" class="line-btn" data-share="/#app-song" data-text="This song walks you through Under His Cover. Press play and come on in.">Send this song</button>
+      </div>
+      <div class="song-bar js-only" data-seek="under-his-cover" hidden><input type="range" min="0" max="100" value="0" aria-label="Place in the song"><span></span></div>
+      <ol class="tour">
+        <li><a href="#carrying" data-at="0"><b>What Are You Carrying?</b><span>“When the road turns hard beneath my feet”</span></a></li>
+        <li><a href="/take-a-breath" data-at="42"><b>Take a Breath</b><span>“When my thoughts run wild”</span></a></li>
+        <li><a href="/psalm-91" data-at="58"><b>Psalm 91</b><span>“Under His cover”</span></a></li>
+        <li><a href="/good-morning" data-at="75"><b>Good Morning</b><span>“When the night feels long”</span></a></li>
+        <li><a href="/next-step#how-to-pray" data-at="97"><b>How to Pray</b><span>“Bring the words you were afraid to say”</span></a></li>
+        <li><a href="/salvation" data-at="116"><b>How to Find Salvation</b><span>“Come as you are”</span></a></li>
+        <li><a href="/affirmations" data-at="132"><b>Affirmations</b><span>“There is grace to let the healing begin”</span></a></li>
+        <li><a href="/next-step" data-at="179"><b>Next Step</b><span>“One step, one breath at a time”</span></a></li>
+      </ol>
     </div>
 
     <div class="welcome hue-gold">

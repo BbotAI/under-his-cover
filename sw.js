@@ -2,7 +2,7 @@
    Always tries the network first, so changes to the site show up right away. */
 const CACHE = 'under-his-cover';
 const PAGES = ['take-a-breath', 'good-morning', 'fear', 'anxiety', 'grief', 'money', 'addiction', 'loneliness', 'failure', 'affirmations', 'armor-of-god', 'salvation', 'psalm-91', 'series', 'follow-the-light', 'verse-games', 'my-story', 'next-step'];
-const FILES = ['./', ...PAGES, 'styles.css', 'script.js', 'series.js', 'daily.js', 'verses.js', 'games.js', 'manifest.webmanifest', 'assets/newsreader.woff2', 'assets/kaleb.jpg', 'favicon.ico', 'assets/icon-96.png', 'assets/icon-192.png'];
+const FILES = ['./', ...PAGES, 'styles.css', 'script.js', 'series.js', 'daily.js', 'verses.js', 'games.js', 'songs.js', 'manifest.webmanifest', 'assets/newsreader.woff2', 'assets/kaleb.jpg', 'assets/songs/under-his-cover.jpg', 'favicon.ico', 'assets/icon-96.png', 'assets/icon-192.png'];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -13,6 +13,8 @@ self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim(
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return;
+  // Songs come in pieces and are too big to keep on someone's phone. The browser handles those itself.
+  if (request.url.includes('.mp3')) return;
   event.respondWith(answer(request));
 });
 
