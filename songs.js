@@ -78,7 +78,9 @@
       if (!('mediaSession' in navigator)) return;
       navigator.mediaSession.metadata = new MediaMetadata({
         title, artist: 'Under His Cover',
-        artwork: [{ src: 'assets/icon-512.png', sizes: '512x512', type: 'image/png' }]
+        artwork: id === PSALM
+          ? [{ src: 'assets/icon-512.png', sizes: '512x512', type: 'image/png' }]
+          : [{ src: `assets/covers/${id}.jpg`, sizes: '1120x630', type: 'image/jpeg' }]
       });
     };
     const play = (id, title = name) => {

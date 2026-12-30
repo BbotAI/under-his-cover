@@ -28,7 +28,7 @@ Parts without a link show as "Coming." For a new series, copy a whole `{ ... }` 
 
 ## Songs
 
-The Music page (`/music`) is made from the list in `tools/songs.mjs`. To add a song, put the MP3 in `assets/songs/`, copy a block in that list, and run `node build.mjs` in `tools/`. The name of the file and the `id` in the list have to match.
+The Music page (`/music`) is made from the list in `tools/songs.mjs`. To add a song, put the MP3 in `assets/songs/` and a wide picture (1120 by 630) with the same name in `assets/covers/`, copy a block in that list, and run `node build.mjs` in `tools/`. The name of the file and the `id` in the list have to match.
 
 The reading of Psalm 91 is `assets/songs/psalm-91.mp3`. Its player sits at the top of The Whole Psalm card (`listen` in `tools/build.mjs`), and the 91 button in the top bar goes straight to it.
 

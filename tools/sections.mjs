@@ -370,14 +370,14 @@ export const sections = ({ v, passage, hold, pray, steps, breathe }) => [
   desc: 'Free songs of comfort and Scripture for a weary heart. Press play and rest, or keep listening while you read. No sign-up, no ads.',
   intro: [
     'Welcome in. Put on a song, set the phone down, and let somebody else carry the words for a few minutes.',
+    'The songs start with hurting, move on to rest and strength, and end with helping the next one. Start wherever you are.',
     'Nothing plays until you tap it. You can keep listening while you read other pages, and pause any time. More songs are coming.'
   ],
   body: [
     ...songs.map((song) => ({ id: song.id, hue: song.hue, h2: song.name, html: `
-      <div class="song">
-        <img class="cover" src="${song.cover || 'assets/icon-192.png'}" width="288" height="288" alt="" loading="lazy">
-        <p>${song.about} <span class="song-length">${song.length}</span></p>
-      </div>
+      <p class="part">${song.part}</p>
+      <img class="cover" src="assets/covers/${song.id}.jpg" width="1120" height="630" alt="" loading="lazy">
+      <p>${song.about} <span class="song-length">${song.length}</span></p>
       <div class="share-row js-only">
         <button type="button" class="solid-btn song-play" data-song="${song.id}" data-name="${song.name}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.500v15l12.500-7.500z"/><path class="i-pause" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg><span data-word>Play the song</span></button>
         <button type="button" class="line-btn" data-share="/music#${song.id}" data-text="I thought you might like this song, “${song.name}.”">Send this song</button>

@@ -679,8 +679,7 @@ section:not(.hero) > .more { margin-top: 1.75rem; }
 .listen { margin-bottom: 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
 .psalm .listen p { margin-top: .75rem; font: inherit; }
 .psalm .listen .note { font-size: .9375rem; }
-.song { display: grid; grid-template-columns: 6rem 1fr; align-items: center; gap: 1rem; }
-.song .cover { width: 6rem; height: 6rem; margin: 0; }
+.part { margin-top: .25rem; color: var(--hue); font-size: 1rem; font-weight: 600; }
 .song-length { color: var(--muted); font-size: .9375rem; }
 .song-play svg { flex: none; width: 1.5rem; fill: currentColor; }
 .i-pause, [aria-pressed="true"] .i-play, .playing-now .i-play { display: none; }
@@ -688,7 +687,8 @@ section:not(.hero) > .more { margin-top: 1.75rem; }
 .song-play { display: inline-flex; align-items: center; gap: .5rem; }
 .song-bar { display: flex; align-items: center; gap: .75rem; margin-top: .75rem; color: var(--muted); font-size: .9375rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .song-bar input { flex: 1; min-width: 0; height: 2.75rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-.cover { display: block; width: 9rem; height: 9rem; margin: 0 auto 1.25rem; border-radius: 1rem; object-fit: cover; }
+.cover { display: block; width: 100%; height: auto; margin: 1rem 0 1.25rem; border-radius: .875rem; }
+#app-song .cover { margin-top: 0; }
 #app-song { border: 2px solid var(--hue); box-shadow: 0 0 2.5rem color-mix(in srgb, var(--hue) 28%, transparent); }
 #app-song .song-bar { max-width: 31rem; margin-inline: auto; }
 /* A song that is still going. Sits to the left of the share and back-to-top buttons. */
