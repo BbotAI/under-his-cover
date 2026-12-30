@@ -100,19 +100,8 @@
   <!-- Today's message, one tap from every page. It glows until Movement is turned off -->
   <a class="cup-btn" href="/good-morning"><span aria-hidden="true">☕</span> <span class="word">Good Morning</span></a>
 
-  <!-- Songs: three of them, on every page. Nothing plays until somebody taps one (songs.js) -->
-  <div class="music js-only">
-    <button type="button" class="note-btn" id="songs-btn" aria-expanded="false" aria-controls="songs" aria-label="Songs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500 20 2v13.500a3.500 3 0 1 1-2-2.700V7.300l-7 1.600v9.600a3.500 3 0 1 1-2-2.700z"/></svg></button>
-    <div class="drawer" id="songs" role="group" aria-label="Songs" hidden>
-      <h2>Songs</h2>
-      <ul>
-        <li><button type="button" class="song" data-song="under-his-cover" data-name="Under His Cover" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.500v15l12.500-7.500z"/><path class="i-pause" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg><span><b>Under His Cover</b> The app’s own song. It shows you around. <i>4:27</i></span></button></li>
-        <li><button type="button" class="song" data-song="there-is-room" data-name="There Is Room" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.500v15l12.500-7.500z"/><path class="i-pause" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg><span><b>There Is Room</b> For the weary heart. Come as you are. <i>3:57</i></span></button></li>
-        <li><button type="button" class="song" data-song="clean-the-inside" data-name="Clean the Inside" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.500v15l12.500-7.500z"/><path class="i-pause" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg><span><b>Clean the Inside</b> A prayer from Matthew 23. Lord, change my heart. <i>4:58</i></span></button></li>
-      </ul>
-      <div class="song-bar" data-seek="" hidden><input type="range" min="0" max="100" value="0" aria-label="Place in the song"><span></span></div>
-    </div>
-  </div>
+  <!-- The Music page. It glows while a song is playing -->
+  <a class="note-btn" id="songs-btn" href="/music" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500 20 2v13.500a3.500 3 0 1 1-2-2.700V7.300l-7 1.600v9.600a3.500 3 0 1 1-2-2.700z"/></svg></a>
 
   <!-- Atmosphere: background, movement, light or dark. On phones the button is just the moon -->
   <div class="atmosphere js-only">
@@ -153,7 +142,7 @@
         <li><a class="hue-gold" href="/" aria-current="page"><b>Home</b><span>The front page, with everything on it</span></a></li>
         <li><a class="hue-teal" href="/take-a-breath"><b>Take a Breath</b><span>What it does in your brain and body</span></a></li>
         <li><a class="hue-gold" href="/good-morning"><b>Good Morning</b><span>A new message and prayer every day</span></a></li>
-        <li><a class="hue-violet" href="/#app-song"><b>The Song</b><span>Let it show you around</span></a></li>
+        <li><a class="hue-violet" href="/music"><b>Music</b><span>Songs to rest in</span></a></li>
         <li><a class="hue-blue" href="/#carrying"><b>What Are You Carrying?</b><span>Tap one, or see them all</span></a>
           <ul class="topics">
             <li><a class="hue-blue" href="/fear">Fear</a></li>
@@ -196,7 +185,7 @@
       <h2>Let a Song Show You Around</h2>
       <p>This is “Under His Cover,” the app’s own song. Press play, and each place below lights up when the song gets to it. Tap any one to go there.</p>
       <div class="welcome-actions js-only">
-        <button type="button" class="solid-btn song-play" data-song="under-his-cover" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.500v15l12.500-7.500z"/><path class="i-pause" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg><span data-word>Play the song</span></button>
+        <button type="button" class="solid-btn song-play" data-song="under-his-cover" data-name="Under His Cover" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.500v15l12.500-7.500z"/><path class="i-pause" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg><span data-word>Play the song</span></button>
         <button type="button" class="line-btn" data-share="/#app-song" data-text="This song walks you through Under His Cover. Press play and come on in.">Send this song</button>
       </div>
       <div class="song-bar js-only" data-seek="under-his-cover" hidden><input type="range" min="0" max="100" value="0" aria-label="Place in the song"><span></span></div>
@@ -233,6 +222,25 @@
         <button type="button" class="breathe-btn js-only" data-breathe="begin">Take a Breath</button>
         <a class="line-btn" href="/take-a-breath">Why it helps</a>
       </div>
+    </div>
+
+    <!-- Reach Back for the Next One: Kaleb's own words -->
+    <div class="welcome hue-blue" id="reach-back">
+      <h2>Reach Back for the Next One</h2>
+      <div class="letter">
+        <p>There is something I’ve come to believe along life’s journey.</p>
+        <p>The comfort we receive isn’t meant to stop with us. The encouragement we find isn’t meant to be kept to ourselves. And the mercy we’ve been shown should make us more willing to extend mercy to somebody else.</p>
+        <p>We all have seasons when we need someone to reach out a hand. Sometimes it’s a word of encouragement, a reminder of Scripture, a little patience, or simply knowing somebody cares.</p>
+        <p>You don’t have to have all the answers. You don’t have to be perfect. You don’t have to be a preacher or have a title.</p>
+        <p>You just have to be willing to care.</p>
+        <p>If you’ve found something here that strengthens you, pass it along. If a verse brings you comfort, share it. If somebody comes to mind while you’re reading, perhaps there’s a reason.</p>
+        <p>And when life brings you through a difficult season, don’t forget the people who may still be walking through theirs.</p>
+      </div>
+      <p class="closing">When you get there, make sure you reach back for the next one.</p>
+      <figure class="verse">
+        <blockquote><p>Bear ye one another’s burdens, and so fulfil the law of Christ.</p></blockquote>
+        <figcaption>Galatians 6:2 <abbr title="King James Version">KJV</abbr></figcaption>
+      </figure>
     </div>
 
     <a class="scroll-hint" href="#carrying">When you’re ready, keep going
@@ -1079,23 +1087,18 @@
     <!-- EDIT: Replace with your personal story -->
     <!-- Keep each paragraph between <p> and </p>, and keep them short. -->
 
-    <!-- EDIT: Paragraph 1. Who you are, and why you made this page. -->
-    <p>I’m not a preacher, and I don’t have it all figured out. I’m just somebody who’s been through it. I made this page because I know how long a night can get.</p>
-
-    <!-- EDIT: Paragraph 2. The troubles and fears you were carrying. -->
-    <p>I’ve had troubles I couldn’t fix and fears I didn’t say out loud. For a good while I tried to carry them by myself, and I told people I was fine.</p>
-
-    <!-- EDIT: Paragraph 3. What changed, and what held you up. -->
-    <p>What changed wasn’t everything around me. It was where I went with it. I quit pretending, I told God the truth, and I found out He could handle it. The verses on this page are ones I lean on.</p>
-
-    <!-- EDIT: Paragraph 4. Why you built this. -->
-    <p>So I built this for hurting minds and doubtful minds: one place to find the Scriptures that help. God put it on my heart to give it the time and the effort, and to make it a link anyone could share.</p>
-
-    <!-- EDIT: Paragraph 5. Who it is for. -->
-    <p>You won’t find any advertising here. I have several businesses and could have put them on this page, but that’s not what it’s for. This was meant for God, and for you. I’m just a vessel for our Savior.</p>
-
-    <!-- EDIT: Paragraph 6. What you want the person reading this to know. -->
-    <p>I can’t promise you morning will fix it. I can tell you that you’re not the only one awake, and you’re not too far gone. Stay. Let somebody help you hold this.</p>
+    <p>I’m not a preacher, and I don’t have life all figured out. I’m just an ordinary man who has traveled a road with its share of struggles, setbacks, questions, and lessons.</p>
+    <p>I grew up knowing hard work, family, and church. But life doesn’t always unfold the way we imagine. I experienced hurt at a young age, spent years trying to find my own way, and learned that even when you know right from wrong, you can still lose your direction.</p>
+    <p>There were seasons when I carried more than I knew how to handle. I learned about responsibility, perseverance, business, and the weight that comes with trying to keep everything standing. I also learned that a person can look perfectly fine on the outside while fighting battles in their own mind.</p>
+    <p>Over the years, Scripture, faith, and the words we speak to ourselves became increasingly important to me. I began to understand that a thought can enter your mind without your permission, but what you choose to do with that thought matters. I learned to be more intentional about what I tell myself, what I believe, and where I turn when life gets heavy.</p>
+    <p>I haven’t done everything right. I’m still learning. But I’ve been blessed beyond what I can adequately explain, and somewhere along the way I felt called to give something back.</p>
+    <p>That’s why I built Under His Cover.</p>
+    <p>I wanted a place where somebody carrying fear, anxiety, doubt, grief, or simply the weight of everyday life could find Scripture, encouragement, prayer, and something positive to hold on to. A place where the door was always open and nobody had to give anything in return.</p>
+    <p>You won’t find advertising here. I have other businesses and could have used this space to promote them, but that isn’t why I built it. There are no products to sell, no memberships, and no price of admission.</p>
+    <p>This was meant for God, and for you. I’m just a vessel for our Savior.</p>
+    <p>There’s something I’ve come to believe: when life has carried you through enough seasons, you begin to understand the importance of reaching back for the next person.</p>
+    <p>If something here helps you, share it. If a Scripture speaks to you, carry it with you. And if you find yourself struggling tonight, remember that you are not alone, you are not forgotten, and you are never beyond the reach of God’s love.</p>
+    <p>Stay awhile. There’s room for you here.</p>
 
     <!-- END EDIT: My Story -->
     <p class="more"><a class="line-btn" href="/my-story">Open the My Story page</a></p>
@@ -1209,6 +1212,13 @@
     <button type="button" class="solid-btn" id="install-close">Done</button>
   </div>
 </dialog>
+
+<!-- A song that is still going, on any page but Music: pause it, or put it away (songs.js) -->
+<div class="now-bar" id="now-playing" role="group" aria-label="Now playing" hidden>
+  <button type="button" id="now-toggle" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.500v15l12.500-7.500z"/><path class="i-pause" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg></button>
+  <a href="/music" id="now-name"></a>
+  <button type="button" id="now-close" aria-label="Stop the song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
 
 <div class="floating js-only" id="floating">
   <button type="button" class="share-btn" id="share-page" data-share="" aria-label="Share this page">

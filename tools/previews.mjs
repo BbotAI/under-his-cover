@@ -17,6 +17,7 @@ export const previews = {
   series: 'A walk through Psalm 91, one post at a time. Start with whichever part sounds like your week.',
   'follow-the-light': 'Watch the lights and tap them back. A quiet little game for a loud mind. See if you can beat my time.',
   'verse-games': 'Can you finish the verse? Ten questions, no clock, and every answer is worth reading twice.',
+  music: 'Put on a song and rest a while. Here’s some music for a weary heart, free to listen to any time.',
   'my-story': 'Hi, I’m Kaleb. This is why I made this place, and who I made it for.',
   'next-step': 'Not sure what to do now? Pick one small thing. Read a chapter, say a prayer, or find a church.'
 };

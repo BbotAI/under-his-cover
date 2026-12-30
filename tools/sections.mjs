@@ -1,3 +1,4 @@
+import { songs } from './songs.mjs';
 // The words on the other pages. Each one starts with its card from the home page,
 // then adds what is written here. v('Ref') puts in the verse from verses.json.
 export const sections = ({ v, passage, hold, pray, steps, breathe }) => [
@@ -363,19 +364,53 @@ export const sections = ({ v, passage, hold, pray, steps, breathe }) => [
   related: ['follow-the-light', 'affirmations', 'good-morning']
 },
 {
+  slug: 'music', name: 'Music', hue: 'violet', kind: 'WebPage',
+  h1: 'Songs to Rest In', art: 'Songs to Rest In',
+  title: 'Songs to Rest In: Free Christian Music from Under His Cover',
+  desc: 'Free songs of comfort and Scripture for a weary heart. Press play and rest, or keep listening while you read. No sign-up, no ads.',
+  intro: [
+    'Welcome in. Put on a song, set the phone down, and let somebody else carry the words for a few minutes.',
+    'Nothing plays until you tap it. You can keep listening while you read other pages, and pause any time. More songs are coming.'
+  ],
+  body: [
+    ...songs.map((song) => ({ id: song.id, hue: song.hue, h2: song.name, html: `
+      <div class="song">
+        <img class="cover" src="${song.cover || 'assets/icon-192.png'}" width="288" height="288" alt="" loading="lazy">
+        <p>${song.about} <span class="song-length">${song.length}</span></p>
+      </div>
+      <div class="share-row js-only">
+        <button type="button" class="solid-btn song-play" data-song="${song.id}" data-name="${song.name}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.500v15l12.500-7.500z"/><path class="i-pause" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg><span data-word>Play the song</span></button>
+        <button type="button" class="line-btn" data-share="/music#${song.id}" data-text="I thought you might like this song, “${song.name}.”">Send this song</button>
+      </div>
+      <div class="song-bar js-only" data-seek="${song.id}" hidden><input type="range" min="0" max="100" value="0" aria-label="Place in the song"><span></span></div>
+      <noscript><p><a href="assets/songs/${song.id}.mp3">Listen to ${song.name}</a></p></noscript>
+      ${v(song.verse)}${song.link ? `
+      <p><a class="more-link" href="${song.link[0]}">${song.link[1]}</a></p>` : ''}` })),
+    { id: 'why-songs', hue: 'blue', h2: 'Songs Around You', html: `
+      ${v('Psalm 32:7', 'David called God his hiding place, and he said there was singing there. If you’re hiding from a hard day, this is a good place to do it.')}` }
+  ],
+  related: ['good-morning', 'psalm-91', 'take-a-breath']
+},
+{
   slug: 'my-story', name: 'My Story', hue: 'rose', card: 'my-story', kind: 'ProfilePage',
   h1: 'My Story', art: 'My Story',
   title: 'My Story: Why Kaleb Made This Site',
   desc: 'Who made Under His Cover, and why. Kaleb on troubles he couldn’t fix, telling God the truth, and building a quiet place for hurting minds.',
   body: [
     { id: 'why-its-free', hue: 'gold', h2: 'What This Site Is', html: `
-      ${v('2 Corinthians 1:3-4', 'Comfort is meant to be passed along. That’s what this site is for.')}
+      ${v('2 Corinthians 1:3-4')}
+      <p>Comfort is meant to be passed along. That’s what this site is for.</p>
+      <p>Under His Cover is a place to find Scripture, encouragement, prayer, and reminders of the strength that comes from keeping your mind grounded in God’s Word.</p>
       <ul class="plain">
-        <li><b>It’s free, all of it.</b> Nothing is for sale, and nobody will ask you for money.</li>
-        <li><b>It’s private.</b> No ads, no sign-ups, no tracking.</li>
-        <li><b>It’s King James Scripture.</b> Every verse was checked against two copies of the KJV. The words around the verses are just a person talking.</li>
-        <li><b>It isn’t a counselor or a doctor.</b> If you need one, please get one. If it’s urgent, tap In Danger Now at the top of any page.</li>
-      </ul>` }
+        <li><b>It’s free. All of it.</b> Nothing is for sale, and nobody will ask you for money.</li>
+        <li><b>It’s private.</b> No advertising, no sign-ups, and no tracking.</li>
+        <li><b>It’s built around Scripture.</b> The verses are King James Version, checked against two copies of the KJV. The words and explanations surrounding them are simply one person’s effort to share what those Scriptures mean to him.</li>
+        <li><b>It’s a place to grow.</b> You’ll find daily encouragement, Scripture-based activities and games, affirmations, prayers, and series designed to help you spend time with God’s Word.</li>
+        <li><b>It’s yours to share.</b> Every page has its own sharing link. If something here speaks to you, pass it along to somebody who might need it.</li>
+        <li><b>It’s not a substitute for professional help.</b> This site isn’t a counselor, doctor, or emergency service. If you need professional help, please reach out and get it. If you’re in immediate danger, tap In Danger Now at the top of any page.</li>
+      </ul>
+      <p>There is no membership, no obligation, and no expectation.</p>
+      <p>Come as you are. Stay as long as you like. Take what encourages you, and share it with someone else.</p>` }
   ],
   related: ['salvation', 'series', 'next-step']
 },

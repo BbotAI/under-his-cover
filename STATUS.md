@@ -39,13 +39,14 @@ git clone https://github.com/BbotAI/under-his-cover.git
 ## Done and live
 
 - Home page with every card, crisis buttons, Take a Breath, menu, floating share and back-to-top buttons
-- The home page opens with three cards: Welcome, You’re Not Here by Accident, Take a Breath Before You Begin
+- The home page opens with five cards: Welcome, Let a Song Show You Around, You’re Not Here by Accident, Take a Breath Before You Begin, Reach Back for the Next One
 - Good Morning card and page: 90 messages with verses and prayers. A new one shows at 4 AM Eastern, the same moment for everybody (`TURNS` in `script.js`), then they start over after 90. No server
 - A glowing coffee cup in the top bar of every page opens the Good Morning page. The glow pulses only when Movement is on
-- Songs: a music note in the top bar of every page opens three songs. Nothing plays until somebody taps. The song carries on to the next page where the phone allows it; iPhones may ask for one more tap
+- Music page (`/music`): three songs, more to come (`tools/songs.mjs`). The music note in the top bar opens it. Nothing plays until somebody taps. On other pages a small bar at the bottom pauses the song or puts it away; iPhones may ask for a tap on each new page
 - “Let a Song Show You Around,” the second card on the home page: the app’s own song plays, and links light up in time with the words (`data-at` seconds in `index.html`)
+- “Reach Back for the Next One,” the last welcome card, plus My Story and What This Site Is, in Kaleb’s own words (December 30)
 - Each page has its own friendly words for shared links (`tools/previews.mjs`)
-- 18 full pages: Take a Breath, Good Morning, seven topics, Affirmations (See It, Believe It, Build It), Armor of God, Salvation, Psalm 91, The Series, Follow the Light, Verse Games, My Story, Next Step
+- 19 full pages: Take a Breath, Good Morning, seven topics, Affirmations (See It, Believe It, Build It), Armor of God, Salvation, Psalm 91, The Series, Follow the Light, Verse Games, Music, My Story, Next Step
 - Three quiet games: Follow the Light (Easy, Medium, Hard, with best times), Know the Verse, Missing Word. Best scores stay on the visitor’s phone, by Kaleb’s choice: no scoreboard, no names. Score links carry the time to beat
 - Each page has its own title, description, search markup, share picture, and the setting that lets Google Discover show a large picture
 - No dates on any page or in the search markup; the byline is just “By Kaleb”
@@ -72,7 +73,7 @@ Nothing in `tools/` is part of the website. Needs Node, Microsoft Edge, and ffmp
 cd tools
 npm install
 node icons.mjs    # after a visual change: redraws icons and app screenshots
-node build.mjs    # rebuilds the 18 pages, daily.js and verses.js
+node build.mjs    # rebuilds the 19 pages, daily.js and verses.js
 node test.mjs     # must end with ALL PASS
 node test-pages.mjs   # must end with ALL PASS
 ```

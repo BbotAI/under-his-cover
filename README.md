@@ -28,7 +28,7 @@ Parts without a link show as "Coming." For a new series, copy a whole `{ ... }` 
 
 ## Songs
 
-The songs are in `assets/songs/` (MP3, 128 kbps). To swap one, replace the file and keep the name. To add one, copy a `data-song` button in the Songs part of `index.html`; its `data-song` is the file name without `.mp3`. Then run `node build.mjs` in `tools/`.
+The Music page (`/music`) is made from the list in `tools/songs.mjs`. To add a song, put the MP3 in `assets/songs/`, copy a block in that list, and run `node build.mjs` in `tools/`. The name of the file and the `id` in the list have to match.
 
 The app song's card lights up its links as the song plays. `data-at` on each link is the second it lights up.
 
@@ -44,9 +44,9 @@ git push
 
 ## The pages
 
-`index.html` is the home page. These 18 pages are made from it:
+`index.html` is the home page. These 19 pages are made from it:
 
-`/take-a-breath` `/good-morning` `/fear` `/anxiety` `/grief` `/money` `/addiction` `/loneliness` `/failure` `/affirmations` `/armor-of-god` `/salvation` `/psalm-91` `/series` `/follow-the-light` `/verse-games` `/my-story` `/next-step`
+`/take-a-breath` `/good-morning` `/fear` `/anxiety` `/grief` `/money` `/addiction` `/loneliness` `/failure` `/affirmations` `/armor-of-god` `/salvation` `/psalm-91` `/series` `/follow-the-light` `/verse-games` `/music` `/my-story` `/next-step`
 
 Don't edit those `.html` files by hand, because the next build replaces them. Instead:
 

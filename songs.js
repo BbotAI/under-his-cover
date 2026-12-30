@@ -1,5 +1,5 @@
 /* Songs. Nothing plays until somebody taps one.
-   The songs themselves are in assets/songs, and their buttons are in index.html. */
+   The songs themselves are in assets/songs. The Music page's list is tools/songs.mjs. */
 (() => {
   'use strict';
 
@@ -10,22 +10,31 @@
   const say = (detail) => dispatchEvent(new CustomEvent('uhc-say', { detail }));
 
   document.addEventListener('DOMContentLoaded', () => {
+    const $ = (selector) => document.querySelector(selector);
     const $$ = (selector) => [...document.querySelectorAll(selector)];
-    const opener = document.getElementById('songs-btn');
-    const drawer = document.getElementById('songs');
+    const note = $('#songs-btn');
+    const nowBar = $('#now-playing');
+    const nowToggle = $('#now-toggle');
+    const musicPage = location.pathname.replace(/\.html$/, '').endsWith('/music');
     const bars = $$('.song-bar');
     const stops = $$('.tour [data-at]');
     const audio = new Audio();
     audio.preload = 'none';
     let song = '';       // the one that is loaded
+    let name = '';
+    let cardInView = false;
     let resumeAt = 0;    // where to pick up, until the song has loaded that far
     let leaving = false; // true while going to another page
 
     /* ---------- Show what is happening ---------- */
     const show = () => {
       const playing = !audio.paused;
-      opener.classList.toggle('on', playing);
-      opener.setAttribute('aria-label', playing ? 'Songs, playing now' : 'Songs');
+      note.classList.toggle('on', playing);
+      note.setAttribute('aria-label', playing ? 'Music, playing now' : 'Music');
+      nowBar.hidden = !song || musicPage || (cardInView && song === 'under-his-cover');
+      $('#now-name').textContent = name;
+      nowToggle.classList.toggle('playing-now', playing);
+      nowToggle.setAttribute('aria-label', playing ? 'Pause' : 'Play');
       $$('[data-song]').forEach((button) => {
         const mine = button.dataset.song === song;
         button.classList.toggle('current', mine);
@@ -51,22 +60,22 @@
         ? stops.filter((stop) => +stop.dataset.at <= time).pop() : null;
       stops.forEach((stop) => stop.classList.toggle('now-singing', stop === singing));
     };
-    const save = () => { if (song && !leaving) write({ song, time: resumeAt || audio.currentTime, playing: !audio.paused }); };
+    const save = () => { if (song && !leaving) write({ song, name, time: resumeAt || audio.currentTime, playing: !audio.paused }); };
 
     /* ---------- Play ---------- */
-    const load = (id, time = 0) => {
+    const load = (id, title, time = 0) => {
       song = id;
+      name = title;
       resumeAt = time;
       audio.src = `assets/songs/${id}.mp3`;
       if (!('mediaSession' in navigator)) return;
-      const { name } = document.querySelector(`#songs [data-song="${id}"]`).dataset;
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: name, artist: 'Under His Cover',
+        title, artist: 'Under His Cover',
         artwork: [{ src: 'assets/icon-512.png', sizes: '512x512', type: 'image/png' }]
       });
     };
-    const play = (id) => {
-      if (id !== song || audio.error) load(id, id === song ? resumeAt || audio.currentTime : 0);
+    const play = (id, title = name) => {
+      if (id !== song || audio.error) load(id, title, id === song ? resumeAt || audio.currentTime : 0);
       audio.play().catch((error) => {
         if (error.name !== 'AbortError') say('That song couldn’t load. Check your signal and try again.');
         show();
@@ -74,7 +83,7 @@
     };
 
     $$('[data-song]').forEach((button) => button.addEventListener('click', () => {
-      if (button.dataset.song === song && !audio.paused) audio.pause(); else play(button.dataset.song);
+      if (button.dataset.song === song && !audio.paused) audio.pause(); else play(button.dataset.song, button.dataset.name);
     }));
     bars.forEach((bar) => bar.querySelector('input').addEventListener('input', (event) => {
       audio.currentTime = +event.target.value;
@@ -91,12 +100,12 @@
     /* ---------- Keep going from page to page ---------- */
     const pickUp = () => {
       const last = read();
-      if (!last || !document.querySelector(`#songs [data-song="${CSS.escape(String(last.song))}"]`)) return;
-      load(last.song, +last.time || 0);
+      if (!last || !/^[a-z0-9-]+$/.test(last.song)) return;
+      load(last.song, String(last.name), +last.time || 0);
       if (!last.playing) { show(); return; }
       // Some phones, iPhones most of all, want a fresh tap on every page.
       audio.play().catch((error) => {
-        if (error.name === 'NotAllowedError') say('Tap the music note to keep listening.');
+        if (error.name === 'NotAllowedError') say(musicPage ? 'Tap Keep playing to go on listening.' : 'Tap play to keep listening.');
         save();
         show();
       });
@@ -109,17 +118,17 @@
     });
     pickUp();
 
-    /* ---------- The drawer ---------- */
-    const toggle = (open) => {
-      drawer.hidden = !open;
-      opener.setAttribute('aria-expanded', String(open));
-    };
-    opener.addEventListener('click', () => toggle(drawer.hidden));
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !drawer.hidden) { toggle(false); opener.focus(); }
+    /* ---------- The small bar at the bottom, so a song can be paused from any page ---------- */
+    nowToggle.addEventListener('click', () => { if (audio.paused) play(song); else audio.pause(); });
+    $('#now-close').addEventListener('click', () => {
+      audio.pause();
+      song = '';
+      resumeAt = 0;
+      write(null);
+      show();
     });
-    document.addEventListener('pointerdown', (event) => {
-      if (!drawer.hidden && !event.target.closest('.music')) toggle(false);
-    });
+    // On the home page the song's own card has a pause button, so the bar waits until it's out of sight.
+    const card = $('#app-song');
+    if (card) new IntersectionObserver(([entry]) => { cardInView = entry.isIntersecting; show(); }).observe(card);
   });
 })();
