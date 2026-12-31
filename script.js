@@ -232,8 +232,20 @@
       }));
     };
     show();
+
+    // Today's date and the time, always Central, wherever the visitor is.
+    const central = (options) => new Date().toLocaleString('en-US', { timeZone: 'America/Chicago', ...options });
+    let clock;
+    const tick = () => {
+      $('#daily-date').textContent = central({ weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+      $('#daily-time').textContent = central({ hour: 'numeric', minute: '2-digit' }) + ' Central Time';
+      clearTimeout(clock);
+      clock = setTimeout(tick, 60000 - (Date.now() % 60000) + 50); // again when the minute turns
+    };
+    tick();
+
     // Left open overnight? Change it when they come back.
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) show(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { show(); tick(); } });
 
     return {
       message: () => `☕ Good Morning!\n\n${entry.word}\n\n“${entry.verse}”\n${entry.ref} KJV\n\n🙏 ${entry.prayer}\n\nhttps://underhiscover.com/good-morning`

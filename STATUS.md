@@ -41,6 +41,7 @@ git clone https://github.com/BbotAI/under-his-cover.git
 - Home page with every card, crisis buttons, Take a Breath, menu, floating share and back-to-top buttons
 - The home page opens with five cards: Welcome, Let a Song Show You Around, You’re Not Here by Accident, Take a Breath Before You Begin, Reach Back for the Next One
 - Good Morning card and page: 90 messages with verses and prayers. A new one shows at 4 AM Eastern, the same moment for everybody (`TURNS` in `script.js`), then they start over after 90. No server
+- Under the Good Morning title: today’s date and the time, always Central (`America/Chicago` in `script.js`), wherever the visitor is
 - A glowing coffee cup in the top bar of every page opens the Good Morning page. The glow pulses only when Movement is on
 - Music page (`/music`): ten songs, no more for now (how to add one is in `README.md`), in Kaleb’s order: hurting, resting, strong, helping the next one (`tools/songs.mjs`). The music note in the top bar opens it. Nothing plays until somebody taps. On other pages a small bar at the bottom pauses the song or puts it away; iPhones may ask for a tap on each new page
 - A 91 button in the top bar opens The Whole Psalm card, where the whole psalm can be played out loud. On screens 352 pixels wide or less the button is hidden; Psalm 91 is still in the menu
@@ -54,13 +55,13 @@ git clone https://github.com/BbotAI/under-his-cover.git
 - Falling Words: the one with a clock. Ten levels, three misses, pause button. With Movement off the words hold still and a countdown shows
 - Follow the Light: Easy, Medium, Hard, with best times. Best scores stay on the visitor’s phone, by Kaleb’s choice: no scoreboard, no names. Score links carry the time to beat
 - Each page has its own title, description, search markup, share picture, and the setting that lets Google Discover show a large picture
-- No dates on any page or in the search markup; the byline is just “By Kaleb”
+- No posted dates on any page (the Good Morning card shows only today’s date) or in the search markup; the byline is just “By Kaleb”
 - Works with no signal, opens dark, can be added to a phone's home screen
 - Google Search Console: verified, sitemap submitted
 
 ## Waiting on
 
-- [ ] Facebook links for Psalm 91 Parts 2 to 8, as each one is posted (goes in `series.js`)
+- [ ] Facebook links for Psalm 91 Parts 3 to 8, as each one is posted (goes in `series.js`)
 - [ ] Kaleb: request indexing for the new pages in Search Console, a few a day
 - [ ] Kaleb: download the Commercial License PDF from SongGenerator.io (yearly plan) and keep it. Their license page, read December 30, 2026, gives paid subscribers ownership and the right to share the songs
 - [ ] Kaleb: send “Clean Mind, Strong Mind.” It goes right after There Is Room. No hurry. The picture “The Secret Place” isn't used yet either

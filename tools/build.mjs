@@ -12,7 +12,7 @@ import { psalm, armor } from './psalm-armor.mjs';
 import { bible, nearBooks } from './bible.mjs';
 
 const SITE = 'https://underhiscover.com';
-const UPDATED = '2026-12-30'; // only the sitemap uses this. No dates show on the pages or in search
+const UPDATED = '2026-12-31'; // only the sitemap uses this. No dates show on the pages or in search
 const home = fs.readFileSync('../index.html', 'utf8').replace(/\r\n/g, '\n');
 const verses = JSON.parse(fs.readFileSync('verses.json', 'utf8'));
 

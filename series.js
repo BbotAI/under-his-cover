@@ -13,7 +13,7 @@ window.SERIES = [
     intro: 'https://www.facebook.com/share/p/1AHctcLo45/',
     parts: [
       { title: 'The Secret Place', link: 'https://www.facebook.com/share/p/1A8Aco1KK2/' },
-      { title: 'The Snare', link: '' },
+      { title: 'The Snare', link: 'https://www.facebook.com/share/p/1AZebD6biX/' },
       { title: 'The Terror by Night', link: '' },
       { title: 'A Thousand Shall Fall', link: '' },
       { title: 'Make Him Your Habitation', link: '' },

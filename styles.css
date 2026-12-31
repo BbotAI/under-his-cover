@@ -291,6 +291,9 @@ section:not(.hero) > * + h3 { margin-top: 2.5rem; }
 /* ---------- Good Morning ---------- */
 .cup { font-size: 2.75rem; line-height: 1; }
 #good-morning .cup + * { margin-top: .625rem; }
+.daily-now { min-height: 3.2em; font-size: 1.125rem; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.daily-now span { display: block; }
+#daily-date { color: var(--hue); font-weight: 700; }
 .daily-word { font: 400 1.5rem/1.45 var(--serif); text-wrap: pretty; }
 #good-morning .fb-btn, .share-row .fb-btn { min-height: 3rem; margin: 0; padding: .5rem 1.25rem; font-size: 1.0625rem; }
 
