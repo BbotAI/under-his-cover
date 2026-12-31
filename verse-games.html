@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bible Verse Games: Know the Verse and Missing Word (KJV)</title>
-<meta name="description" content="Two free King James Bible verse games. Pick how a verse ends or where it’s found, or fill in the missing word. Ten questions a round, no sign-up.">
+<title>Bible Verse Games: Psalm 91, Armor of God, Whole Bible (KJV)</title>
+<meta name="description" content="Five free King James Bible verse games: Know the Verse, Missing Word, Psalm 91, the Armor of God, and the Whole Bible. Ten questions a round, no sign-up.">
 <meta name="robots" content="max-image-preview:large">
 <meta name="author" content="Kaleb">
 <meta name="theme-color" content="#1a2740">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Under His Cover">
 <meta property="og:title" content="Verse Games">
-<meta property="og:description" content="Can you finish the verse? Ten questions, no clock, and every answer is worth reading twice.">
+<meta property="og:description" content="Psalm 91, the Armor of God, or the whole Bible. Ten questions, no clock. See how many verses you know.">
 <meta property="og:url" content="https://underhiscover.com/verse-games">
 <meta property="og:image" content="https://underhiscover.com/assets/share/verse-games.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -54,7 +54,7 @@
    "@id": "https://underhiscover.com/verse-games#webpage",
    "url": "https://underhiscover.com/verse-games",
    "name": "Verse Games",
-   "description": "Two free King James Bible verse games. Pick how a verse ends or where it’s found, or fill in the missing word. Ten questions a round, no sign-up.",
+   "description": "Five free King James Bible verse games: Know the Verse, Missing Word, Psalm 91, the Armor of God, and the Whole Bible. Ten questions a round, no sign-up.",
    "inLanguage": "en-US",
    "isPartOf": {
     "@id": "https://underhiscover.com/#website"
@@ -108,6 +108,7 @@
 <script src="script.js"></script>
 <script src="songs.js"></script>
 <script src="verses.js"></script>
+<script src="bible.js"></script>
 <script src="games.js"></script>
 </head>
 <body>
@@ -192,7 +193,9 @@
         <li><a class="hue-gold" href="/salvation"><b>How to Find Salvation</b><span>The most important page here</span></a></li>
         <li><a class="hue-violet" href="/psalm-91"><b>Psalm 91</b><span>The psalm this site is named for</span></a></li>
         <li><a class="hue-coral" href="/follow-the-light"><b>Follow the Light</b><span>A quiet game with four lights</span></a></li>
-        <li><a class="hue-green" href="/verse-games" aria-current="page"><b>Verse Games</b><span>Know the Verse and Missing Word</span></a></li>
+        <li><a class="hue-green" href="/verse-games" aria-current="page"><b>Verse Games</b><span>Psalm 91, the Armor, the Whole Bible</span></a></li>
+        <li><a class="hue-gold" href="/steps-to-the-gate"><b>Steps to the Gate</b><span>A verse for every step up</span></a></li>
+        <li><a class="hue-violet" href="/falling-words"><b>Falling Words</b><span>Beat the clock, ten levels</span></a></li>
         <li><a class="hue-rose" href="/my-story"><b>My Story</b><span>Who made this, and why</span></a></li>
         <li><a class="hue-teal" href="/next-step"><b>Next Step</b><span>Read John, pray, find a church</span></a></li>
       </ul>
@@ -206,17 +209,20 @@
   <article>
     <section class="page-top">
       <h1>Verse Games</h1>
-      <p class="intro">Two games to help good words stick.</p>
+      <p class="intro">Five games to help good words stick.</p>
       <div class="arcade js-only" id="verses">
         <div class="levels two" role="group" aria-label="Game">
           <button type="button" data-game="know">Know the Verse <span></span></button>
           <button type="button" data-game="word">Missing Word <span></span></button>
+          <button type="button" data-game="psalm">Psalm 91 <span></span></button>
+          <button type="button" data-game="armor">Armor of God <span></span></button>
+          <button type="button" data-game="bible">The Whole Bible <span></span></button>
         </div>
         <div id="verse-ready">
           <p class="game-say" id="verse-say" aria-live="polite"></p>
           <button type="button" class="game-btn" id="verse-start">Start</button>
         </div>
-        <div id="verse-ask" hidden>
+        <div id="verse-ask" class="asking" hidden>
           <p class="game-line"><span id="verse-count"></span> <span id="verse-score"></span></p>
           <h2 id="verse-title" tabindex="-1">Question</h2>
           <blockquote><p id="verse-text"></p></blockquote>
@@ -230,7 +236,7 @@
           </div>
         </div>
         <div id="verse-done" hidden>
-          <h2 id="verse-result" tabindex="-1">Your score</h2>
+          <h2 class="game-result" id="verse-result" tabindex="-1">Your score</h2>
           <p class="game-say" id="verse-note"></p>
           <div class="game-row">
             <button type="button" class="game-btn" id="verse-share" data-share="/verse-games">Share my score</button>
@@ -260,16 +266,29 @@
       <ul class="plain">
         <li><b>Know the Verse:</b> pick how a verse ends, or where it’s found in the Bible.</li>
         <li><b>Missing Word:</b> one word is left out. Pick the one that belongs.</li>
+        <li><b>Psalm 91:</b> all sixteen verses. Missing words, endings, and what comes next. <a href="/psalm-91#psalm">Read or listen to it first</a> if you like.</li>
+        <li><b>Armor of God:</b> Ephesians 6, what each piece is for, and other verses about the battle. <a href="/armor-of-god">Look over the armor</a>.</li>
+        <li><b>The Whole Bible:</b> verses from every one of the 66 books, Genesis to Revelation. This is the hard one.</li>
         <li><b>Take your time.</b> There’s no clock. A wrong answer shows you the right one, and you can read it again at the end.</li>
+        <li><b>New questions every time.</b> You’ll see them all before any come around again.</li>
         <li><b>Your best scores stay on your phone.</b> Nobody else sees them unless you share.</li>
       </ul>
+    </section>
+    <section id="more-games" class="hue-coral">
+      <h2>Two More to Try</h2>
+      <h3>Steps to the Gate</h3>
+      <p>Twelve steps up to a golden gate. The verses get harder as you climb.</p>
+      <p><a class="line-btn" href="/steps-to-the-gate">Climb the steps</a></p>
+      <h3>Falling Words</h3>
+      <p>This one has a clock. Catch the right word before it lands, a little faster every level.</p>
+      <p><a class="line-btn" href="/falling-words">Play Falling Words</a></p>
     </section>
   </article>
 
   <aside class="related" aria-label="More pages">
     <h2>Where to next?</h2>
-    <ul><li><a class="hue-coral" href="/follow-the-light"><b>Follow the Light</b></a></li><li><a class="hue-green" href="/affirmations"><b>Affirmations</b></a></li><li><a class="hue-gold" href="/good-morning"><b>Good Morning</b></a></li><li><a href="/"><b>Home</b></a></li></ul>
-    <div class="share-row js-only"><button type="button" class="solid-btn" data-share="">Send this page to someone</button><a class="fb-btn" data-post="How well do you know your Bible verses? Ten questions, no clock. Tell me how you did." href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Funderhiscover.com%2Fverse-games" target="_blank" rel="noopener">Post to Facebook</a></div>
+    <ul><li><a class="hue-gold" href="/steps-to-the-gate"><b>Steps to the Gate</b></a></li><li><a class="hue-violet" href="/falling-words"><b>Falling Words</b></a></li><li><a class="hue-violet" href="/psalm-91"><b>Psalm 91</b></a></li><li><a class="hue-steel" href="/armor-of-god"><b>The Armor of God</b></a></li><li><a href="/"><b>Home</b></a></li></ul>
+    <div class="share-row js-only"><button type="button" class="solid-btn" data-share="">Send this page to someone</button><a class="fb-btn" data-post="How well do you know your Bible verses? There’s one for Psalm 91, one for the Armor of God, and one for the whole Bible. Ten questions, no clock. Tell me how you did." href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Funderhiscover.com%2Fverse-games" target="_blank" rel="noopener">Post to Facebook</a></div>
     <p class="note js-only">Post to Facebook copies a message first. When Facebook opens, press and hold in the post and tap Paste.</p>
   </aside>
 

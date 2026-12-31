@@ -1,8 +1,8 @@
 /* Keeps a copy of the page so it opens with no signal.
    Always tries the network first, so changes to the site show up right away. */
 const CACHE = 'under-his-cover';
-const PAGES = ['take-a-breath', 'good-morning', 'fear', 'anxiety', 'grief', 'money', 'addiction', 'loneliness', 'failure', 'affirmations', 'armor-of-god', 'salvation', 'psalm-91', 'series', 'follow-the-light', 'verse-games', 'music', 'my-story', 'next-step'];
-const FILES = ['./', ...PAGES, 'styles.css', 'script.js', 'series.js', 'daily.js', 'verses.js', 'games.js', 'songs.js', 'manifest.webmanifest', 'assets/newsreader.woff2', 'assets/kaleb.jpg', 'assets/covers/under-his-cover.jpg', 'favicon.ico', 'assets/icon-96.png', 'assets/icon-192.png'];
+const PAGES = ['take-a-breath', 'good-morning', 'fear', 'anxiety', 'grief', 'money', 'addiction', 'loneliness', 'failure', 'affirmations', 'armor-of-god', 'salvation', 'psalm-91', 'series', 'follow-the-light', 'verse-games', 'steps-to-the-gate', 'falling-words', 'music', 'my-story', 'next-step'];
+const FILES = ['./', ...PAGES, 'styles.css', 'script.js', 'series.js', 'daily.js', 'verses.js', 'bible.js', 'games.js', 'songs.js', 'manifest.webmanifest', 'assets/newsreader.woff2', 'assets/kaleb.jpg', 'assets/covers/under-his-cover.jpg', 'favicon.ico', 'assets/icon-96.png', 'assets/icon-192.png'];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

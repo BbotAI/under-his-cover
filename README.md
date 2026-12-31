@@ -48,9 +48,9 @@ git push
 
 ## The pages
 
-`index.html` is the home page. These 19 pages are made from it:
+`index.html` is the home page. These 21 pages are made from it:
 
-`/take-a-breath` `/good-morning` `/fear` `/anxiety` `/grief` `/money` `/addiction` `/loneliness` `/failure` `/affirmations` `/armor-of-god` `/salvation` `/psalm-91` `/series` `/follow-the-light` `/verse-games` `/music` `/my-story` `/next-step`
+`/take-a-breath` `/good-morning` `/fear` `/anxiety` `/grief` `/money` `/addiction` `/loneliness` `/failure` `/affirmations` `/armor-of-god` `/salvation` `/psalm-91` `/series` `/follow-the-light` `/verse-games` `/steps-to-the-gate` `/falling-words` `/music` `/my-story` `/next-step`
 
 Don't edit those `.html` files by hand, because the next build replaces them. Instead:
 
@@ -60,7 +60,10 @@ Don't edit those `.html` files by hand, because the next build replaces them. In
 | Extra words on the seven topic pages | `tools/topics.mjs` |
 | Extra words on the other pages | `tools/sections.mjs` |
 | The 90 Good Morning messages and prayers | `tools/daily.mjs` |
-| The 90 verses in the verse games, with the missing words | `tools/games.mjs` |
+| The 90 verses in Know the Verse and Missing Word | `tools/games.mjs` |
+| The Psalm 91 and Armor of God questions | `tools/psalm-armor.mjs` |
+| The verses in The Whole Bible, from all 66 books | `tools/bible.mjs` |
+| The songs and their order | `tools/songs.mjs` (steps below) |
 | The words under the picture when a page is shared | `tools/previews.mjs` |
 | The last-changed date in `sitemap.xml` (no dates show on the pages) | `UPDATED` in `tools/build.mjs` |
 
@@ -77,6 +80,18 @@ Scripture is named by reference and filled in from `tools/verses.json`, which ho
 
 Old links such as `/#grief` still open that card on the home page.
 
+## Adding a song
+
+1. Make the MP3, named with small letters and dashes. This also strips anything hidden in the file:
+   `ffmpeg -i "song.mp3" -map 0:a -b:a 128k -map_metadata -1 assets/songs/a-new-song.mp3`
+2. Make the picture, 1120 by 630, with the same name:
+   `ffmpeg -i "picture.png" -vf "scale=1120:630:force_original_aspect_ratio=increase,crop=1120:630" -q:v 4 assets/covers/a-new-song.jpg`
+3. In `tools/songs.mjs`, copy a `{ ... }` block to its place in the order: hurting, resting, strong, helping the next one. Change the name, length, words, and verse. The verse has to be in `tools/verses.json`.
+4. In `tools/test.mjs`, update the number of songs, the order, and the lengths.
+5. Run `node build.mjs` and both tests, then publish.
+
+Songs and pictures are kept on people's phones for a week, so if you change one, give the file a new name.
+
 ## Files
 
 | File | What it is |
@@ -87,8 +102,8 @@ Old links such as `/#grief` still open that card on the home page.
 | `series.js` | The list of Facebook series posts |
 | `daily.js` | The Good Morning messages. Made by the build, so edit `tools/daily.mjs` instead |
 | `songs.js` | The songs: play, pause, keep the place from page to page, light up the app song's links |
-| `games.js` | Follow the Light, Know the Verse, and Missing Word. Best scores are kept in the browser only |
-| `verses.js` | The verses for the games. Made by the build, so edit `tools/games.mjs` instead |
+| `games.js` | Follow the Light, Verse Games, Steps to the Gate, and Falling Words. Best scores, the bells choice, and which questions have come around are kept in the browser only |
+| `verses.js`, `bible.js` | The questions for the games. Made by the build, so edit the lists in `tools/` instead |
 | `manifest.webmanifest`, `sw.js` | Make the page work as a home screen app, even with no signal |
 | `favicon.ico` | The small icon for browser tabs and search results |
 | `404.html` | Shown for a mistyped link |

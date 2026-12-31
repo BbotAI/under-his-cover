@@ -1,4 +1,5 @@
-// The verses in the two verse games. One line each:
+// Know the Verse and Missing Word: verses from around the site. (Psalm 91 and the armor have their own
+// lists in psalm-armor.mjs, and the whole Bible is in bible.mjs.) One line each:
 // reference | the word left out | three wrong words | where the ending starts
 // The verse itself comes from verses.json. The build stops if a word or an ending isn't in it.
 export const games = `
@@ -19,10 +20,10 @@ Isaiah 26:3 | peace | silence, health, weather | because he trusteth
 2 Corinthians 5:17 | creature | stranger, shepherd, soldier | old things are
 Isaiah 40:31 | eagles | sparrows, camels, bees | they shall run
 Romans 10:13 | saved | crowned, wealthy, surprised | shall be saved
-Psalm 91:4 | feathers | branches, garments, walls | his truth shall
-Ephesians 6:11 | armour | sandals, crown, coat | that ye may be able
-Ephesians 6:16 | shield | bow, ladder, lamp | wherewith ye shall
-Ephesians 6:17 | helmet | trumpet, robe, chariot | and the sword
+Isaiah 43:19 | desert | palace, harbour, market | I will even make
+Psalm 119:11 | hid | sold, painted, lost | that I might
+Psalm 121:2 | help | bread, song, gold | which made
+Proverbs 16:24 | honeycomb | orchard, evening, ornament | sweet to the
 John 8:32 | know | buy, forget, borrow | and the truth shall
 John 16:33 | overcome | painted, measured, forgotten | but be of good
 Psalm 28:7 | song | sword, silver, sandals | therefore my heart

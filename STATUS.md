@@ -42,14 +42,17 @@ git clone https://github.com/BbotAI/under-his-cover.git
 - The home page opens with five cards: Welcome, Let a Song Show You Around, You’re Not Here by Accident, Take a Breath Before You Begin, Reach Back for the Next One
 - Good Morning card and page: 90 messages with verses and prayers. A new one shows at 4 AM Eastern, the same moment for everybody (`TURNS` in `script.js`), then they start over after 90. No server
 - A glowing coffee cup in the top bar of every page opens the Good Morning page. The glow pulses only when Movement is on
-- Music page (`/music`): ten songs, more to come, in Kaleb’s order: hurting, resting, strong, helping the next one (`tools/songs.mjs`). The music note in the top bar opens it. Nothing plays until somebody taps. On other pages a small bar at the bottom pauses the song or puts it away; iPhones may ask for a tap on each new page
+- Music page (`/music`): ten songs, no more for now (how to add one is in `README.md`), in Kaleb’s order: hurting, resting, strong, helping the next one (`tools/songs.mjs`). The music note in the top bar opens it. Nothing plays until somebody taps. On other pages a small bar at the bottom pauses the song or puts it away; iPhones may ask for a tap on each new page
 - A 91 button in the top bar opens The Whole Psalm card, where the whole psalm can be played out loud. On screens 352 pixels wide or less the button is hidden; Psalm 91 is still in the menu
 - Post to Facebook on every page: copies a message written for that page (`tools/posts.mjs`), then opens Facebook to paste it. Facebook doesn't allow filling it in
 - “Let a Song Show You Around,” the second card on the home page: the app’s own song plays, and links light up in time with the words (`data-at` seconds in `index.html`)
 - “Reach Back for the Next One,” the last welcome card, plus My Story and What This Site Is, in Kaleb’s own words (December 30)
 - Each page has its own friendly words for shared links (`tools/previews.mjs`)
-- 19 full pages: Take a Breath, Good Morning, seven topics, Affirmations (See It, Believe It, Build It), Armor of God, Salvation, Psalm 91, The Series, Follow the Light, Verse Games, Music, My Story, Next Step
-- Three quiet games: Follow the Light (Easy, Medium, Hard, with best times), Know the Verse, Missing Word. Best scores stay on the visitor’s phone, by Kaleb’s choice: no scoreboard, no names. Score links carry the time to beat
+- 21 full pages: Take a Breath, Good Morning, seven topics, Affirmations (See It, Believe It, Build It), Armor of God, Salvation, Psalm 91, The Series, Follow the Light, Verse Games, Steps to the Gate, Falling Words, Music, My Story, Next Step
+- Verse Games, five kinds, ten questions a round, no clock: Know the Verse and Missing Word (90 verses from the site), Psalm 91 (all 16 verses), Armor of God (Ephesians 6 and other verses about the battle), and The Whole Bible (543 hand-picked verses from all 66 books). Every question comes around once before any repeat
+- Steps to the Gate: twelve steps, easy, medium, hard. A miss never drops anybody back. Bells and “Amazing Grace” are made by the browser, never over a song, and can be turned off. The page says plainly that nobody earns the real gate
+- Falling Words: the one with a clock. Ten levels, three misses, pause button. With Movement off the words hold still and a countdown shows
+- Follow the Light: Easy, Medium, Hard, with best times. Best scores stay on the visitor’s phone, by Kaleb’s choice: no scoreboard, no names. Score links carry the time to beat
 - Each page has its own title, description, search markup, share picture, and the setting that lets Google Discover show a large picture
 - No dates on any page or in the search markup; the byline is just “By Kaleb”
 - Works with no signal, opens dark, can be added to a phone's home screen
@@ -59,9 +62,8 @@ git clone https://github.com/BbotAI/under-his-cover.git
 
 - [ ] Facebook links for Psalm 91 Parts 2 to 8, as each one is posted (goes in `series.js`)
 - [ ] Kaleb: request indexing for the new pages in Search Console, a few a day
-- [ ] Kaleb: check that the SongGenerator.io plan allows using the songs on a public website
-- [ ] Kaleb: send “Clean Mind, Strong Mind.” It goes right after There Is Room. Also say what the picture “The Secret Place” is for
-- [ ] Kaleb: listen to “Cover Those Sins” at about 1:35. It sounds like “not puffed up but full of pride,” and 1 Corinthians 13:4 says charity is not puffed up
+- [ ] Kaleb: download the Commercial License PDF from SongGenerator.io (yearly plan) and keep it. Their license page, read December 30, 2026, gives paid subscribers ownership and the right to share the songs
+- [ ] Kaleb: send “Clean Mind, Strong Mind.” It goes right after There Is Room. No hurry. The picture “The Secret Place” isn't used yet either
 - [ ] Kaleb: read the new pages and change anything that doesn't sound right
 
 ## Ideas for later
@@ -77,7 +79,7 @@ Nothing in `tools/` is part of the website. Needs Node, Microsoft Edge, and ffmp
 cd tools
 npm install
 node icons.mjs    # after a visual change: redraws icons and app screenshots
-node build.mjs    # rebuilds the 19 pages, daily.js and verses.js
+node build.mjs    # rebuilds the 21 pages, daily.js, verses.js and bible.js
 node test.mjs     # must end with ALL PASS
 node test-pages.mjs   # must end with ALL PASS
 ```
@@ -89,4 +91,4 @@ Then commit and push, and publish with the Cloudflare connector:
 3. `POST /accounts/{account}/pages/projects/under-his-cover/deployments` as FormData: `manifest`, `branch=main`, `commit_hash`, `commit_message`, `commit_dirty=false`, and `_headers` as a file.
 4. Wait until the live files match the commit, then run both tests again with `https://underhiscover.com/` at the end.
 
-Rules: KJV only, checked against `tools/verses.json`. No trackers, ads, or cookies. No sound until somebody taps play. Free services only. Always opens dark. Kaleb’s first name only on the site. Never commit a password, token, or private email.
+Rules: KJV only, checked against `tools/verses.json`. No trackers, ads, or cookies. No sound until somebody taps play or starts Steps to the Gate. Free services only. Always opens dark. Kaleb’s first name only on the site. Never commit a password, token, or private email.

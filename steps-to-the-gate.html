@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<!-- Made by tools/build.mjs. Change the words in tools/topics.mjs or tools/sections.mjs, not here. -->
+<html lang="en" data-mode="dark" data-scene="night" data-motion="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Steps to the Gate: A Bible Verse Climbing Game (KJV)</title>
+<meta name="description" content="Climb twelve steps to a golden gate by answering King James Bible verses, easy at the bottom and hard at the top. Free, no clock, no sign-up, no ads.">
+<meta name="robots" content="max-image-preview:large">
+<meta name="author" content="Kaleb">
+<meta name="theme-color" content="#1a2740">
+<meta name="color-scheme" content="dark light">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://underhiscover.com/steps-to-the-gate">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Under His Cover">
+<meta property="og:title" content="Steps to the Gate">
+<meta property="og:description" content="Twelve steps, twelve verses, and a golden gate at the top. See if you can make the climb.">
+<meta property="og:url" content="https://underhiscover.com/steps-to-the-gate">
+<meta property="og:image" content="https://underhiscover.com/assets/share/steps-to-the-gate.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Steps to the Gate, over a quiet prairie at night with first light on the horizon.">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://underhiscover.com/#website",
+   "url": "https://underhiscover.com/",
+   "name": "Under His Cover",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://underhiscover.com/#kaleb"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://underhiscover.com/#kaleb",
+   "name": "Kaleb",
+   "url": "https://underhiscover.com/my-story",
+   "image": "https://underhiscover.com/assets/kaleb.jpg",
+   "sameAs": [
+    "https://www.facebook.com/kaleb.diehl.5"
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://underhiscover.com/steps-to-the-gate#webpage",
+   "url": "https://underhiscover.com/steps-to-the-gate",
+   "name": "Steps to the Gate",
+   "description": "Climb twelve steps to a golden gate by answering King James Bible verses, easy at the bottom and hard at the top. Free, no clock, no sign-up, no ads.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://underhiscover.com/#website"
+   },
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://underhiscover.com/assets/share/steps-to-the-gate.jpg",
+    "width": 1200,
+    "height": 630
+   },
+   "breadcrumb": {
+    "@id": "https://underhiscover.com/steps-to-the-gate#breadcrumb"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://underhiscover.com/steps-to-the-gate#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://underhiscover.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Steps to the Gate",
+     "item": "https://underhiscover.com/steps-to-the-gate"
+    }
+   ]
+  }
+ ]
+}
+</script>
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+
+<!-- Lets people keep this page on their home screen like an app -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Under His Cover">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" href="assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="series.js"></script>
+<script src="script.js"></script>
+<script src="songs.js"></script>
+<script src="verses.js"></script>
+<script src="bible.js"></script>
+<script src="games.js"></script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="crisis">
+  <details class="crisis-menu">
+    <summary><span class="crisis-cta">In Danger Now?</span></summary>
+    <div class="crisis-panel">
+      <p>If you are in danger or thinking about hurting yourself, <a href="https://988lifeline.org" target="_blank" rel="noopener">call or text 988</a> (free, confidential, 24/7) or call 911 in an emergency.</p>
+      <div class="crisis-actions">
+        <a href="tel:988">Call 988</a>
+        <a href="sms:988">Text 988</a>
+        <a href="tel:911">Call 911</a>
+      </div>
+    </div>
+  </details>
+
+  <!-- Today's message, one tap from every page. It glows until Movement is turned off -->
+  <a class="cup-btn" href="/good-morning"><span aria-hidden="true">☕</span> <span class="word">Good Morning</span></a>
+
+  <!-- The Music page. It glows while a song is playing -->
+  <a class="note-btn" id="songs-btn" href="/music" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500 20 2v13.500a3.500 3 0 1 1-2-2.700V7.300l-7 1.600v9.600a3.500 3 0 1 1-2-2.700z"/></svg></a>
+
+  <!-- Straight to the whole of Psalm 91, to read or hear. It glows while the psalm is playing -->
+  <a class="note-btn psalm-btn" id="psalm-btn" href="/psalm-91#psalm" aria-label="Psalm 91, read or listen">91</a>
+
+  <!-- Atmosphere: background, movement, light or dark. On phones the button is just the moon -->
+  <div class="atmosphere js-only">
+    <button type="button" class="pill" id="pill" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 14.500A8.500 8.500 0 0 1 9.500 3.500a8.500 8.500 0 1 0 11 11z"/></svg><span class="word">Atmosphere</span></button>
+    <div class="drawer" id="drawer" role="group" aria-label="Atmosphere settings" hidden>
+      <fieldset>
+        <legend>Background</legend>
+        <div class="choices">
+          <label><input type="radio" name="scene" value="night" checked><span>Night Sky</span></label>
+          <label><input type="radio" name="scene" value="winter"><span>Winter</span></label>
+          <label><input type="radio" name="scene" value="autumn"><span>Autumn</span></label>
+          <label><input type="radio" name="scene" value="spring"><span>Spring</span></label>
+          <label><input type="radio" name="scene" value="still"><span>Still</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Movement</legend>
+        <div class="choices">
+          <label><input type="radio" name="motion" value="on"><span>On</span></label>
+          <label><input type="radio" name="motion" value="off" checked><span>Off</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Screen</legend>
+        <div class="choices">
+          <label><input type="radio" name="mode" value="dark" checked><span>Dark</span></label>
+          <label><input type="radio" name="mode" value="light"><span>Light</span></label>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+
+  <!-- Menu: every page -->
+  <details class="menu">
+    <summary aria-label="Menu"><span class="bars" aria-hidden="true"></span></summary>
+    <nav aria-label="Site pages">
+      <ul>
+        <li><a class="hue-gold" href="/"><b>Home</b><span>The front page, with everything on it</span></a></li>
+        <li><a class="hue-teal" href="/take-a-breath"><b>Take a Breath</b><span>What it does in your brain and body</span></a></li>
+        <li><a class="hue-gold" href="/good-morning"><b>Good Morning</b><span>A new message and prayer every day</span></a></li>
+        <li><a class="hue-violet" href="/music"><b>Music</b><span>Songs to rest in</span></a></li>
+        <li><a class="hue-blue" href="/#carrying"><b>What Are You Carrying?</b><span>Tap one, or see them all</span></a>
+          <ul class="topics">
+            <li><a class="hue-blue" href="/fear">Fear</a></li>
+            <li><a class="hue-teal" href="/anxiety">Anxiety</a></li>
+            <li><a class="hue-violet" href="/grief">Grief</a></li>
+            <li><a class="hue-green" href="/money">Money</a></li>
+            <li><a class="hue-coral" href="/addiction">Addiction</a></li>
+            <li><a class="hue-steel" href="/loneliness">Loneliness</a></li>
+            <li><a class="hue-rose" href="/failure">Failure</a></li>
+          </ul>
+        </li>
+        <li><a class="hue-coral" href="/series"><b>The Series</b><span>My Facebook posts, all in one place</span></a></li>
+        <li><a class="hue-green" href="/affirmations"><b>Affirmations</b><span>See it, believe it, build it</span></a></li>
+        <li><a class="hue-steel" href="/armor-of-god"><b>The Armor of God</b><span>Six pieces for the battle in your mind</span></a></li>
+        <li><a class="hue-gold" href="/salvation"><b>How to Find Salvation</b><span>The most important page here</span></a></li>
+        <li><a class="hue-violet" href="/psalm-91"><b>Psalm 91</b><span>The psalm this site is named for</span></a></li>
+        <li><a class="hue-coral" href="/follow-the-light"><b>Follow the Light</b><span>A quiet game with four lights</span></a></li>
+        <li><a class="hue-green" href="/verse-games"><b>Verse Games</b><span>Psalm 91, the Armor, the Whole Bible</span></a></li>
+        <li><a class="hue-gold" href="/steps-to-the-gate" aria-current="page"><b>Steps to the Gate</b><span>A verse for every step up</span></a></li>
+        <li><a class="hue-violet" href="/falling-words"><b>Falling Words</b><span>Beat the clock, ten levels</span></a></li>
+        <li><a class="hue-rose" href="/my-story"><b>My Story</b><span>Who made this, and why</span></a></li>
+        <li><a class="hue-teal" href="/next-step"><b>Next Step</b><span>Read John, pray, find a church</span></a></li>
+      </ul>
+      <button type="button" class="breathe-btn js-only" data-breathe>Breathe Now</button>
+    </nav>
+  </details>
+</header>
+
+<main class="page hue-gold">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">Steps to the Gate</span></nav>
+  <article>
+    <section class="page-top">
+      <h1>Steps to the Gate</h1>
+      <p class="intro">A verse for every step, all the way up.</p>
+      <div class="arcade gold js-only" id="steps">
+        <svg id="stair-scene" viewBox="0 0 400 250" aria-hidden="true">
+          <defs>
+            <radialGradient id="glory"><stop offset="0" stop-color="#fff6d0"/><stop offset=".35" stop-color="#ffd45e" stop-opacity=".75"/><stop offset="1" stop-color="#ffb52e" stop-opacity="0"/></radialGradient>
+            <linearGradient id="goldwork" x2="0" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".5" stop-color="#ffcf4d"/><stop offset="1" stop-color="#c98a17"/></linearGradient>
+            <linearGradient id="stone" x2="0" y2="1"><stop offset="0" stop-color="#5a4a94"/><stop offset="1" stop-color="#1b1338"/></linearGradient>
+          </defs>
+          <g class="stars"><circle cx="24" cy="40" r="1.6"/><circle cx="58" cy="92" r="1"/><circle cx="92" cy="26" r="1"/><circle cx="120" cy="70" r="1.6"/><circle cx="150" cy="112" r="1"/><circle cx="168" cy="34" r="1"/><circle cx="204" cy="62" r="1.6"/><circle cx="228" cy="20" r="1"/><circle cx="250" cy="88" r="1"/><circle cx="40" cy="142" r="1.6"/><circle cx="86" cy="158" r="1"/><circle cx="282" cy="40" r="1"/></g>
+          <circle class="glory" cx="352" cy="66" r="100" fill="url(#glory)"/>
+          <path class="light" d="M330 104V62a22 22 0 0 1 44 0v42z"/>
+          <g class="door left"><path d="M330 104V55"/><path d="M337 104V45"/><path d="M344 104V40"/><path d="M351 104V39"/><path d="M330 72H351M330 94H351"/></g><g class="door right"><path d="M353 104V39"/><path d="M360 104V40"/><path d="M367 104V45"/><path d="M374 104V55"/><path d="M353 72H374M353 94H374"/></g>
+          <g fill="url(#goldwork)">
+            <path d="M318 104V50h11v54zM375 104V50h11v54zM315 46h17v6h-17zM372 46h17v6h-17zM315 100h17v5h-17zM372 100h17v5h-17z"/>
+            <path d="M322 48a30 30 0 0 1 60 0h-7a23 23 0 0 0-46 0z"/>
+            <path d="M350.500 2h3v5h5v3h-5v9h-3v-9h-5V7h5z"/>
+          </g>
+          <g class="pearls"><circle cx="325.9" cy="43.4" r="2.300"/><circle cx="329.1" cy="34.8" r="2.300"/><circle cx="335.0" cy="27.7" r="2.300"/><circle cx="342.9" cy="23.1" r="2.300"/><circle cx="352.0" cy="21.5" r="2.300"/><circle cx="361.1" cy="23.1" r="2.300"/><circle cx="369.0" cy="27.7" r="2.300"/><circle cx="374.9" cy="34.7" r="2.300"/><circle cx="378.1" cy="43.4" r="2.300"/><circle cx="323.500" cy="41.500" r="4"/><circle cx="380.500" cy="41.500" r="4"/></g>
+          <path class="ruby" d="M323.5 58l3.500 4-3.500 4-3.500-4z"/><path class="emerald" d="M323.5 72l3.500 4-3.500 4-3.500-4z"/><path class="sapphire" d="M323.5 86l3.500 4-3.500 4-3.500-4z"/><path class="sapphire" d="M380.5 58l3.500 4-3.500 4-3.500-4z"/><path class="ruby" d="M380.5 72l3.500 4-3.500 4-3.500-4z"/><path class="emerald" d="M380.5 86l3.500 4-3.500 4-3.500-4z"/>
+          <g class="ground"><path d="M0 236h60v14H0z"/><path d="M300 104h100v146H300z"/></g>
+          <path class="landing" d="M300 104h100"/>
+          <g id="stairs"><rect x="60" y="225" width="20" height="25"/><rect x="80" y="214" width="20" height="36"/><rect x="100" y="203" width="20" height="47"/><rect x="120" y="192" width="20" height="58"/><rect x="140" y="181" width="20" height="69"/><rect x="160" y="170" width="20" height="80"/><rect x="180" y="159" width="20" height="91"/><rect x="200" y="148" width="20" height="102"/><rect x="220" y="137" width="20" height="113"/><rect x="240" y="126" width="20" height="124"/><rect x="260" y="115" width="20" height="135"/><rect x="280" y="104" width="20" height="146"/></g>
+          <g id="climber">
+            <circle class="lamp-glow" cx="7" cy="222" r="13" fill="url(#glory)"/>
+            <path class="robe" d="M0 217c-3.500 0-4.500 4-5 9l-1.500 10h13L5 226c-.500-5-1.500-9-5-9z"/>
+            <circle class="face" cx="0" cy="213" r="4"/>
+            <path class="arm" d="M2 221l5-1"/>
+            <circle class="lamp" cx="7.500" cy="222" r="2"/>
+          </g>
+        </svg>
+        <div id="steps-ready">
+          <p class="game-say" id="steps-say"></p>
+          <div class="game-row">
+            <button type="button" class="game-btn" id="steps-start">Start climbing</button>
+            <button type="button" class="game-btn quiet" id="steps-bells" aria-pressed="true">Bells are on</button>
+          </div>
+        </div>
+        <div id="steps-ask" class="asking" hidden>
+          <p class="game-line"><span id="steps-count"></span> <span id="steps-level"></span></p>
+          <h2 id="verse-title" tabindex="-1">Question</h2>
+          <blockquote><p id="verse-text"></p></blockquote>
+          <p class="game-ref" id="verse-ref"></p>
+          <div class="options" id="verse-options"></div>
+          <div id="verse-answer" hidden>
+            <p class="game-say" id="verse-verdict" role="status"></p>
+            <blockquote><p id="verse-full"></p></blockquote>
+            <p class="game-ref" id="verse-where"></p>
+            <button type="button" class="game-btn" id="verse-next">Next</button>
+          </div>
+        </div>
+        <div id="steps-done" hidden>
+          <h2 class="game-result" id="steps-result" tabindex="-1">You made it to the gate</h2>
+          <p class="game-say" id="steps-note"></p>
+          <p>This is only a game. Nobody has to climb to the real one, or get the answers right. Jesus came down to us, and He is the door. <a href="/salvation">How to find salvation</a></p>
+          <div class="game-row">
+            <button type="button" class="game-btn" id="steps-share" data-share="/steps-to-the-gate">Share my climb</button>
+            <button type="button" class="game-btn quiet" id="steps-again">Climb again</button>
+          </div>
+          <div id="verse-missed" hidden>
+            <h3>Worth reading again</h3>
+            <ul id="verse-missed-list"></ul>
+          </div>
+        </div>
+      </div>
+      <noscript><p>This game needs JavaScript. The rest of the page works without it.</p></noscript>
+      <p class="byline">By <a href="/my-story">Kaleb</a></p>
+    </section>
+    <section id="real-gate" class="hue-gold">
+      <h2>The Real Gate</h2>
+      <p>John saw the city of God, and he wrote down what the gates looked like.</p>
+      <figure class="verse">
+        <blockquote><p>And the twelve gates were twelve pearls; every several gate was of one pearl: and the street of the city was pure gold, as it were transparent glass.</p></blockquote>
+        <figcaption>Revelation 21:21 <abbr title="King James Version">KJV</abbr></figcaption>
+      </figure>
+      <p class="gloss">Twelve gates, so this game has twelve steps.</p>
+      <p>In the game you climb. The real way in isn’t like that. You don’t earn it one step at a time, and you can’t miss it because you got something wrong.</p>
+      <figure class="verse">
+        <blockquote><p>I am the door: by me if any man enter in, he shall be saved, and shall go in and out, and find pasture.</p></blockquote>
+        <figcaption>John 10:9 <abbr title="King James Version">KJV</abbr></figcaption>
+      </figure>
+      <figure class="verse">
+        <blockquote><p>For by grace are ye saved through faith; and that not of yourselves: it is the gift of God: Not of works, lest any man should boast.</p></blockquote>
+        <figcaption>Ephesians 2:8–9 <abbr title="King James Version">KJV</abbr></figcaption>
+      </figure>
+      <p class="gloss">It’s a gift. You just take it.</p>
+      <p><a class="line-btn" href="/salvation">How to find salvation</a></p>
+    </section>
+    <section id="how-to-play" class="hue-teal">
+      <h2>How to Play</h2>
+      <ul class="plain">
+        <li><b>Steps 1 to 4, easy:</b> pick the missing word.</li>
+        <li><b>Steps 5 to 8, medium:</b> how a verse ends, what comes next, and what the armor is for.</li>
+        <li><b>Steps 9 to 12, hard:</b> where a verse is found, from anywhere in the Bible.</li>
+        <li><b>You never fall back down.</b> Miss one and you’ll see the whole verse. Then you get another try from the same step.</li>
+        <li><b>There’s no clock.</b> Every climb brings new questions.</li>
+        <li><b>Bells ring as you climb,</b> with a little of “Amazing Grace” at the top. You can turn them off before you start.</li>
+      </ul>
+    </section>
+  </article>
+
+  <aside class="related" aria-label="More pages">
+    <h2>Where to next?</h2>
+    <ul><li><a class="hue-green" href="/verse-games"><b>Verse Games</b></a></li><li><a class="hue-violet" href="/falling-words"><b>Falling Words</b></a></li><li><a class="hue-gold" href="/salvation"><b>How to Find Salvation</b></a></li><li><a href="/"><b>Home</b></a></li></ul>
+    <div class="share-row js-only"><button type="button" class="solid-btn" data-share="">Send this page to someone</button><a class="fb-btn" data-post="Here’s a Bible verse game where you climb twelve steps to a golden gate. It starts easy and gets harder. Tell me if you make it to the top." href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Funderhiscover.com%2Fsteps-to-the-gate" target="_blank" rel="noopener">Post to Facebook</a></div>
+    <p class="note js-only">Post to Facebook copies a message first. When Facebook opens, press and hold in the post and tap Paste.</p>
+  </aside>
+
+  <div class="me">
+    <img src="assets/kaleb.jpg" width="96" height="96" alt="Kaleb, smiling">
+    <div>
+      <p class="me-name">Hi, I’m Kaleb.</p>
+      <p>I made this page. Follow along for more mindset posts, or send a DM to say hi.</p>
+      <a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Find Kaleb on Facebook</a>
+    </div>
+    <p class="me-note">I’m stretched thin and can’t always answer. If it’s urgent, tap In Danger Now.</p>
+  </div>
+</main>
+
+<footer>
+  <nav class="foot-links" aria-label="All pages">
+    <a href="/take-a-breath">Take a Breath</a> <a href="/good-morning">Good Morning</a> <a href="/fear">Fear</a> <a href="/anxiety">Anxiety</a> <a href="/grief">Grief</a> <a href="/money">Money Trouble</a> <a href="/addiction">Addiction</a> <a href="/loneliness">Loneliness</a> <a href="/failure">Failure</a> <a href="/affirmations">Affirmations</a> <a href="/armor-of-god">Armor of God</a> <a href="/salvation">Salvation</a> <a href="/psalm-91">Psalm 91</a> <a href="/series">The Series</a> <a href="/follow-the-light">Follow the Light</a> <a href="/verse-games">Verse Games</a> <a href="/my-story">My Story</a> <a href="/next-step">Next Step</a>
+  </nav>
+  <p>Nothing here is for sale. No ads, no sign-ups, no tracking.</p>
+  <p>Outside the United States? <a href="https://findahelpline.com" target="_blank" rel="noopener">Find a helpline in your country</a>.</p>
+  <p>All Scripture is from the King James Version.</p>
+</footer>
+
+<!-- Guided breathing -->
+<dialog id="breath" aria-labelledby="breath-title" data-phase="ready">
+  <button type="button" class="breath-x" id="breath-close">Close</button>
+  <h2 id="breath-title">Take a Breath</h2>
+  <p id="phase" aria-live="polite">Press Start when you’re ready.</p>
+  <div class="orb-wrap" aria-hidden="true">
+    <div class="orb" id="orb"></div>
+    <p id="count"></p>
+  </div>
+  <div class="breath-controls">
+    <button type="button" class="breath-main" id="breath-toggle">Start</button>
+    <button type="button" id="breath-stop" disabled>Stop</button>
+  </div>
+  <a class="breath-begin" id="breath-begin" href="/#carrying" hidden>I’m ready, let’s begin</a>
+  <div class="breath-foot">
+    <a class="fb-btn" href="https://www.facebook.com/kaleb.diehl.5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.100 2C10.900 2 10 4.200 10 6.300v2.200H7.500V12.500H10V22h4v-9.500h2.800l.5-4z"/></svg>Find Kaleb on Facebook</a>
+    <a class="breath-easy" id="breath-easy" href="/take-a-breath#gentle">Please Read: Go Easy</a>
+  </div>
+</dialog>
+
+<!-- Add to home screen -->
+<dialog id="install" aria-labelledby="install-title">
+  <div class="install-head">
+    <img src="assets/icon-192.png" width="72" height="72" alt="" loading="lazy">
+    <div>
+      <h2 id="install-title">Add to your home screen</h2>
+      <p>It takes about ten seconds.</p>
+    </div>
+  </div>
+  <p class="install-inapp" id="install-inapp" hidden>You’re inside another app’s browser, which usually can’t do this. Tap the menu (three dots), choose <b>Open in browser</b>, then come back to this button. You can also copy the link and paste it into Safari or Chrome.</p>
+  <details name="install" id="install-ios">
+    <summary>iPhone or iPad</summary>
+    <ol>
+      <li>Tap the <b>Share</b> button, the square with an arrow pointing up. If you don’t see it, tap the <b>three dots</b> first, then <b>Share</b>.</li>
+      <li>Scroll down and tap <b>Add to Home Screen</b>. You may need to tap <b>View More</b> to find it.</li>
+      <li>Tap <b>Add</b>.</li>
+    </ol>
+  </details>
+  <details name="install" id="install-android">
+    <summary>Android</summary>
+    <ol>
+      <li>Tap the <b>three dots</b> at the top right of Chrome.</li>
+      <li>Tap <b>Add to Home screen</b>.</li>
+      <li>Tap <b>Install</b> or <b>Add</b>.</li>
+    </ol>
+  </details>
+  <details name="install" id="install-samsung">
+    <summary>Samsung Internet</summary>
+    <ol>
+      <li>Tap the <b>three lines</b> at the bottom right.</li>
+      <li>Tap <b>Add page to</b>, then <b>Home screen</b>.</li>
+      <li>Tap <b>Add</b>.</li>
+    </ol>
+  </details>
+  <details name="install" id="install-desktop">
+    <summary>Computer</summary>
+    <ol>
+      <li>In Chrome or Edge, look for the <b>install</b> icon at the right end of the address bar.</li>
+      <li>Click it, then click <b>Install</b>.</li>
+    </ol>
+  </details>
+  <div class="install-actions">
+    <button type="button" class="line-btn" data-copy>Copy link</button>
+    <button type="button" class="solid-btn" id="install-close">Done</button>
+  </div>
+</dialog>
+
+<!-- A song that is still going, on any page but Music: pause it, or put it away (songs.js) -->
+<div class="now-bar" id="now-playing" role="group" aria-label="Now playing" hidden>
+  <button type="button" id="now-toggle" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.500v15l12.500-7.500z"/><path class="i-pause" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg></button>
+  <a href="/music" id="now-name"></a>
+  <button type="button" id="now-close" aria-label="Stop the song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+
+<div class="floating js-only" id="floating">
+  <button type="button" class="share-btn" id="share-page" data-share="" aria-label="Share this page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 13.3l6.8 4M15.4 6.7l-6.8 4"/><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/></svg>
+  </button>
+  <button type="button" id="to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>
+  </button>
+</div>
+
+<p class="toast" id="toast" role="status"></p>
+</body>
+</html>

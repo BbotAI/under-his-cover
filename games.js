@@ -1,4 +1,4 @@
-/* Follow the Light and the verse games. Plain JavaScript, no network.
+/* Follow the Light, Verse Games, Steps to the Gate, and Falling Words. Plain JavaScript, no network.
    Best scores stay on this phone. */
 (() => {
   'use strict';
@@ -33,6 +33,8 @@
     const $$ = (selector) => [...document.querySelectorAll(selector)];
     if ($('#light')) followTheLight($, $$);
     if ($('#verses')) verseGames($, $$);
+    if ($('#steps')) stepsToTheGate($, $$);
+    if ($('#falling')) fallingWords($, $$);
   });
 
   /* The share button and the floating buttons are set up in script.js. */
@@ -211,14 +213,154 @@
     reset();
   }
 
-  /* ---------- Know the Verse and Missing Word ---------- */
+  /* ---------- Verse questions, shared by all the games below ---------- */
+  const lastPart = (verse) => verse.text.slice(verse.end);
+  const firstPart = (verse) => verse.text.slice(0, verse.end).trim();
+  const bookOf = (verse) => verse.ref.replace(/ [\d:-]+$/, '').replace(/^Psalm$/, 'Psalms');
+  // Some verses are quoted in another book, so that book is never one of the wrong answers.
+  const elsewhere = (verse, all) => shuffle(all.filter((other) =>
+    other !== verse && !(verse.near || []).includes(bookOf(other)) && !(other.near || []).includes(bookOf(verse))));
+
+  const askWord = (verse, [right, ...wrong]) => {
+    const [before, after] = verse.text.split(new RegExp(`\\b${right}\\b`));
+    return { ask: 'Which word is missing?', text: [...words(before), make('span', 'gap', '_____'), ...words(after)], ref: verse.ref, right, wrong };
+  };
+  const askPlace = (verse, all) => ({ ask: 'Where is this verse?', text: words(verse.text), right: verse.ref, wrong: elsewhere(verse, all).slice(0, 3).map((other) => other.ref) });
+  const askBook = (verse, all) => {
+    const others = [...new Set(elsewhere(verse, all).map(bookOf))].filter((book) => book !== bookOf(verse));
+    return { ask: 'Which book is this from?', text: words(verse.text), right: bookOf(verse), wrong: others.slice(0, 3) };
+  };
+  const askEnd = (verse, all) => {
+    const right = lastPart(verse);
+    // Endings of about the same length, so the length doesn't give it away
+    const wrong = [...new Set(shuffle(all).filter((other) => other !== verse && other.end).slice(0, 20).map(lastPart))]
+      .filter((ending) => ending !== right)
+      .sort((a, b) => Math.abs(a.length - right.length) - Math.abs(b.length - right.length)).slice(0, 3);
+    return { ask: 'How does it end?', text: [...words(firstPart(verse)), ' …'], ref: verse.ref, right, wrong };
+  };
+  const askNext = (verse, next, all) => {
+    const start = (item) => firstPart(item).replace(/[,;:]$/, '') + ' …';
+    return {
+      ask: 'What comes next?', text: words(verse.text), ref: verse.ref, right: start(next), answer: next,
+      wrong: shuffle(all.filter((other) => other !== verse && other !== next)).slice(0, 3).map(start)
+    };
+  };
+
+  // Each pool is a list of questions. The id remembers which ones have already come around.
+  const pools = {
+    know: () => window.VERSES.map((verse) => ({ id: verse.ref, verse, make: () => (Math.random() < .5 ? askPlace : askEnd)(verse, window.VERSES) })),
+    word: () => window.VERSES.map((verse) => ({ id: verse.ref, verse, make: () => askWord(verse, [verse.word, ...verse.wrong]) })),
+    psalm: () => mixed(window.PSALM),
+    armor: () => mixed(window.ARMOR),
+    bible: () => window.BIBLE.map((verse) => ({ id: verse.ref, verse, make: () => shuffle(verse.end ? [askBook, askPlace, askEnd] : [askBook, askPlace])[0](verse, window.BIBLE) }))
+  };
+  const missing = (set) => set.flatMap((verse) => verse.words.map((choices, i) => ({ id: `${verse.ref}~w${i}`, verse, make: () => askWord(verse, choices) })));
+  const thinking = (set) => set.flatMap((verse, at) => {
+    const next = set[at + 1];
+    const follows = next && next.ref.replace(/\d+$/, (n) => n - 1) === verse.ref;
+    return [
+      { id: `${verse.ref}~e`, verse, make: () => askEnd(verse, set) },
+      ...(follows ? [{ id: `${verse.ref}~n`, verse, make: () => askNext(verse, next, set) }] : []),
+      ...verse.asks.map(([ask, right, ...wrong], i) => ({ id: `${verse.ref}~q${i}`, verse, make: () => ({ ask, text: [], right, wrong }) }))
+    ];
+  });
+  const mixed = (set) => [...missing(set), ...thinking(set)];
+
+  // Keeps questions about the same verse apart, so one answer doesn't give away the next.
+  const spread = (list) => {
+    const left = [...list];
+    const out = [];
+    while (left.length) {
+      const recent = out.slice(-5).map((item) => item.verse.ref);
+      const i = left.findIndex((item) => !recent.includes(item.verse.ref));
+      out.push(...left.splice(Math.max(i, 0), 1));
+    }
+    return out;
+  };
+  // Goes through every question once before any of them come around again, even on another day.
+  const draw = (name, pool, count, used = new Set()) => {
+    const key = 'uhc-deck-' + name;
+    let deck = (store.get(key) || '').split(',').map((id) => pool.find((item) => item.id === id)).filter(Boolean);
+    const taken = [];
+    const fresh = (item) => !used.has(item.verse.ref);
+    while (taken.length < count) {
+      if (!deck.some(fresh)) deck = [...deck, ...spread(shuffle(pool.filter((item) => !deck.includes(item) && !taken.includes(item))))];
+      taken.push(...deck.splice(Math.max(deck.findIndex(fresh), 0), 1));
+    }
+    store.set(key, deck.map((item) => item.id).join(','));
+    return taken;
+  };
+
+  /* One question on the screen: the choices, then the whole verse with the right answer. */
+  function questionCard($, $$) {
+    const reveal = (verse, verdict, next) => {
+      $('#verse-verdict').textContent = verdict;
+      $('#verse-full').replaceChildren(...words(verse.text));
+      $('#verse-where').textContent = verse.ref + ' KJV';
+      $('#verse-next').textContent = next;
+      $('#verse-answer').hidden = false;
+      $('#verse-next').focus({ preventScroll: true });
+      $('#verse-answer').scrollIntoView({ block: 'nearest' });
+    };
+    const question = ({ ask, text, ref }) => {
+      $('#verse-title').textContent = ask;
+      $('#verse-text').replaceChildren(...text);
+      $('#verse-text').parentElement.hidden = !text.length;
+      $('#verse-ref').textContent = ref ? ref + ' KJV' : '';
+      $('#verse-answer').hidden = true;
+      $('#verse-title').focus({ preventScroll: true });
+    };
+    const choices = ({ right, wrong }, className, picked) => shuffle([right, ...wrong]).map((option) => {
+      const button = make('button', className, ...words(option));
+      button.type = 'button';
+      button.addEventListener('click', () => picked(option === right, button));
+      if (option === right) button.dataset.right = '';
+      return button;
+    });
+    const mark = (buttons, chosen) => buttons.forEach((button) => {
+      const right = 'right' in button.dataset;
+      button.setAttribute('aria-disabled', 'true');
+      if (right) button.classList.add('right');
+      else if (button === chosen) button.classList.add('wrong');
+      if (right) button.prepend('✓ ');
+    });
+    // answered(correct, verse) gives back the words for the Next button
+    const ask = (item, answered) => {
+      const asked = item.make();
+      question(asked);
+      $('#verse-options').replaceChildren(...choices(asked, 'option', (correct, chosen) => {
+        if (!$('#verse-answer').hidden) return;
+        mark($$('#verse-options .option'), chosen);
+        const verse = asked.answer || item.verse;
+        const next = answered(correct, verse);
+        reveal(verse, correct ? 'That’s it.' : 'Not quite. Here it is.', next);
+      }));
+    };
+    const missed = (verses) => {
+      const once = [...new Map(verses.map((verse) => [verse.ref, verse])).values()];
+      $('#verse-missed').hidden = !once.length;
+      $('#verse-missed-list').replaceChildren(...once.map((verse) =>
+        make('li', '', make('b', '', verse.ref), ' ', ...words(verse.text))));
+    };
+    return { ask, question, choices, mark, reveal, missed };
+  }
+
+  /* ---------- Verse Games: ten questions a round ---------- */
   function verseGames($, $$) {
     const COUNT = 10;
-    const all = window.VERSES;
-    const GAMES = { know: 'Know the Verse', word: 'Missing Word' };
+    const GAMES = { know: 'Know the Verse', word: 'Missing Word', psalm: 'the Psalm 91 game', armor: 'the Armor of God game', bible: 'the Whole Bible game' };
+    const SAY = {
+      know: 'Pick how a verse ends, or where it’s found.',
+      word: 'One word is left out. Pick the one that belongs.',
+      psalm: 'All sixteen verses of Psalm 91, a little at a time.',
+      armor: 'Ephesians 6, and what each piece is for.',
+      bible: `${window.BIBLE.length} verses, from every one of the 66 books.`
+    };
+    const card = questionCard($, $$);
     const say = $('#verse-say');
-    let game = GAMES[query.get('game')] ? query.get('game') : 'know';
-    const challenge = GAMES[query.get('game')] ? { game, score: number(query.get('beat'), 0, COUNT) } : {};
+    const asked = Object.hasOwn(GAMES, query.get('game')) ? query.get('game') : '';
+    let game = asked || 'know';
+    const challenge = asked ? { game, score: number(query.get('beat'), 0, COUNT) } : {};
     let round = [];
     let at = 0;
     let score = 0;
@@ -232,69 +374,14 @@
     });
     const show = (part) => ['ready', 'ask', 'done'].forEach((name) => { $('#verse-' + name).hidden = name !== part; });
 
-    // Goes through every verse once before any of them come around again.
-    const deal = () => {
-      const key = 'uhc-deck-' + game;
-      let deck = (store.get(key) || '').split(',').map((ref) => all.find((verse) => verse.ref === ref)).filter(Boolean);
-      if (deck.length < COUNT) deck = [...deck, ...shuffle(all.filter((verse) => !deck.includes(verse)))];
-      store.set(key, deck.slice(COUNT).map((verse) => verse.ref).join(','));
-      return shuffle(deck.slice(0, COUNT));
-    };
-
-    const others = (verse) => shuffle(all.filter((other) => other !== verse));
-    const question = (verse) => {
-      if (game === 'word') {
-        const [before, after] = verse.text.split(new RegExp(`\\b${verse.word}\\b`));
-        return { ask: 'Which word is missing?', text: [...words(before), make('span', 'gap', '_____'), ...words(after)], ref: verse.ref, right: verse.word, wrong: verse.wrong };
-      }
-      if (Math.random() < .5) {
-        return { ask: 'Where is this verse?', text: words(verse.text), right: verse.ref, wrong: others(verse).slice(0, 3).map((other) => other.ref) };
-      }
-      const ending = (item) => item.text.slice(item.end);
-      const right = ending(verse);
-      // Endings of about the same length, so the length doesn't give it away
-      const wrong = others(verse).slice(0, 20).map(ending)
-        .sort((a, b) => Math.abs(a.length - right.length) - Math.abs(b.length - right.length)).slice(0, 3);
-      return { ask: 'How does it end?', text: [...words(verse.text.slice(0, verse.end).trim()), ' …'], ref: verse.ref, right, wrong };
-    };
-
     const ask = () => {
-      const verse = round[at];
-      const { ask: title, text, ref, right, wrong } = question(verse);
       $('#verse-count').textContent = `${at + 1} of ${COUNT}`;
       $('#verse-score').textContent = `${score} right`;
-      $('#verse-title').textContent = title;
-      $('#verse-text').replaceChildren(...text);
-      $('#verse-ref').textContent = ref ? ref + ' KJV' : '';
-      $('#verse-answer').hidden = true;
-      $('#verse-options').replaceChildren(...shuffle([right, ...wrong]).map((option) => {
-        const button = make('button', 'option', ...words(option));
-        button.type = 'button';
-        button.addEventListener('click', () => answer(verse, option === right, button));
-        if (option === right) button.dataset.right = '';
-        return button;
-      }));
-      $('#verse-title').focus({ preventScroll: true });
-    };
-
-    const answer = (verse, correct, chosen) => {
-      if (!$('#verse-answer').hidden) return;
-      if (correct) score++; else missed.push(verse);
-      $$('#verse-options .option').forEach((button) => {
-        const right = 'right' in button.dataset;
-        button.setAttribute('aria-disabled', 'true');
-        if (right) button.classList.add('right');
-        else if (button === chosen) button.classList.add('wrong');
-        if (right) button.prepend('✓ ');
+      card.ask(round[at], (correct, verse) => {
+        if (correct) score++; else missed.push(verse);
+        $('#verse-score').textContent = `${score} right`;
+        return at + 1 < COUNT ? 'Next' : 'See how you did';
       });
-      $('#verse-score').textContent = `${score} right`;
-      $('#verse-verdict').textContent = correct ? 'That’s it.' : 'Not quite. Here it is.';
-      $('#verse-full').replaceChildren(...words(verse.text));
-      $('#verse-where').textContent = verse.ref + ' KJV';
-      $('#verse-next').textContent = at + 1 < COUNT ? 'Next' : 'See how you did';
-      $('#verse-answer').hidden = false;
-      $('#verse-next').focus({ preventScroll: true });
-      $('#verse-answer').scrollIntoView({ block: 'nearest' });
     };
 
     const finish = () => {
@@ -310,9 +397,7 @@
             : score > before ? `That’s your best yet. It was ${before}.`
               : `Your best is ${before}.`
       ].join(' ').trim();
-      $('#verse-missed').hidden = !missed.length;
-      $('#verse-missed-list').replaceChildren(...missed.map((verse) =>
-        make('li', '', make('b', '', verse.ref), ' ', ...words(verse.text))));
+      card.missed(missed);
       shareScore($('#verse-share'), `/verse-games?game=${game}&beat=${score}`,
         `I got ${score} of ${COUNT} on ${GAMES[game]}. How many can you get?`);
       show('done');
@@ -325,12 +410,10 @@
       showGames();
       show('ready');
       say.textContent = challenge.game === game && challenge.score !== null
-        ? `Somebody got ${challenge.score} of ${COUNT} on ${GAMES[game]}. Your turn.`
-        : game === 'word' ? 'One word is left out. Pick the one that belongs.'
-          : 'Pick how a verse ends, or where it’s found.';
+        ? `Somebody got ${challenge.score} of ${COUNT} on ${GAMES[game]}. Your turn.` : SAY[game];
     };
     const begin = () => {
-      round = deal();
+      round = draw(game, pools[game](), COUNT);
       at = 0;
       score = 0;
       missed = [];
@@ -353,5 +436,315 @@
       $('#verses').scrollIntoView({ block: 'start' });
     });
     reset();
+  }
+
+  /* ---------- Bells: made by the browser, so there's no sound file ---------- */
+  const bells = (() => {
+    let audio = null;
+    let out = null;
+    const on = () => store.get('uhc-bells') !== 'off' && !document.querySelector('#songs-btn.on'); // never over a song
+    const ready = () => {
+      if (!audio) audio = new AudioContext();
+      if (audio.state !== 'running') audio.resume();
+      if (!out) {
+        out = audio.createGain();
+        const echo = audio.createDelay(1);
+        const again = audio.createGain();
+        echo.delayTime.value = .31;
+        again.gain.value = .28;
+        out.gain.value = .5;
+        out.connect(audio.destination);
+        out.connect(echo).connect(again).connect(echo);
+        again.connect(audio.destination);
+      }
+      return audio.currentTime + .05;
+    };
+    const HERTZ = { C: 261.63, D: 293.66, E: 329.63, G: 392, A: 440, B: 493.88 };
+    const pitch = (note) => HERTZ[note[0]] * 2 ** (note[1] - 4);
+    const sound = (hertz, when, length, loud, attack) => {
+      const wave = audio.createOscillator();
+      const level = audio.createGain();
+      wave.frequency.value = hertz;
+      level.gain.setValueAtTime(0, when);
+      level.gain.linearRampToValueAtTime(loud, when + attack);
+      level.gain.exponentialRampToValueAtTime(.0001, when + length);
+      wave.connect(level).connect(out);
+      wave.start(when);
+      wave.stop(when + length);
+    };
+    const ring = (note, when, loud = .2) => {
+      sound(pitch(note), when, 2.6, loud, .006);
+      sound(pitch(note) * 2, when, 1.6, loud * .35, .005);
+      sound(pitch(note) * 3.01, when, .8, loud * .12, .004);
+    };
+    const RISE = ['G4', 'A4', 'B4', 'D5', 'E5', 'G5', 'A5', 'B5', 'D6', 'E6', 'G6', 'A6'];
+    // Amazing Grace, the first and last lines. Each note is [name, beats]
+    const TUNE = 'D5 1 G5 2 B5 .5 G5 .5 B5 2 A5 1 G5 2 E5 1 D5 2 D5 1 G5 2 B5 .5 G5 .5 B5 2 A5 1 D6 5 D5 1 G5 2 B5 .5 G5 .5 B5 2 A5 1 G5 4'
+      .match(/\w\d [\d.]+/g).map((pair) => pair.split(' '));
+    const UNDER = [[1, 'G3'], [4, 'G3'], [7, 'C3'], [10, 'G3'], [13, 'G3'], [16, 'D3'], [19, 'D3'], [25, 'G3'], [28, 'D3'], [31, 'G3']];
+    return {
+      step(at) { if (on()) ring(RISE[at], ready(), .13); },
+      gate() {
+        if (!on()) return;
+        const start = ready();
+        ['G5', 'B5', 'D6', 'G6'].forEach((note, i) => ring(note, start + i * .16, .12));
+        const beat = .62;
+        let when = start + 1.5;
+        const first = when;
+        TUNE.forEach(([note, beats]) => { ring(note, when, .2); when += beats * beat; });
+        UNDER.forEach(([at, note]) => [1, 1.5, 2].forEach((up) => sound(pitch(note) * up, first + at * beat, 3.4 * beat, .05, .5)));
+      },
+      hush() {
+        if (!out) return;
+        out.gain.setTargetAtTime(0, audio.currentTime, .08);
+        out = null; // the next bell starts clean
+      }
+    };
+  })();
+
+  /* ---------- Steps to the Gate ---------- */
+  function stepsToTheGate($, $$) {
+    const TOP = 12;
+    const LEVELS = [['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']];
+    const card = questionCard($, $$);
+    const pool = {
+      easy: [...pools.word(), ...missing(window.PSALM), ...missing(window.ARMOR)],
+      medium: [...window.VERSES.map((verse) => ({ id: verse.ref + '~e', verse, make: () => askEnd(verse, window.VERSES) })), ...thinking(window.PSALM), ...thinking(window.ARMOR)],
+      hard: window.BIBLE.map((verse) => ({ id: verse.ref, verse, make: () => (Math.random() < .5 ? askPlace : askBook)(verse, window.BIBLE) }))
+    };
+    const beat = number(query.get('beat'), 0, 99);
+    const best = () => number(store.get('uhc-steps'), 0, 999);
+    const count = (n) => (n === 0 ? 'none missed' : `${n} missed`);
+    let at = 0;
+    let missed = [];
+    let used = new Set();
+
+    const show = (part) => ['ready', 'ask', 'done'].forEach((name) => { $('#steps-' + name).hidden = name !== part; });
+    const stand = () => {
+      // Step 1 starts 60 across and 11 up. The scene in sections.mjs uses the same numbers.
+      const [x, y] = at === 0 ? [34, 0] : [50 + at * 20, at * -11];
+      $('#climber').style.transform = `translate(${x}px, ${y}px)`;
+      $$('#stairs rect').forEach((step, i) => step.classList.toggle('lit', i < at));
+    };
+    const ask = () => {
+      const [level, name] = LEVELS[Math.min(2, Math.floor(at / 4))];
+      const [item] = draw('steps-' + level, pool[level], 1, used);
+      used.add(item.verse.ref);
+      $('#steps-count').textContent = `Step ${at + 1} of ${TOP}`;
+      $('#steps-level').textContent = name;
+      card.ask(item, (correct, verse) => {
+        used.add(verse.ref);
+        if (!correct) {
+          missed.push(verse);
+          return 'Try another one';
+        }
+        bells.step(at);
+        at++;
+        return at === TOP ? 'Walk through the gate' : 'Take the step';
+      });
+    };
+    const finish = () => {
+      const before = best();
+      const wrong = missed.length;
+      if (before === null || wrong < before) store.set('uhc-steps', wrong);
+      playing(false);
+      $('#stair-scene').classList.add('open');
+      $('#climber').style.transform = 'translate(352px, -132px)';
+      $('#steps-note').textContent = [
+        `All twelve steps, ${count(wrong)}.`,
+        beat !== null && wrong < beat ? `You beat ${count(beat)}!` : '',
+        before === null || wrong === before ? '' : wrong < before ? `That’s your best yet. It was ${count(before)}.` : `Your best is ${count(before)}.`
+      ].filter(Boolean).join(' ');
+      card.missed(missed);
+      shareScore($('#steps-share'), `/steps-to-the-gate?beat=${wrong}`, `I climbed all twelve steps to the gate, ${count(wrong)}. Your turn.`);
+      show('done');
+      bells.gate();
+      $('#steps-result').focus({ preventScroll: true });
+      $('#steps').scrollIntoView({ block: 'start' });
+    };
+    const begin = () => {
+      bells.hush();
+      at = 0;
+      missed = [];
+      used = new Set();
+      $('#stair-scene').classList.remove('open');
+      stand();
+      playing(true);
+      show('ask');
+      ask();
+      $('#steps').scrollIntoView({ block: 'start' });
+    };
+
+    const sound = $('#steps-bells');
+    const showSound = () => {
+      const on = store.get('uhc-bells') !== 'off';
+      sound.setAttribute('aria-pressed', String(on));
+      sound.textContent = on ? 'Bells are on' : 'Bells are off';
+    };
+    sound.addEventListener('click', () => {
+      store.set('uhc-bells', store.get('uhc-bells') === 'off' ? 'on' : 'off');
+      if (store.get('uhc-bells') === 'off') bells.hush();
+      showSound();
+    });
+    $('#steps-start').addEventListener('click', begin);
+    $('#steps-again').addEventListener('click', begin);
+    $('#verse-next').addEventListener('click', () => {
+      stand();
+      if (at === TOP) return finish();
+      ask();
+      $('#steps').scrollIntoView({ block: 'start' });
+    });
+    showSound();
+    stand();
+    show('ready');
+    $('#steps-say').textContent = beat !== null ? `Somebody made it to the gate, ${count(beat)}. Your turn.`
+      : best() !== null ? `Your best climb: ${count(best())}.` : 'Twelve steps. Answer a verse to take each one.';
+  }
+
+  /* ---------- Falling Words ---------- */
+  function fallingWords($, $$) {
+    const MISSES = 3;
+    const STEP = 5; // right answers in a level
+    const LEVELS = 10;
+    const card = questionCard($, $$);
+    const short = (item) => item.verse.text.length <= 150;
+    const wordPool = [...pools.word(), ...missing(window.PSALM), ...missing(window.ARMOR)].filter(short);
+    const bookPool = window.BIBLE.map((verse) => ({ id: verse.ref, verse, make: () => askBook(verse, window.BIBLE) })).filter(short);
+    const well = $('#fall-well');
+    const say = $('#fall-say');
+    const pause = $('#fall-pause');
+    const beat = number(query.get('beat'), 0, STEP * LEVELS);
+    const best = () => number(store.get('uhc-fall'), 0, STEP * LEVELS);
+    const level = () => Math.min(LEVELS, Math.floor(right / STEP) + 1);
+    let right = 0;
+    let missed = [];
+    let turn = 0;
+    let item = null;
+    let pills = [];
+    let limit = 0;
+    let spent = 0;
+    let last = 0;
+    let falling = false;
+    let held = false;
+
+    const show = (part) => ['ready', 'ask', 'done'].forEach((name) => { $('#fall-' + name).hidden = name !== part; });
+    const line = () => {
+      const left = MISSES - missed.length;
+      $('#fall-level').textContent = `Level ${level()}`;
+      $('#fall-score').textContent = `${right} right`;
+      $('#fall-left').textContent = left === 1 ? '1 miss left' : `${left} misses left`;
+    };
+    // Two columns. Each word starts a little above the one before it, and they stack at the bottom.
+    const place = () => {
+      const height = well.clientHeight;
+      const speed = (height - 74) / limit;
+      pills.forEach((pill, i) => {
+        const rest = height - 52 * (Math.floor(i / 2) + 1);
+        pill.style.transform = `translateY(${Math.min(rest, 60 - i * 30 + speed * spent)}px)`;
+      });
+      $('#fall-clock').textContent = `${Math.max(0, Math.ceil(limit - spent))} seconds`; // shows when Movement is off
+    };
+    const tick = (now) => {
+      if (!falling || held) return;
+      spent += Math.min(now - last, 100) / 1000;
+      last = now;
+      place();
+      if (spent >= limit) return answer(false, null);
+      requestAnimationFrame(tick);
+    };
+    const fall = () => {
+      held = false;
+      pause.textContent = 'Pause';
+      last = performance.now();
+      requestAnimationFrame(tick);
+    };
+    const hold = () => {
+      if (!falling || held) return;
+      held = true;
+      pause.textContent = 'Keep going';
+    };
+
+    const ask = () => {
+      const books = turn % 3 === 2; // every third one asks for the book
+      [item] = draw(books ? 'fall-book' : 'fall-word', books ? bookPool : wordPool, 1);
+      turn++;
+      const asked = item.make();
+      line();
+      say.textContent = '';
+      card.question(asked);
+      well.hidden = false;
+      pause.hidden = false;
+      pills = card.choices(asked, 'pill-word', (correct, chosen) => answer(correct, chosen));
+      well.replaceChildren(...pills);
+      // Time to read the verse, plus time to choose. The time to choose shrinks every level.
+      limit = Math.min(7, asked.text.length && item.verse.text.split(' ').length * .28) + 9.7 - level() * .72;
+      spent = 0;
+      falling = true;
+      place();
+      fall();
+      $('#falling').scrollIntoView({ block: 'start' });
+    };
+    const answer = (correct, chosen) => {
+      if (!falling || (held && chosen)) return;
+      falling = false;
+      pause.hidden = true;
+      card.mark(pills, chosen);
+      if (!correct) {
+        missed.push(item.verse);
+        line();
+        well.hidden = true;
+        const word = pills.find((pill) => 'right' in pill.dataset).textContent.replace('✓ ', '');
+        card.reveal(item.verse, `${chosen ? 'Not that one' : 'Out of time'}. It’s “${word}.”`, missed.length < MISSES ? 'Keep going' : 'See how you did');
+        return;
+      }
+      const before = level();
+      right++;
+      line();
+      const gap = $('#verse-text .gap');
+      if (gap) { gap.textContent = chosen.textContent.replace('✓ ', ''); gap.classList.add('filled'); }
+      const up = right < STEP * LEVELS && level() > before;
+      say.textContent = up ? `Level ${level()}. A little faster now.` : `That’s it. ${item.verse.ref}`;
+      const now = turn;
+      setTimeout(() => {
+        if (turn !== now || $('#fall-ask').hidden) return;
+        if (right === STEP * LEVELS) finish(); else ask();
+      }, up ? 2200 : 1700);
+    };
+    const finish = () => {
+      const before = best();
+      if (before === null || right > before) store.set('uhc-fall', right);
+      playing(false);
+      $('#fall-result').textContent = right === 1 ? '1 right' : `${right} right`;
+      $('#fall-note').textContent = [
+        right === STEP * LEVELS ? 'You finished all ten levels!' : `You made it to Level ${level()}.`,
+        beat !== null && right > beat ? `You beat ${beat}!` : '',
+        before === null || right === before ? '' : right > before ? `That’s your best yet. It was ${before}.` : `Your best is ${before}.`
+      ].filter(Boolean).join(' ');
+      card.missed(missed);
+      shareScore($('#fall-share'), `/falling-words?beat=${right}`, `I got ${right} right and made it to Level ${level()} on Falling Words. How far can you get?`);
+      show('done');
+      $('#fall-result').focus({ preventScroll: true });
+      $('#falling').scrollIntoView({ block: 'start' });
+    };
+    const begin = () => {
+      right = 0;
+      missed = [];
+      turn = 0;
+      playing(true);
+      show('ask');
+      ask();
+    };
+
+    $('#fall-start').addEventListener('click', begin);
+    $('#fall-again').addEventListener('click', begin);
+    $('#verse-next').addEventListener('click', () => (missed.length < MISSES ? ask() : finish()));
+    pause.addEventListener('click', () => (held ? fall() : hold()));
+    // If they look away, or open anything else on the page, the words wait.
+    document.addEventListener('visibilitychange', () => document.hidden && hold());
+    document.addEventListener('click', (event) => event.target.closest('#falling') || hold());
+    show('ready');
+    say.textContent = '';
+    $('#fall-hello').textContent = beat !== null ? `Somebody got ${beat} right. Your turn.`
+      : best() !== null ? `Your best is ${best()} right.` : 'Tap the right word before it lands.';
   }
 })();

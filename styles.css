@@ -893,9 +893,10 @@ legend { padding: 0; margin-bottom: .5rem; color: var(--muted); font-size: .9375
 .arcade :focus-visible { outline-color: #fff; }
 .arcade [tabindex="-1"] { outline: none; }
 .arcade h2, .arcade h3 { color: var(--cyan) !important; }
-#light-result, #verse-result { color: var(--lime) !important; font-size: 2.5rem; }
+#light-result, .game-result { color: var(--lime) !important; font-size: 2.5rem; }
 .levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
 .levels.two { grid-template-columns: repeat(2, 1fr); }
+.levels.two > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .levels button {
   min-height: 3.5rem;
   padding: .375rem .25rem;
@@ -948,7 +949,7 @@ legend { padding: 0; margin-bottom: .5rem; color: var(--muted); font-size: .9375
 .game-btn.quiet { background: #0a0718; color: var(--lime); }
 .game-row { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
 
-#verse-ask blockquote p { font: 400 1.375rem/1.45 var(--serif); text-wrap: pretty; }
+.asking blockquote p { font: 400 1.375rem/1.45 var(--serif); text-wrap: pretty; }
 .game-ref { color: var(--orange); font-weight: 600; }
 .game-ref:empty { display: none; }
 .gap { color: var(--pink); letter-spacing: -.05em; }
@@ -967,6 +968,80 @@ legend { padding: 0; margin-bottom: .5rem; color: var(--muted); font-size: .9375
 .option[aria-disabled] { color: #cfc6f2; cursor: default; }
 .option.right { border-color: var(--lime); background: #24330a; color: #fff; }
 .option.wrong { border-color: var(--orange); background: #33200a; color: #fff; }
+.arcade a { color: var(--lime); }
+
+/* Steps to the Gate */
+.arcade.gold { border-color: #ffcf4d; box-shadow: 0 0 1.75rem rgb(255 207 77 / .32), 0 0 4rem rgb(255 207 77 / .16); }
+.arcade.gold h2, .arcade.gold h3, .arcade.gold .game-result { color: #ffdc7a !important; }
+#stair-scene { display: block; width: 100%; max-height: 38vh; overflow: visible; }
+#steps { overflow: hidden; } /* the gate's glow reaches the edge of the panel and stops there */
+.stars circle { fill: #cfc6f2; opacity: .7; }
+.glory { opacity: .6; transition: opacity 2s; }
+.light { fill: #fff3c4; opacity: .35; transition: opacity 1.6s; }
+.door path { fill: none; stroke: #ffd766; stroke-width: 1.750; }
+.door { transition: transform 1.8s ease-in-out; }
+.door.left { transform-origin: 330px 80px; }
+.door.right { transform-origin: 374px 80px; }
+.open .door { transform: scaleX(.12); }
+.open .glory, .open .light { opacity: 1; }
+.pearls { fill: #fdf6ee; stroke: #d9c3cf; stroke-width: .5; }
+.ruby { fill: #ff3b5c; stroke: #ffd0d8; stroke-width: .6; }
+.emerald { fill: #21d07a; stroke: #c9ffe2; stroke-width: .6; }
+.sapphire { fill: #3f8bff; stroke: #d3e4ff; stroke-width: .6; }
+.ground { fill: #2a1f52; }
+.landing { fill: none; stroke: #ffcf4d; stroke-width: 2.500; }
+#stairs rect { fill: url(#stone); stroke: #0a0718; stroke-width: .75; transition: fill .6s; }
+#stairs .lit { fill: #d9a02c; }
+#climber { transition: transform .8s ease-in-out; }
+.open #climber { transition-duration: 1.8s; }
+.robe { fill: #f4ecff; }
+.face { fill: #e8b98f; }
+.arm { fill: none; stroke: #f4ecff; stroke-width: 2.500; stroke-linecap: round; }
+.lamp { fill: #fff3c4; }
+
+/* Falling Words: kept tight, so the verse and the words share one phone screen */
+#falling #verse-title { font-size: 1.375rem; }
+#falling .asking > * + * { margin-top: .625rem; }
+#falling .asking blockquote p { font-size: 1.25rem; line-height: 1.4; }
+#fall-score { color: var(--lime); font-weight: 650; }
+#fall-say:empty { display: none; }
+#fall-well {
+  position: relative;
+  height: clamp(11rem, 34vh, 17rem);
+  border-bottom: 3px solid var(--pink);
+  border-radius: 1rem;
+  background: #130c29;
+  overflow: hidden;
+}
+.pill-word {
+  position: absolute;
+  top: 0;
+  width: calc(50% - .5rem);
+  height: 48px;
+  padding: 0 .25rem;
+  border: 2px solid var(--neon);
+  border-radius: 1.5rem;
+  background: #0a0718;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.1;
+  touch-action: manipulation;
+}
+.pill-word:nth-child(odd) { left: .25rem; }
+.pill-word:nth-child(even) { right: .25rem; }
+.pill-word:nth-child(1) { --neon: var(--pink); }
+.pill-word:nth-child(2) { --neon: var(--cyan); }
+.pill-word:nth-child(3) { --neon: var(--orange); }
+.pill-word:nth-child(4) { --neon: var(--lime); }
+.pill-word.right { background: var(--lime); border-color: var(--lime); color: #0a0718; }
+.pill-word[aria-disabled]:not(.right) { opacity: .35; }
+.gap.filled { color: var(--lime); letter-spacing: 0; }
+#fall-clock { display: none; color: var(--lime); font-weight: 650; }
+[data-motion="off"] #fall-clock { display: block; }
+[data-motion="off"] #fall-well { display: grid; grid-template-columns: 1fr 1fr; gap: .625rem; height: auto; padding: .625rem; }
+[data-motion="off"] .pill-word { position: static; width: auto; transform: none !important; }
+
 #verse-missed { text-align: left; }
 #verse-missed ul { display: grid; gap: .875rem; margin-top: .625rem; padding: 0; list-style: none; }
 #verse-missed b { display: block; color: var(--orange); }
@@ -1047,6 +1122,7 @@ legend { padding: 0; margin-bottom: .5rem; color: var(--muted); font-size: .9375
 /* Narrow phones */
 @media (max-width: 23.5rem) {
   .welcome-actions button { padding-inline: .95rem; font-size: 1rem; }
+  .pill-word { padding: 0; font-size: .8125rem; }
   .me { padding: .875rem; gap: .625rem .75rem; }
   .me img { width: 4.25rem; height: 4.25rem; }
   .me .fb-btn { padding-inline: .75rem .875rem; font-size: .875rem; white-space: nowrap; }

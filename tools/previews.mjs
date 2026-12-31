@@ -16,7 +16,9 @@ export const previews = {
   'psalm-91': 'He shall cover thee with his feathers. Read the whole psalm slowly, or press play and listen to it.',
   series: 'A walk through Psalm 91, one post at a time. Start with whichever part sounds like your week.',
   'follow-the-light': 'Watch the lights and tap them back. A quiet little game for a loud mind. See if you can beat my time.',
-  'verse-games': 'Can you finish the verse? Ten questions, no clock, and every answer is worth reading twice.',
+  'verse-games': 'Psalm 91, the Armor of God, or the whole Bible. Ten questions, no clock. See how many verses you know.',
+  'steps-to-the-gate': 'Twelve steps, twelve verses, and a golden gate at the top. See if you can make the climb.',
+  'falling-words': 'Catch the missing word before it lands. Ten levels, and each one’s a little faster. How far can you get?',
   music: 'Put on a song and rest a while. Here’s some music for a weary heart, free to listen to any time.',
   'my-story': 'Hi, I’m Kaleb. This is why I made this place, and who I made it for.',
   'next-step': 'Not sure what to do now? Pick one small thing. Read a chapter, say a prayer, or find a church.'

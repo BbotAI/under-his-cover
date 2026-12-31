@@ -8,6 +8,8 @@ import { previews } from './previews.mjs';
 import { posts } from './posts.mjs';
 import { daily } from './daily.mjs';
 import { games } from './games.mjs';
+import { psalm, armor } from './psalm-armor.mjs';
+import { bible, nearBooks } from './bible.mjs';
 
 const SITE = 'https://underhiscover.com';
 const UPDATED = '2026-12-30'; // only the sitemap uses this. No dates show on the pages or in search
@@ -251,17 +253,44 @@ window.DAILY = [
 ${daily.map(({ ref, word, prayer }) => JSON.stringify({ ref, word, verse: must(verses[ref], ref).c.join(' ').replace(/’S/g, '’s').replace(/'/g, '’'), prayer })).join(',\n')}
 ];
 `);
-// verses.js: the verses for the verse games, with the missing word and where the ending starts.
-fs.writeFileSync('../verses.js', `/* Made by tools/build.mjs from tools/games.mjs. Change the list there, not here. */
-window.VERSES = [
-${games.map(({ ref, word, wrong, end }) => {
-    const text = must(verses[ref], ref).c.join(' ').replace(/’S/g, '’s').replace(/'/g, '’');
-    must((text.match(new RegExp(`\\b${word}\\b`, 'g')) || []).length === 1, `${ref}: "${word}" exactly once`);
-    must(wrong.length === 3 && !wrong.some((item) => new RegExp(`\\b${item}\\b`, 'i').test(text)), `${ref}: three wrong words that aren't in it`);
-    must(text.split(end).length === 2 && text.indexOf(end) > 8, `${ref}: "${end}" once, not at the start`);
-    return JSON.stringify({ ref, text, word, wrong, end: text.indexOf(end) });
-  }).join(',\n')}
-];
+// verses.js: the questions for the verse games. Every missing word and ending is checked against the verse.
+const kjv = (ref) => must(verses[ref] || verses['Psalm 91:1-16'].c[ref.match(/^Psalm 91:(\d+)$/)?.[1] - 1], ref);
+const wording = (ref) => { const found = kjv(ref); return (found.c ? found.c.join(' ') : found).replace(/’S/g, '’s').replace(/'/g, '’'); };
+const checkWord = (ref, text, word, wrong) => {
+  must((text.match(new RegExp(`\\b${word}\\b`, 'g')) || []).length === 1, `${ref}: "${word}" exactly once`);
+  must(wrong.length === 3 && new Set(wrong).size === 3 && !wrong.some((item) => new RegExp(`\\b${item}\\b`, 'i').test(text)), `${ref}: three wrong words for "${word}" that aren't in it`);
+};
+const checkEnd = (ref, text, end) => {
+  must(end && text.split(end).length === 2 && text.indexOf(end) > 8, `${ref}: "${end}" once, not at the start`);
+  return text.indexOf(end);
+};
+const site = games.map(({ ref, word, wrong, end }) => {
+  const text = wording(ref);
+  checkWord(ref, text, word, wrong);
+  return { ref, text, word, wrong, end: checkEnd(ref, text, end) };
+});
+const special = (set) => set.map(({ ref, words, end, asks }) => {
+  const text = wording(ref);
+  words.forEach(([word, ...wrong]) => checkWord(ref, text, word, wrong));
+  asks.forEach((ask) => must(ask.length === 5 && new Set(ask).size === 5, `${ref}: a question, an answer, and three wrong answers`));
+  return { ref, text, end: checkEnd(ref, text, end), words, asks };
+});
+const rows = (list) => `[\n${list.map((item) => JSON.stringify(item)).join(',\n')}\n]`;
+fs.writeFileSync('../verses.js', `/* Made by tools/build.mjs from tools/games.mjs and tools/psalm-armor.mjs. Change the lists there, not here. */
+window.VERSES = ${rows(site)};
+window.PSALM = ${rows(special(psalm))};
+window.ARMOR = ${rows(special(armor))};
+`);
+// bible.js: verses from all 66 books. The ending starts at the pause nearest the middle.
+must(new Set(bible).size === bible.length, 'each Bible verse once');
+fs.writeFileSync('../bible.js', `/* Made by tools/build.mjs from tools/bible.mjs. Change the list there, not here. */
+window.BIBLE = ${rows(bible.map((ref) => {
+  const text = wording(ref);
+  const pauses = [...text.matchAll(/[,;:.?!] /g)].map((found) => found.index + 2).filter((at) => at >= 20 && text.length - at >= 15);
+  const end = pauses.sort((a, b) => Math.abs(a - text.length / 2) - Math.abs(b - text.length / 2))[0] || 0;
+  const near = nearBooks(ref);
+  return { ref, text, end, ...(near.length ? { near } : {}) };
+}))};
 `);
 for (const page of all) fs.writeFileSync(`../${page.slug}.html`, render(page));
 fs.writeFileSync('../sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>

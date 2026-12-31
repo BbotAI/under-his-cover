@@ -1,6 +1,52 @@
 import { songs } from './songs.mjs';
 // The words on the other pages. Each one starts with its card from the home page,
 // then adds what is written here. v('Ref') puts in the verse from verses.json.
+// ---------- Pieces the verse games share. games.js fills them in ----------
+const questionTop = `<h2 id="verse-title" tabindex="-1">Question</h2>
+          <blockquote><p id="verse-text"></p></blockquote>
+          <p class="game-ref" id="verse-ref"></p>`;
+const answer = `<div id="verse-answer" hidden>
+            <p class="game-say" id="verse-verdict" role="status"></p>
+            <blockquote><p id="verse-full"></p></blockquote>
+            <p class="game-ref" id="verse-where"></p>
+            <button type="button" class="game-btn" id="verse-next">Next</button>
+          </div>`;
+const missed = `<div id="verse-missed" hidden>
+            <h3>Worth reading again</h3>
+            <ul id="verse-missed-list"></ul>
+          </div>`;
+// The scene in Steps to the Gate: twelve steps, each 20 wide and 11 high, starting 60 across.
+const jewel = (x, y, color) => `<path class="${color}" d="M${x} ${y - 4}l3.500 4-3.500 4-3.500-4z"/>`;
+const door = (side) => `<g class="door ${side}">${(side === 'left' ? [330, 337, 344, 351] : [353, 360, 367, 374]).map((x) => `<path d="M${x} 104V${Math.round(62 - Math.sqrt(Math.max(0, 23 ** 2 - (x - 352) ** 2)))}"/>`).join('')}<path d="M${side === 'left' ? '330 72H351' : '353 72H374'}M${side === 'left' ? '330 94H351' : '353 94H374'}"/></g>`;
+const stairs = `<svg id="stair-scene" viewBox="0 0 400 250" aria-hidden="true">
+          <defs>
+            <radialGradient id="glory"><stop offset="0" stop-color="#fff6d0"/><stop offset=".35" stop-color="#ffd45e" stop-opacity=".75"/><stop offset="1" stop-color="#ffb52e" stop-opacity="0"/></radialGradient>
+            <linearGradient id="goldwork" x2="0" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".5" stop-color="#ffcf4d"/><stop offset="1" stop-color="#c98a17"/></linearGradient>
+            <linearGradient id="stone" x2="0" y2="1"><stop offset="0" stop-color="#5a4a94"/><stop offset="1" stop-color="#1b1338"/></linearGradient>
+          </defs>
+          <g class="stars">${[[24, 40], [58, 92], [92, 26], [120, 70], [150, 112], [168, 34], [204, 62], [228, 20], [250, 88], [40, 142], [86, 158], [282, 40]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 1 : 1.600}"/>`).join('')}</g>
+          <circle class="glory" cx="352" cy="66" r="100" fill="url(#glory)"/>
+          <path class="light" d="M330 104V62a22 22 0 0 1 44 0v42z"/>
+          ${door('left')}${door('right')}
+          <g fill="url(#goldwork)">
+            <path d="M318 104V50h11v54zM375 104V50h11v54zM315 46h17v6h-17zM372 46h17v6h-17zM315 100h17v5h-17zM372 100h17v5h-17z"/>
+            <path d="M322 48a30 30 0 0 1 60 0h-7a23 23 0 0 0-46 0z"/>
+            <path d="M350.500 2h3v5h5v3h-5v9h-3v-9h-5V7h5z"/>
+          </g>
+          <g class="pearls">${Array.from({ length: 9 }, (_, i) => { const a = Math.PI * (i + .5) / 9; return `<circle cx="${(352 - 26.5 * Math.cos(a)).toFixed(1)}" cy="${(48 - 26.5 * Math.sin(a)).toFixed(1)}" r="2.300"/>`; }).join('')}<circle cx="323.500" cy="41.500" r="4"/><circle cx="380.500" cy="41.500" r="4"/></g>
+          ${jewel(323.5, 62, 'ruby')}${jewel(323.5, 76, 'emerald')}${jewel(323.5, 90, 'sapphire')}${jewel(380.5, 62, 'sapphire')}${jewel(380.5, 76, 'ruby')}${jewel(380.5, 90, 'emerald')}
+          <g class="ground"><path d="M0 236h60v14H0z"/><path d="M300 104h100v146H300z"/></g>
+          <path class="landing" d="M300 104h100"/>
+          <g id="stairs">${Array.from({ length: 12 }, (_, i) => `<rect x="${60 + i * 20}" y="${225 - i * 11}" width="20" height="${25 + i * 11}"/>`).join('')}</g>
+          <g id="climber">
+            <circle class="lamp-glow" cx="7" cy="222" r="13" fill="url(#glory)"/>
+            <path class="robe" d="M0 217c-3.500 0-4.500 4-5 9l-1.500 10h13L5 226c-.500-5-1.500-9-5-9z"/>
+            <circle class="face" cx="0" cy="213" r="4"/>
+            <path class="arm" d="M2 221l5-1"/>
+            <circle class="lamp" cx="7.500" cy="222" r="2"/>
+          </g>
+        </svg>`;
+
 export const sections = ({ v, passage, hold, pray, steps, breathe }) => [
 {
   slug: 'take-a-breath', name: 'Take a Breath', hue: 'teal', begin: true,
@@ -305,47 +351,40 @@ export const sections = ({ v, passage, hold, pray, steps, breathe }) => [
       ${v('Psalm 119:105', 'A lamp at your feet lights the next step, not the whole road. One step at a time is enough here, too.')}
       <p>If your mind is still loud, <a href="/take-a-breath">take a breath</a> or go to <a href="/anxiety">anxiety</a>.</p>` }
   ],
-  related: ['verse-games', 'take-a-breath', 'good-morning']
+  related: ['verse-games', 'steps-to-the-gate', 'take-a-breath']
 },
 {
-  slug: 'verse-games', name: 'Verse Games', hue: 'green', kind: 'WebPage', scripts: ['verses.js', 'games.js'],
+  slug: 'verse-games', name: 'Verse Games', hue: 'green', kind: 'WebPage', scripts: ['verses.js', 'bible.js', 'games.js'],
   h1: 'Verse Games', art: 'Verse Games',
-  title: 'Bible Verse Games: Know the Verse and Missing Word (KJV)',
-  desc: 'Two free King James Bible verse games. Pick how a verse ends or where it’s found, or fill in the missing word. Ten questions a round, no sign-up.',
-  intro: 'Two games to help good words stick.',
+  title: 'Bible Verse Games: Psalm 91, Armor of God, Whole Bible (KJV)',
+  desc: 'Five free King James Bible verse games: Know the Verse, Missing Word, Psalm 91, the Armor of God, and the Whole Bible. Ten questions a round, no sign-up.',
+  intro: 'Five games to help good words stick.',
   game: `<div class="arcade js-only" id="verses">
         <div class="levels two" role="group" aria-label="Game">
           <button type="button" data-game="know">Know the Verse <span></span></button>
           <button type="button" data-game="word">Missing Word <span></span></button>
+          <button type="button" data-game="psalm">Psalm 91 <span></span></button>
+          <button type="button" data-game="armor">Armor of God <span></span></button>
+          <button type="button" data-game="bible">The Whole Bible <span></span></button>
         </div>
         <div id="verse-ready">
           <p class="game-say" id="verse-say" aria-live="polite"></p>
           <button type="button" class="game-btn" id="verse-start">Start</button>
         </div>
-        <div id="verse-ask" hidden>
+        <div id="verse-ask" class="asking" hidden>
           <p class="game-line"><span id="verse-count"></span> <span id="verse-score"></span></p>
-          <h2 id="verse-title" tabindex="-1">Question</h2>
-          <blockquote><p id="verse-text"></p></blockquote>
-          <p class="game-ref" id="verse-ref"></p>
+          ${questionTop}
           <div class="options" id="verse-options"></div>
-          <div id="verse-answer" hidden>
-            <p class="game-say" id="verse-verdict" role="status"></p>
-            <blockquote><p id="verse-full"></p></blockquote>
-            <p class="game-ref" id="verse-where"></p>
-            <button type="button" class="game-btn" id="verse-next">Next</button>
-          </div>
+          ${answer}
         </div>
         <div id="verse-done" hidden>
-          <h2 id="verse-result" tabindex="-1">Your score</h2>
+          <h2 class="game-result" id="verse-result" tabindex="-1">Your score</h2>
           <p class="game-say" id="verse-note"></p>
           <div class="game-row">
             <button type="button" class="game-btn" id="verse-share" data-share="/verse-games">Share my score</button>
             <button type="button" class="game-btn quiet" id="verse-again">Play again</button>
           </div>
-          <div id="verse-missed" hidden>
-            <h3>Worth reading again</h3>
-            <ul id="verse-missed-list"></ul>
-          </div>
+          ${missed}
         </div>
       </div>`,
   body: [
@@ -357,11 +396,120 @@ export const sections = ({ v, passage, hold, pray, steps, breathe }) => [
       <ul class="plain">
         <li><b>Know the Verse:</b> pick how a verse ends, or where it’s found in the Bible.</li>
         <li><b>Missing Word:</b> one word is left out. Pick the one that belongs.</li>
+        <li><b>Psalm 91:</b> all sixteen verses. Missing words, endings, and what comes next. <a href="/psalm-91#psalm">Read or listen to it first</a> if you like.</li>
+        <li><b>Armor of God:</b> Ephesians 6, what each piece is for, and other verses about the battle. <a href="/armor-of-god">Look over the armor</a>.</li>
+        <li><b>The Whole Bible:</b> verses from every one of the 66 books, Genesis to Revelation. This is the hard one.</li>
         <li><b>Take your time.</b> There’s no clock. A wrong answer shows you the right one, and you can read it again at the end.</li>
+        <li><b>New questions every time.</b> You’ll see them all before any come around again.</li>
         <li><b>Your best scores stay on your phone.</b> Nobody else sees them unless you share.</li>
+      </ul>` },
+    { id: 'more-games', hue: 'coral', h2: 'Two More to Try', html: `
+      <h3>Steps to the Gate</h3>
+      <p>Twelve steps up to a golden gate. The verses get harder as you climb.</p>
+      <p><a class="line-btn" href="/steps-to-the-gate">Climb the steps</a></p>
+      <h3>Falling Words</h3>
+      <p>This one has a clock. Catch the right word before it lands, a little faster every level.</p>
+      <p><a class="line-btn" href="/falling-words">Play Falling Words</a></p>` }
+  ],
+  related: ['steps-to-the-gate', 'falling-words', 'psalm-91', 'armor-of-god']
+},
+{
+  slug: 'steps-to-the-gate', name: 'Steps to the Gate', hue: 'gold', kind: 'WebPage', scripts: ['verses.js', 'bible.js', 'games.js'],
+  h1: 'Steps to the Gate', art: 'Steps to the Gate',
+  title: 'Steps to the Gate: A Bible Verse Climbing Game (KJV)',
+  desc: 'Climb twelve steps to a golden gate by answering King James Bible verses, easy at the bottom and hard at the top. Free, no clock, no sign-up, no ads.',
+  intro: 'A verse for every step, all the way up.',
+  game: `<div class="arcade gold js-only" id="steps">
+        ${stairs}
+        <div id="steps-ready">
+          <p class="game-say" id="steps-say"></p>
+          <div class="game-row">
+            <button type="button" class="game-btn" id="steps-start">Start climbing</button>
+            <button type="button" class="game-btn quiet" id="steps-bells" aria-pressed="true">Bells are on</button>
+          </div>
+        </div>
+        <div id="steps-ask" class="asking" hidden>
+          <p class="game-line"><span id="steps-count"></span> <span id="steps-level"></span></p>
+          ${questionTop}
+          <div class="options" id="verse-options"></div>
+          ${answer}
+        </div>
+        <div id="steps-done" hidden>
+          <h2 class="game-result" id="steps-result" tabindex="-1">You made it to the gate</h2>
+          <p class="game-say" id="steps-note"></p>
+          <p>This is only a game. Nobody has to climb to the real one, or get the answers right. Jesus came down to us, and He is the door. <a href="/salvation">How to find salvation</a></p>
+          <div class="game-row">
+            <button type="button" class="game-btn" id="steps-share" data-share="/steps-to-the-gate">Share my climb</button>
+            <button type="button" class="game-btn quiet" id="steps-again">Climb again</button>
+          </div>
+          ${missed}
+        </div>
+      </div>`,
+  body: [
+    { id: 'real-gate', hue: 'gold', h2: 'The Real Gate', html: `
+      <p>John saw the city of God, and he wrote down what the gates looked like.</p>
+      ${v('Revelation 21:21', 'Twelve gates, so this game has twelve steps.')}
+      <p>In the game you climb. The real way in isn’t like that. You don’t earn it one step at a time, and you can’t miss it because you got something wrong.</p>
+      ${v('John 10:9')}
+      ${v('Ephesians 2:8-9', 'It’s a gift. You just take it.')}
+      <p><a class="line-btn" href="/salvation">How to find salvation</a></p>` },
+    { id: 'how-to-play', hue: 'teal', h2: 'How to Play', html: `
+      <ul class="plain">
+        <li><b>Steps 1 to 4, easy:</b> pick the missing word.</li>
+        <li><b>Steps 5 to 8, medium:</b> how a verse ends, what comes next, and what the armor is for.</li>
+        <li><b>Steps 9 to 12, hard:</b> where a verse is found, from anywhere in the Bible.</li>
+        <li><b>You never fall back down.</b> Miss one and you’ll see the whole verse. Then you get another try from the same step.</li>
+        <li><b>There’s no clock.</b> Every climb brings new questions.</li>
+        <li><b>Bells ring as you climb,</b> with a little of “Amazing Grace” at the top. You can turn them off before you start.</li>
       </ul>` }
   ],
-  related: ['follow-the-light', 'affirmations', 'good-morning']
+  related: ['verse-games', 'falling-words', 'salvation']
+},
+{
+  slug: 'falling-words', name: 'Falling Words', hue: 'violet', kind: 'WebPage', scripts: ['verses.js', 'bible.js', 'games.js'],
+  h1: 'Falling Words', art: 'Falling Words',
+  title: 'Falling Words: A Timed Bible Verse Game (KJV)',
+  desc: 'A Bible verse game with a clock. Catch the missing word before it lands. Ten levels, a little faster each time. King James verses, free, no sign-up, no ads.',
+  intro: 'Catch the right word before it lands.',
+  game: `<div class="arcade js-only" id="falling">
+        <div id="fall-ready">
+          <p class="game-say" id="fall-hello"></p>
+          <button type="button" class="game-btn" id="fall-start">Start</button>
+        </div>
+        <div id="fall-ask" class="asking" hidden>
+          <p class="game-line"><span id="fall-level"></span> <span id="fall-score"></span> <span id="fall-left"></span></p>
+          ${questionTop}
+          <p id="fall-clock"></p>
+          <div id="fall-well" role="group" aria-label="Words"></div>
+          <button type="button" class="game-btn quiet" id="fall-pause">Pause</button>
+          <p class="game-say" id="fall-say" role="status"></p>
+          ${answer}
+        </div>
+        <div id="fall-done" hidden>
+          <h2 class="game-result" id="fall-result" tabindex="-1">Your score</h2>
+          <p class="game-say" id="fall-note"></p>
+          <div class="game-row">
+            <button type="button" class="game-btn" id="fall-share" data-share="/falling-words">Share my score</button>
+            <button type="button" class="game-btn quiet" id="fall-again">Play again</button>
+          </div>
+          ${missed}
+        </div>
+      </div>`,
+  body: [
+    { id: 'how-to-play', hue: 'teal', h2: 'How to Play', html: `
+      <ul class="plain">
+        <li><b>Read the verse.</b> One word is missing, or you’re asked which book it’s from.</li>
+        <li><b>Tap the right word before they all land.</b> Longer verses give you more time to read.</li>
+        <li><b>Five right moves you up a level.</b> There are ten, and each one is a little faster.</li>
+        <li><b>You get three misses.</b> Each one stops the clock and shows you the whole verse. Take as long as you want with it.</li>
+        <li><b>Pause any time.</b> The words wait for you.</li>
+        <li><b>Want them to hold still?</b> Turn Movement off with the moon button at the top. You’ll get a countdown in its place.</li>
+      </ul>` },
+    { id: 'slow-down', hue: 'steel', h2: 'If the Clock Is Too Much Tonight', html: `
+      <p>Some nights the last thing you need is something else to hurry about. The <a href="/verse-games">verse games</a> have the same kind of questions and no clock.</p>
+      ${v('Psalm 119:11', 'That’s what all these games are for. A verse you’ve hidden in your heart is there when you need it.')}` }
+  ],
+  related: ['verse-games', 'steps-to-the-gate', 'take-a-breath']
 },
 {
   slug: 'music', name: 'Music', hue: 'violet', kind: 'WebPage',
