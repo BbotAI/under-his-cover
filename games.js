@@ -248,8 +248,8 @@
 
   // Each pool is a list of questions. The id remembers which ones have already come around.
   const pools = {
-    know: () => window.VERSES.map((verse) => ({ id: verse.ref, verse, make: () => (Math.random() < .5 ? askPlace : askEnd)(verse, window.VERSES) })),
-    word: () => window.VERSES.map((verse) => ({ id: verse.ref, verse, make: () => askWord(verse, [verse.word, ...verse.wrong]) })),
+    know: () => window.VERSES.flatMap((verse) => [[`${verse.ref}~p`, askPlace], [`${verse.ref}~e`, askEnd]].map(([id, how]) => ({ id, verse, make: () => how(verse, window.VERSES) }))),
+    word: () => missing(window.VERSES),
     psalm: () => mixed(window.PSALM),
     armor: () => mixed(window.ARMOR),
     bible: () => window.BIBLE.map((verse) => ({ id: verse.ref, verse, make: () => shuffle(verse.end ? [askBook, askPlace, askEnd] : [askBook, askPlace])[0](verse, window.BIBLE) }))
@@ -267,8 +267,16 @@
   const mixed = (set) => [...missing(set), ...thinking(set)];
 
   // Keeps questions about the same verse apart, so one answer doesn't give away the next.
+  // Each verse's questions are shared out evenly: with two each, every verse comes around before any second one.
   const spread = (list) => {
-    const left = [...list];
+    const total = {};
+    const nth = {};
+    list.forEach(({ verse: { ref } }) => { total[ref] = (total[ref] || 0) + 1; });
+    const left = list.map((item) => {
+      const { ref } = item.verse;
+      nth[ref] = (nth[ref] ?? -1) + 1;
+      return [(nth[ref] + Math.random()) / total[ref], item];
+    }).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
     const out = [];
     while (left.length) {
       const recent = out.slice(-5).map((item) => item.verse.ref);
@@ -293,16 +301,23 @@
 
   /* One question on the screen: the choices, then the whole verse with the right answer. */
   function questionCard($, $$) {
+    // A quick double tap shouldn't answer the next question, or skip past the verse.
+    const PAUSE = 400;
+    let shown = 0;
+    const tooSoon = () => performance.now() - shown < PAUSE;
+    $('#verse-next').addEventListener('click', (event) => tooSoon() && event.stopImmediatePropagation());
     const reveal = (verse, verdict, next) => {
       $('#verse-verdict').textContent = verdict;
       $('#verse-full').replaceChildren(...words(verse.text));
       $('#verse-where').textContent = verse.ref + ' KJV';
       $('#verse-next').textContent = next;
       $('#verse-answer').hidden = false;
+      shown = performance.now();
       $('#verse-next').focus({ preventScroll: true });
       $('#verse-answer').scrollIntoView({ block: 'nearest' });
     };
     const question = ({ ask, text, ref }) => {
+      shown = performance.now();
       $('#verse-title').textContent = ask;
       $('#verse-text').replaceChildren(...text);
       $('#verse-text').parentElement.hidden = !text.length;
@@ -313,7 +328,7 @@
     const choices = ({ right, wrong }, className, picked) => shuffle([right, ...wrong]).map((option) => {
       const button = make('button', className, ...words(option));
       button.type = 'button';
-      button.addEventListener('click', () => picked(option === right, button));
+      button.addEventListener('click', () => tooSoon() || picked(option === right, button));
       if (option === right) button.dataset.right = '';
       return button;
     });

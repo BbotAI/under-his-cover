@@ -12,7 +12,7 @@ import { psalm, armor } from './psalm-armor.mjs';
 import { bible, nearBooks } from './bible.mjs';
 
 const SITE = 'https://underhiscover.com';
-const UPDATED = '2026-12-31'; // only the sitemap uses this. No dates show on the pages or in search
+const UPDATED = '2027-01-01'; // only the sitemap uses this. No dates show on the pages or in search
 const home = fs.readFileSync('../index.html', 'utf8').replace(/\r\n/g, '\n');
 const verses = JSON.parse(fs.readFileSync('verses.json', 'utf8'));
 
@@ -264,10 +264,10 @@ const checkEnd = (ref, text, end) => {
   must(end && text.split(end).length === 2 && text.indexOf(end) > 8, `${ref}: "${end}" once, not at the start`);
   return text.indexOf(end);
 };
-const site = games.map(({ ref, word, wrong, end }) => {
+const site = games.map(({ ref, words, end }) => {
   const text = wording(ref);
-  checkWord(ref, text, word, wrong);
-  return { ref, text, word, wrong, end: checkEnd(ref, text, end) };
+  words.forEach(([word, ...wrong]) => checkWord(ref, text, word, wrong));
+  return { ref, text, end: checkEnd(ref, text, end), words };
 });
 const special = (set) => set.map(({ ref, words, end, asks }) => {
   const text = wording(ref);
