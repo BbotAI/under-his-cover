@@ -55,7 +55,7 @@ git clone https://github.com/BbotAI/under-his-cover.git
 - Falling Words: the one with a clock. Ten levels, three misses, pause button. With Movement off the words hold still and a countdown shows
 - Follow the Light: Easy, Medium, Hard, with best times. Best scores stay on the visitor’s phone, by Kaleb’s choice: no scoreboard, no names. Score links carry the time to beat
 - Each page has its own title, description, search markup, share picture, and the setting that lets Google Discover show a large picture
-- No posted dates on any page (the Good Morning card shows only today’s date) or in the search markup; the byline is just “By Kaleb”
+- No posted dates on any page (the Good Morning card shows only today’s date) or in the search markup. No “By Kaleb” lines either, by his choice: the site is about the visitor and God. His name stays on My Story, the small card near the bottom of each page, and the Facebook buttons
 - Works with no signal, opens dark, can be added to a phone's home screen
 - Google Search Console: verified, sitemap submitted
 

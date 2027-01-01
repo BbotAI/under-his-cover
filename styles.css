@@ -581,7 +581,6 @@ section:not(.hero) > .more { margin-top: 1.75rem; }
 .page h1 { font-size: clamp(2.125rem, 1.6rem + 2.6vw, 3rem); font-weight: 500; line-height: 1.12; letter-spacing: -.02em; }
 .crumbs { display: inline-block; margin-bottom: .875rem; padding: 0 1rem; border-radius: 2rem; background: var(--bg); font-size: .9375rem; }
 .crumbs a { display: inline-flex; align-items: center; min-height: 2.75rem; }
-.byline { color: var(--muted); font-size: .9375rem; }
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
 .chips a {
   display: inline-flex;

@@ -99,7 +99,6 @@ const chips = (page) => {
     : page.body.filter((part) => part.id).map((part) => [part.id, part.h2]);
   return `<nav class="chips" aria-label="On this page">${links.map(([id, name]) => `<a href="#${id}">${name}</a>`).join('')}</nav>`;
 };
-const byline = '<p class="byline">By <a href="/my-story">Kaleb</a></p>';
 // Facebook won't let a website fill in somebody's post, so this copies the words first and they paste them in.
 const post = (slug) => {
   const [say, ref] = must(posts[slug], slug + ' post');
@@ -128,10 +127,10 @@ function top(page) {
     html = html.replace('important card here', 'important page here');
     html = html.replace(/<h2>.*<\/h2>/, `<h1>${page.h1}</h1>`);
     if (page.open) { // the new sections come first here, so point to them at the top
-      return html.replace('<details class="group"', '<details open class="group"').replace(/(<p class="intro">.*<\/p>)/, `$1\n    ${chips(page)}\n    ${byline}`);
+      return html.replace('<details class="group"', '<details open class="group"').replace(/(<p class="intro">.*<\/p>)/, `$1\n    ${chips(page)}`);
     }
     // The jump links go under the opening line, so the card itself stays the same.
-    return html.replace(/\n  <\/section>$/, `\n    ${chips(page)}\n    ${byline}\n  </section>`);
+    return html.replace(/\n  <\/section>$/, `\n    ${chips(page)}\n  </section>`);
   }
   if (page.game) { // the game goes right under the title, so it's on the first screen
     return `<section class="page-top">
@@ -139,13 +138,11 @@ function top(page) {
       <p class="intro">${page.intro}</p>
       ${page.game}
       <noscript><p>This game needs JavaScript. The rest of the page works without it.</p></noscript>
-      ${byline}
     </section>`;
   }
   return `<section class="page-top">
       <h1>${page.h1}</h1>
       ${page.intro.map((text) => `<p>${text}</p>`).join('\n      ')}
-      ${byline}
       ${chips(page)}
       <div class="share-row js-only"><button type="button" class="breathe-btn" data-breathe>Take a Breath</button>${send}</div>
     </section>${page.psalm ? `
