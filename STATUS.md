@@ -46,7 +46,7 @@ git clone https://github.com/BbotAI/under-his-cover.git
 - Music page (`/music`): ten songs, no more for now (how to add one is in `README.md`), in Kaleb’s order: hurting, resting, strong, helping the next one (`tools/songs.mjs`). The music note in the top bar opens it. Nothing plays until somebody taps. On other pages a small bar at the bottom pauses the song or puts it away; iPhones may ask for a tap on each new page
 - A 91 button in the top bar opens The Whole Psalm card, where the whole psalm can be played out loud. On screens 352 pixels wide or less the button is hidden; Psalm 91 is still in the menu
 - Post to Facebook on every page: copies a message written for that page (`tools/posts.mjs`), then opens Facebook to paste it. Facebook doesn't allow filling it in
-- “Let a Song Show You Around,” the second card on the home page: the app’s own song plays, and links light up in time with the words (`data-at` seconds in `index.html`)
+- “Let a Song Show You Around,” the second card on the home page: the app’s own song (the 3:42 version, “There Is Room for You,” January 1, 2027) plays, and 20 links light up in time with the words, again each time the chorus comes around (`data-at` seconds in `index.html`)
 - “Reach Back for the Next One,” the last welcome card, plus My Story and What This Site Is, in Kaleb’s own words (December 30)
 - Each page has its own friendly words for shared links (`tools/previews.mjs`)
 - 21 full pages: Take a Breath, Good Morning, seven topics, Affirmations (See It, Believe It, Build It), Armor of God, Salvation, Psalm 91, The Series, Follow the Light, Verse Games, Steps to the Gate, Falling Words, Music, My Story, Next Step

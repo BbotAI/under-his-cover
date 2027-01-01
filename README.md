@@ -34,7 +34,7 @@ The reading of Psalm 91 is `assets/songs/psalm-91.mp3`. Its player sits at the t
 
 **Post to Facebook** copies a message first, because Facebook doesn't let a website fill in somebody's post. The messages are in `tools/posts.mjs`.
 
-The app song's card lights up its links as the song plays. `data-at` on each link is the second it lights up.
+The app song's card lights up its links as the song plays. `data-at` on each link is the second it lights up, or several with spaces between when the line is sung again. Its file name is different from its `id`, so it is set in two places: `file` in `tools/songs.mjs` and `FILES` in `songs.js`. If the song changes again, give the file a new name in both, and time the links again.
 
 ## Publish a change
 

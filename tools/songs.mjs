@@ -11,8 +11,8 @@ const HELPING = 'For helping the next one';
 
 export const songs = [
   {
-    id: 'under-his-cover', name: 'Under His Cover', length: '4:27', hue: 'violet', part: 'The app’s own song',
-    about: 'For when the road is hard and you don’t know what to do. This is the one that shows you around.',
+    id: 'under-his-cover', file: 'under-his-cover-there-is-room-for-you', name: 'Under His Cover', length: '3:42', hue: 'violet', part: 'The app’s own song',
+    about: 'There is room for you. For when the night feels long and you don’t know what to do. This is the one that shows you around.',
     verse: 'Psalm 91:4',
     link: ['/#app-song', 'Follow it around the app']
   },

@@ -184,25 +184,38 @@
       <p>I’m glad you’re here. Come in just as you are, whatever kind of day or night it’s been. There’s nothing to sign up for and nothing to pay. Stay as long as you need.</p>
     </div>
 
-    <!-- The app's song walks people through the site. data-at is the second each line is sung -->
+    <!-- The app's song walks people through the site. data-at is when each line is sung, in
+         seconds. A line that comes around again has more than one -->
     <div class="welcome hue-violet" id="app-song" data-player="under-his-cover">
       <img class="cover" src="assets/covers/under-his-cover.jpg" width="1120" height="630" alt="Under His Cover, over a wide prairie at first light">
       <h2>Let a Song Show You Around</h2>
-      <p>This is “Under His Cover,” the app’s own song. Press play, and each place below lights up when the song gets to it. Tap any one to go there.</p>
+      <p>This is “Under His Cover: There Is Room for You,” the app’s own song. Press play, and each place below lights up when the song gets to it. Tap any one to go there.</p>
       <div class="welcome-actions js-only">
         <button type="button" class="solid-btn song-play" data-song="under-his-cover" data-name="Under His Cover" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.500v15l12.500-7.500z"/><path class="i-pause" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg><span data-word>Play the song</span></button>
         <button type="button" class="line-btn" data-share="/#app-song" data-text="This song walks you through Under His Cover. Press play and come on in.">Send this song</button>
       </div>
       <div class="song-bar js-only" data-seek="under-his-cover" hidden><input type="range" min="0" max="100" value="0" aria-label="Place in the song"><span></span></div>
       <ol class="tour">
-        <li><a href="#carrying" data-at="0"><b>What Are You Carrying?</b><span>“When the road turns hard beneath my feet”</span></a></li>
-        <li><a href="/take-a-breath" data-at="42"><b>Take a Breath</b><span>“When my thoughts run wild”</span></a></li>
-        <li><a href="/psalm-91" data-at="58"><b>Psalm 91</b><span>“Under His cover”</span></a></li>
-        <li><a href="/good-morning" data-at="75"><b>Good Morning</b><span>“When the night feels long”</span></a></li>
-        <li><a href="/next-step#how-to-pray" data-at="97"><b>How to Pray</b><span>“Bring the words you were afraid to say”</span></a></li>
-        <li><a href="/salvation" data-at="116"><b>How to Find Salvation</b><span>“Come as you are”</span></a></li>
-        <li><a href="/affirmations" data-at="132"><b>Affirmations</b><span>“There is grace to let the healing begin”</span></a></li>
-        <li><a href="/next-step" data-at="179"><b>Next Step</b><span>“One step, one breath at a time”</span></a></li>
+        <li><a href="/loneliness" data-at="0 205"><b>Loneliness</b><span>“There is room for you”</span></a></li>
+        <li><a href="/good-morning" data-at="16.5"><b>Good Morning</b><span>“Morning comes, there’s a cup of light”</span></a></li>
+        <li><a href="/take-a-breath" data-at="27"><b>Take a Breath</b><span>“Let your shoulders fall”</span></a></li>
+        <li><a href="#carrying" data-at="31.8"><b>What Are You Carrying?</b><span>“You don’t have to carry it all”</span></a></li>
+        <li><a href="/anxiety" data-at="36.9"><b>Anxiety</b><span>“When my thoughts run wild”</span></a></li>
+        <li><a href="/fear" data-at="52 118.5 171"><b>Fear</b><span>“Through troubled times”</span></a></li>
+        <li><a href="/grief" data-at="62 128 180.8"><b>Grief</b><span>“When the night feels long”</span></a></li>
+        <li><a href="/next-step#how-to-pray" data-at="72.5 138.5"><b>How to Pray</b><span>“Bring your burden, He is there”</span></a></li>
+        <li><a href="/psalm-91" data-at="81.4"><b>Psalm 91</b><span>“When the dark feels near”</span></a></li>
+        <li><a href="/armor-of-god" data-at="87.3"><b>The Armor of God</b><span>“I can stand right here”</span></a></li>
+        <li><a href="/music" data-at="92.6"><b>Music</b><span>“Play a song till the morning breaks”</span></a></li>
+        <li><a href="/affirmations" data-at="97.6"><b>Affirmations</b><span>“Speak His truth, whatever it takes”</span></a></li>
+        <li><a href="/follow-the-light" data-at="102.9"><b>Follow the Light</b><span>“Follow the light”</span></a></li>
+        <li><a href="/falling-words" data-at="105.6"><b>Falling Words</b><span>“Catch the word before it’s gone”</span></a></li>
+        <li><a href="/steps-to-the-gate" data-at="108.3"><b>Steps to the Gate</b><span>“Climb the steps where the gold bells ring”</span></a></li>
+        <li><a href="/verse-games" data-at="110.9"><b>Verse Games</b><span>“Hide His word in your heart and sing”</span></a></li>
+        <li><a href="/my-story" data-at="144.9"><b>My Story</b><span>“I came as I am”</span></a></li>
+        <li><a href="/salvation" data-at="149.1"><b>How to Find Salvation</b><span>“Jesus is the door”</span></a></li>
+        <li><a href="#reach-back" data-at="154.3"><b>Reach Back</b><span>“Now I’m reaching back for the next one in line”</span></a></li>
+        <li><a href="/next-step" data-at="159.4"><b>Next Step</b><span>“One step, one prayer, one breath at a time”</span></a></li>
       </ol>
     </div>
 

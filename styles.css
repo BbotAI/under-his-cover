@@ -717,11 +717,11 @@ section:not(.hero) > .more { margin-top: 1.75rem; }
 body:has(.now-bar:not([hidden])) .toast { bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
 .playing .now-bar a, .playing #now-close { display: none; } /* small, so it stays off the game */
 
-.tour { max-width: 31rem; margin: 1.25rem auto 0; padding: 0; list-style: none; text-align: left; }
-.tour li + li { margin-top: .375rem; }
+.tour { display: grid; grid-template-columns: 1fr 1fr; gap: .375rem; max-width: 36rem; margin: 1.25rem auto 0; padding: 0; list-style: none; text-align: left; }
 .tour a {
   display: block;
-  padding: .5rem 1rem .5625rem;
+  height: 100%;
+  padding: .5rem .75rem .5625rem;
   border: 1.5px solid transparent;
   border-radius: .875rem;
   background: var(--bg);
@@ -730,7 +730,7 @@ body:has(.now-bar:not([hidden])) .toast { bottom: calc(5.5rem + env(safe-area-in
   text-decoration: none;
 }
 .tour a:hover { border-color: var(--hue); }
-.tour b { display: block; color: var(--hue); font: 500 1.25rem/1.3 var(--serif); }
+.tour b { display: block; color: var(--hue); font: 500 1.125rem/1.3 var(--serif); }
 .tour span { color: var(--muted); font-size: .9375rem; }
 .tour .now-singing { border-color: var(--accent); background: var(--surface); box-shadow: 0 0 1.125rem color-mix(in srgb, var(--accent) 40%, transparent); }
 .tour .now-singing :is(b, span) { color: var(--text); }

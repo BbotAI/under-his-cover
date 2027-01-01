@@ -531,7 +531,7 @@ export const sections = ({ v, passage, hold, pray, steps, breathe }) => [
         <button type="button" class="line-btn" data-share="/music#${song.id}" data-text="I thought you might like this song, “${song.name}.”">Send this song</button>
       </div>
       <div class="song-bar js-only" data-seek="${song.id}" hidden><input type="range" min="0" max="100" value="0" aria-label="Place in the song"><span></span></div>
-      <noscript><p><a href="assets/songs/${song.id}.mp3">Listen to ${song.name}</a></p></noscript>
+      <noscript><p><a href="assets/songs/${song.file || song.id}.mp3">Listen to ${song.name}</a></p></noscript>
       ${v(song.verse)}${song.link ? `
       <p><a class="more-link" href="${song.link[0]}">${song.link[1]}</a></p>` : ''}` })),
     { id: 'why-songs', hue: 'blue', h2: 'Songs Around You', html: `

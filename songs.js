@@ -3,6 +3,7 @@
 (() => {
   'use strict';
 
+  const FILES = { 'under-his-cover': 'under-his-cover-there-is-room-for-you' }; // a song whose file isn't named like its id
   const KEY = 'uhc-song'; // which song and where in it, until the tab closes
   const read = () => { try { return JSON.parse(sessionStorage.getItem(KEY)); } catch { return null; } };
   const write = (value) => { try { sessionStorage.setItem(KEY, JSON.stringify(value)); } catch { /* fine without it */ } };
@@ -21,6 +22,7 @@
     const card = $('[data-player]');
     const bars = $$('.song-bar');
     const stops = $$('.tour [data-at]');
+    const cues = stops.flatMap((stop) => stop.dataset.at.split(' ').map((at) => ({ at: +at, stop }))).sort((a, b) => a.at - b.at);
     const audio = new Audio();
     audio.preload = 'none';
     let song = '';       // the one that is loaded
@@ -64,7 +66,7 @@
       });
       // The song's walk through the site: light up the place it is singing about.
       const singing = song === 'under-his-cover' && (time > 0 || !audio.paused)
-        ? stops.filter((stop) => +stop.dataset.at <= time).pop() : null;
+        ? cues.filter((cue) => cue.at <= time).pop()?.stop : null;
       stops.forEach((stop) => stop.classList.toggle('now-singing', stop === singing));
     };
     const save = () => { if (song && !leaving) write({ song, name, time: resumeAt || audio.currentTime, playing: !audio.paused }); };
@@ -74,7 +76,7 @@
       song = id;
       name = title;
       resumeAt = time;
-      audio.src = `assets/songs/${id}.mp3`;
+      audio.src = `assets/songs/${FILES[id] || id}.mp3`;
       if (!('mediaSession' in navigator)) return;
       navigator.mediaSession.metadata = new MediaMetadata({
         title, artist: 'Under His Cover',
